@@ -1,4 +1,5 @@
-import { Switch, Route } from "wouter";
+import { useState } from "react";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -16,7 +17,11 @@ import ChildrenMode from "@/pages/ChildrenMode";
 import ChildrenPiggyBank from "@/pages/ChildrenPiggyBank";
 import ChildrenLearn from "@/pages/ChildrenLearn";
 import ChildrenGoals from "@/pages/ChildrenGoals";
+import ChildrenGames from "@/pages/ChildrenGames";
+import ChildrenStories from "@/pages/ChildrenStories";
 import ChildrenLayout from "@/components/ChildrenLayout";
+import Login from "@/pages/Login";
+import AIAssistant from "@/components/AIAssistant";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -44,6 +49,19 @@ function Router() {
           <ChildrenGoals />
         </ChildrenLayout>
       )} />
+      <Route path="/children/games" component={() => (
+        <ChildrenLayout>
+          <ChildrenGames />
+        </ChildrenLayout>
+      )} />
+      <Route path="/children/stories" component={() => (
+        <ChildrenLayout>
+          <ChildrenStories />
+        </ChildrenLayout>
+      )} />
+      
+      {/* Authentication Route */}
+      <Route path="/login" component={Login} />
       
       {/* Regular App Routes */}
       {isLoading || !isAuthenticated ? (
@@ -62,6 +80,26 @@ function Router() {
   );
 }
 
+function AppWithAI() {
+  const [isAIOpen, setIsAIOpen] = useState(false);
+  const [location] = useLocation();
+  
+  // Determine if we're in children's mode based on the current route
+  const isChildrenMode = location.startsWith('/children');
+  
+  return (
+    <>
+      <Router />
+      {/* AI Assistant - available on all pages */}
+      <AIAssistant 
+        mode={isChildrenMode ? 'child' : 'adult'}
+        isOpen={isAIOpen}
+        onToggle={() => setIsAIOpen(!isAIOpen)}
+      />
+    </>
+  );
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -69,7 +107,7 @@ function App() {
         <TooltipProvider>
           <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors">
             <Toaster />
-            <Router />
+            <AppWithAI />
           </div>
         </TooltipProvider>
       </ThemeProvider>

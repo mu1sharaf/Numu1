@@ -65,6 +65,20 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       color: "text-purple-500",
       bgColor: "bg-purple-100 dark:bg-purple-900/30"
     },
+    { 
+      path: "/children/games", 
+      icon: Gamepad2, 
+      label: "ألعاب", 
+      color: "text-yellow-500",
+      bgColor: "bg-yellow-100 dark:bg-yellow-900/30"
+    },
+    { 
+      path: "/children/stories", 
+      icon: BookOpen, 
+      label: "قصص", 
+      color: "text-orange-500",
+      bgColor: "bg-orange-100 dark:bg-orange-900/30"
+    },
   ];
 
   return (

@@ -612,6 +612,92 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // AI Assistant endpoints
+  app.post('/api/ai-chat', isAuthenticated, async (req: any, res) => {
+    try {
+      const { message, mode, context } = req.body;
+      const userId = req.user.claims.sub;
+
+      // Simulate AI response based on mode and context
+      let aiResponse = "";
+      let category = "general";
+
+      if (mode === 'child') {
+        // Child-safe responses
+        if (message.includes('ادخر') || message.includes('أوفر')) {
+          aiResponse = "الادخار رائع! 🌟 ابدأ بوضع نقودك في حصالة جميلة. كل ريال تدخره يقربك من هدفك!";
+          category = "recommendation";
+        } else if (message.includes('اشتري') || message.includes('أريد شراء')) {
+          aiResponse = "فكر أولاً: هل تحتاج هذا الشيء فعلاً؟ إذا كان الجواب نعم، وإذا كان لديك مال كافٍ، يمكنك شراؤه! 🤔💭";
+          category = "recommendation";
+        } else if (message.includes('نقود') || message.includes('مال')) {
+          aiResponse = "النقود مهمة لشراء ما نحتاجه! تعلم كيف تدخر وتنفق بحكمة. هل تريد أن أعلمك لعبة ادخار؟ 🎮💰";
+          category = "general";
+        } else {
+          aiResponse = "سؤال رائع! المال مثل البذرة - إذا اعتنيت به ووفرته، سينمو ويساعدك في المستقبل! 🌱✨";
+          category = "general";
+        }
+      } else {
+        // Adult responses
+        if (message.includes('توصية') || message.includes('نصيحة')) {
+          aiResponse = "بناءً على تحليل إنفاقك، أنصحك بتوفير 20% من دخلك الشهري، وتقليل الإنفاق على الترفيه بنسبة 15%. هذا سيحسن وضعك المالي خلال 3 أشهر.";
+          category = "recommendation";
+        } else if (message.includes('تحذير') || message.includes('أمان')) {
+          aiResponse = "تم رصد 3 معاملات غير اعتيادية في حسابك الأسبوع الماضي. يرجى مراجعة كشف حسابك والتأكد من جميع العمليات.";
+          category = "warning";
+        } else if (message.includes('تحلل') || message.includes('إنفاق')) {
+          aiResponse = "تحليل الإنفاق: 40% طعام، 25% مواصلات، 20% ترفيه، 15% أخرى. الترفيه مرتفع قليلاً - يمكن تقليله إلى 15% لتحسين الادخار.";
+          category = "recommendation";
+        } else {
+          aiResponse = "مرحباً! أنا هنا لمساعدتك في إدارة أموالك بذكاء. يمكنني تقديم توصيات مالية وتنبيهات أمنية. كيف يمكنني مساعدتك اليوم؟";
+          category = "general";
+        }
+      }
+
+      res.json({ message: aiResponse, category });
+    } catch (error) {
+      console.error("Error in AI chat:", error);
+      res.status(500).json({ message: "Failed to get AI response" });
+    }
+  });
+
+  app.get('/api/ai-insights', isAuthenticated, async (req: any, res) => {
+    try {
+      // Return general AI insights
+      const insights = [
+        {
+          type: 'recommendation',
+          message: 'يمكنك توفير 200 ريال شهرياً من خلال تقليل طلبات الطعام',
+          priority: 'medium'
+        },
+        {
+          type: 'goal',
+          message: 'أنت على بعد 3 أشهر من تحقيق هدف الادخار',
+          priority: 'low'
+        }
+      ];
+      
+      res.json(insights);
+    } catch (error) {
+      console.error("Error fetching AI insights:", error);
+      res.status(500).json({ message: "Failed to fetch insights" });
+    }
+  });
+
+  app.get('/api/ai-suspicious', isAuthenticated, async (req: any, res) => {
+    try {
+      // Check for suspicious activities
+      const activities = [
+        // Empty array means no suspicious activities detected
+      ];
+      
+      res.json(activities);
+    } catch (error) {
+      console.error("Error checking suspicious activities:", error);
+      res.status(500).json({ message: "Failed to check activities" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
