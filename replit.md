@@ -37,6 +37,8 @@ Preferred communication style: Simple, everyday language.
 - **Session Storage**: PostgreSQL-backed sessions using connect-pg-simple
 - **User Management**: Mandatory user table structure for Replit Auth compatibility
 - **Security**: HTTP-only cookies with secure session management
+- **Children's Mode**: Dedicated authentication flow with parental controls and email verification
+- **Mode Selection**: Adult/Child mode selection with appropriate UI and safety measures
 
 ### Financial Management
 - **Wallet Operations**: Balance management, transaction recording, and spending analytics
@@ -49,12 +51,18 @@ Preferred communication style: Simple, everyday language.
 - **Features**: Spending pattern analysis, personalized recommendations, and educational content generation
 - **Fallback**: Static insights when AI service is unavailable
 - **Multi-language**: Arabic and English support for AI-generated content
+- **AI Assistant**: Floating chat interface available on all pages with context-aware responses
+- **Child Safety**: Specialized child-safe AI responses and content filtering
+- **Security Monitoring**: Automated suspicious activity detection and real-time alerts
 
 ### Educational System
 - **Content Management**: Structured educational content with difficulty levels
 - **Progress Tracking**: User progress monitoring across educational modules
 - **Achievements**: Gamified learning with achievement system
 - **Interactive Learning**: Progress-based educational journeys
+- **Children's Games**: Educational games including coin catch, savings challenge, and money matching
+- **Interactive Stories**: Engaging financial education stories with page navigation and progress tracking
+- **Parental Controls**: Safe learning environment with spending limits and supervision features
 
 ### Mobile-Optimized UI
 - **Design System**: shadcn/ui with custom Arabic-friendly styling

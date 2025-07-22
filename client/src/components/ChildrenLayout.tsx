@@ -14,7 +14,8 @@ import {
   Sun,
   Moon,
   Volume2,
-  VolumeX
+  VolumeX,
+  Gamepad2
 } from "lucide-react";
 
 interface ChildrenLayoutProps {
