@@ -1,0 +1,361 @@
+import {
+  users,
+  transactions,
+  savingsGoals,
+  categories,
+  achievements,
+  userAchievements,
+  educationContent,
+  userProgress,
+  aiInsights,
+  type User,
+  type UpsertUser,
+  type Transaction,
+  type InsertTransaction,
+  type SavingsGoal,
+  type InsertSavingsGoal,
+  type Category,
+  type InsertCategory,
+  type Achievement,
+  type UserAchievement,
+  type EducationContent,
+  type UserProgress,
+  type AiInsight,
+  type InsertAiInsight,
+} from "@shared/schema";
+import { db } from "./db";
+import { eq, desc, and, sum, count, gte, lte } from "drizzle-orm";
+
+// Interface for storage operations
+export interface IStorage {
+  // User operations (IMPORTANT) these user operations are mandatory for Replit Auth.
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  updateUserBalance(userId: string, amount: string): Promise<User>;
+  updateUserPoints(userId: string, points: number): Promise<User>;
+  
+  // Transaction operations
+  createTransaction(transaction: InsertTransaction): Promise<Transaction>;
+  getTransactionsByUser(userId: string, limit?: number): Promise<Transaction[]>;
+  getTransactionsByCategory(userId: string, categoryId: string): Promise<Transaction[]>;
+  getSpendingByCategory(userId: string, startDate?: Date, endDate?: Date): Promise<any[]>;
+  getSpendingTrends(userId: string, days: number): Promise<any[]>;
+  
+  // Savings goals operations
+  createSavingsGoal(goal: InsertSavingsGoal): Promise<SavingsGoal>;
+  getSavingsGoalsByUser(userId: string): Promise<SavingsGoal[]>;
+  updateSavingsGoal(id: string, updates: Partial<SavingsGoal>): Promise<SavingsGoal>;
+  addToSavingsGoal(goalId: string, amount: string): Promise<SavingsGoal>;
+  
+  // Category operations
+  getCategoriesByUser(userId: string): Promise<Category[]>;
+  getDefaultCategories(): Promise<Category[]>;
+  createCategory(category: InsertCategory): Promise<Category>;
+  
+  // Achievement operations
+  getAchievements(): Promise<Achievement[]>;
+  getUserAchievements(userId: string): Promise<UserAchievement[]>;
+  unlockAchievement(userId: string, achievementId: string): Promise<UserAchievement>;
+  
+  // Education operations
+  getEducationContent(): Promise<EducationContent[]>;
+  getUserProgress(userId: string): Promise<UserProgress[]>;
+  updateProgress(userId: string, contentId: string, progress: number): Promise<UserProgress>;
+  
+  // AI Insights operations
+  createAiInsight(insight: InsertAiInsight): Promise<AiInsight>;
+  getAiInsightsByUser(userId: string, limit?: number): Promise<AiInsight[]>;
+  markInsightAsRead(id: string): Promise<AiInsight>;
+}
+
+export class DatabaseStorage implements IStorage {
+  // User operations
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
+  }
+
+  async updateUserBalance(userId: string, amount: string): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({ balance: amount, updatedAt: new Date() })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  async updateUserPoints(userId: string, points: number): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({ points, updatedAt: new Date() })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  // Transaction operations
+  async createTransaction(transaction: InsertTransaction): Promise<Transaction> {
+    const [newTransaction] = await db
+      .insert(transactions)
+      .values(transaction)
+      .returning();
+    return newTransaction;
+  }
+
+  async getTransactionsByUser(userId: string, limit = 50): Promise<Transaction[]> {
+    return await db
+      .select()
+      .from(transactions)
+      .where(eq(transactions.userId, userId))
+      .orderBy(desc(transactions.createdAt))
+      .limit(limit);
+  }
+
+  async getTransactionsByCategory(userId: string, categoryId: string): Promise<Transaction[]> {
+    return await db
+      .select()
+      .from(transactions)
+      .where(and(
+        eq(transactions.userId, userId),
+        eq(transactions.categoryId, categoryId)
+      ))
+      .orderBy(desc(transactions.createdAt));
+  }
+
+  async getSpendingByCategory(userId: string, startDate?: Date, endDate?: Date): Promise<any[]> {
+    let query = db
+      .select({
+        categoryId: transactions.categoryId,
+        total: sum(transactions.amount),
+        count: count(transactions.id),
+      })
+      .from(transactions)
+      .where(eq(transactions.userId, userId));
+
+    if (startDate) {
+      query = query.where(and(
+        eq(transactions.userId, userId),
+        gte(transactions.createdAt, startDate)
+      ));
+    }
+
+    if (endDate) {
+      query = query.where(and(
+        eq(transactions.userId, userId),
+        lte(transactions.createdAt, endDate)
+      ));
+    }
+
+    return await query.groupBy(transactions.categoryId);
+  }
+
+  async getSpendingTrends(userId: string, days: number): Promise<any[]> {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    return await db
+      .select({
+        date: transactions.createdAt,
+        amount: transactions.amount,
+        type: transactions.type,
+      })
+      .from(transactions)
+      .where(and(
+        eq(transactions.userId, userId),
+        gte(transactions.createdAt, startDate)
+      ))
+      .orderBy(transactions.createdAt);
+  }
+
+  // Savings goals operations
+  async createSavingsGoal(goal: InsertSavingsGoal): Promise<SavingsGoal> {
+    const [newGoal] = await db
+      .insert(savingsGoals)
+      .values(goal)
+      .returning();
+    return newGoal;
+  }
+
+  async getSavingsGoalsByUser(userId: string): Promise<SavingsGoal[]> {
+    return await db
+      .select()
+      .from(savingsGoals)
+      .where(eq(savingsGoals.userId, userId))
+      .orderBy(desc(savingsGoals.createdAt));
+  }
+
+  async updateSavingsGoal(id: string, updates: Partial<SavingsGoal>): Promise<SavingsGoal> {
+    const [updatedGoal] = await db
+      .update(savingsGoals)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(savingsGoals.id, id))
+      .returning();
+    return updatedGoal;
+  }
+
+  async addToSavingsGoal(goalId: string, amount: string): Promise<SavingsGoal> {
+    const [goal] = await db
+      .select()
+      .from(savingsGoals)
+      .where(eq(savingsGoals.id, goalId));
+
+    if (!goal) {
+      throw new Error("Savings goal not found");
+    }
+
+    const newAmount = (parseFloat(goal.currentAmount) + parseFloat(amount)).toString();
+    
+    return await this.updateSavingsGoal(goalId, {
+      currentAmount: newAmount,
+      isCompleted: parseFloat(newAmount) >= parseFloat(goal.targetAmount),
+    });
+  }
+
+  // Category operations
+  async getCategoriesByUser(userId: string): Promise<Category[]> {
+    return await db
+      .select()
+      .from(categories)
+      .where(eq(categories.userId, userId))
+      .orderBy(categories.name);
+  }
+
+  async getDefaultCategories(): Promise<Category[]> {
+    return await db
+      .select()
+      .from(categories)
+      .where(eq(categories.isDefault, true))
+      .orderBy(categories.nameAr);
+  }
+
+  async createCategory(category: InsertCategory): Promise<Category> {
+    const [newCategory] = await db
+      .insert(categories)
+      .values(category)
+      .returning();
+    return newCategory;
+  }
+
+  // Achievement operations
+  async getAchievements(): Promise<Achievement[]> {
+    return await db
+      .select()
+      .from(achievements)
+      .where(eq(achievements.isDefault, true))
+      .orderBy(achievements.points);
+  }
+
+  async getUserAchievements(userId: string): Promise<UserAchievement[]> {
+    return await db
+      .select()
+      .from(userAchievements)
+      .where(eq(userAchievements.userId, userId))
+      .orderBy(desc(userAchievements.unlockedAt));
+  }
+
+  async unlockAchievement(userId: string, achievementId: string): Promise<UserAchievement> {
+    const [achievement] = await db
+      .insert(userAchievements)
+      .values({
+        userId,
+        achievementId,
+      })
+      .returning();
+    return achievement;
+  }
+
+  // Education operations
+  async getEducationContent(): Promise<EducationContent[]> {
+    return await db
+      .select()
+      .from(educationContent)
+      .where(eq(educationContent.isPublished, true))
+      .orderBy(educationContent.difficulty, educationContent.title);
+  }
+
+  async getUserProgress(userId: string): Promise<UserProgress[]> {
+    return await db
+      .select()
+      .from(userProgress)
+      .where(eq(userProgress.userId, userId))
+      .orderBy(desc(userProgress.lastAccessedAt));
+  }
+
+  async updateProgress(userId: string, contentId: string, progress: number): Promise<UserProgress> {
+    const [existingProgress] = await db
+      .select()
+      .from(userProgress)
+      .where(and(
+        eq(userProgress.userId, userId),
+        eq(userProgress.contentId, contentId)
+      ));
+
+    if (existingProgress) {
+      const [updated] = await db
+        .update(userProgress)
+        .set({
+          progress,
+          isCompleted: progress >= 100,
+          lastAccessedAt: new Date(),
+        })
+        .where(eq(userProgress.id, existingProgress.id))
+        .returning();
+      return updated;
+    } else {
+      const [newProgress] = await db
+        .insert(userProgress)
+        .values({
+          userId,
+          contentId,
+          progress,
+          isCompleted: progress >= 100,
+        })
+        .returning();
+      return newProgress;
+    }
+  }
+
+  // AI Insights operations
+  async createAiInsight(insight: InsertAiInsight): Promise<AiInsight> {
+    const [newInsight] = await db
+      .insert(aiInsights)
+      .values(insight)
+      .returning();
+    return newInsight;
+  }
+
+  async getAiInsightsByUser(userId: string, limit = 10): Promise<AiInsight[]> {
+    return await db
+      .select()
+      .from(aiInsights)
+      .where(eq(aiInsights.userId, userId))
+      .orderBy(desc(aiInsights.createdAt))
+      .limit(limit);
+  }
+
+  async markInsightAsRead(id: string): Promise<AiInsight> {
+    const [insight] = await db
+      .update(aiInsights)
+      .set({ isRead: true })
+      .where(eq(aiInsights.id, id))
+      .returning();
+    return insight;
+  }
+}
+
+export const storage = new DatabaseStorage();

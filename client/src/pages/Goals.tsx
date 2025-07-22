@@ -1,0 +1,331 @@
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import Layout from "@/components/Layout";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { formatCurrency } from "@/lib/utils";
+import { Target, Plus, TrendingUp, Calendar, CheckCircle } from "lucide-react";
+
+export default function Goals() {
+  const [isAddGoalOpen, setIsAddGoalOpen] = useState(false);
+  const [goalTitle, setGoalTitle] = useState("");
+  const [goalTitleAr, setGoalTitleAr] = useState("");
+  const [targetAmount, setTargetAmount] = useState("");
+  const [emoji, setEmoji] = useState("🎯");
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const { data: savingsGoals = [] } = useQuery({
+    queryKey: ["/api/savings-goals"],
+  });
+
+  const createGoalMutation = useMutation({
+    mutationFn: async (data: any) => {
+      await apiRequest("POST", "/api/savings-goals", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "تم إنشاء الهدف",
+        description: "تم إضافة هدف الادخار الجديد بنجاح",
+      });
+      setIsAddGoalOpen(false);
+      resetForm();
+      queryClient.invalidateQueries({ queryKey: ["/api/savings-goals"] });
+    },
+    onError: (error) => {
+      toast({
+        title: "خطأ في إنشاء الهدف",
+        description: "حدث خطأ أثناء إنشاء هدف الادخار",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const addToGoalMutation = useMutation({
+    mutationFn: async ({ goalId, amount }: { goalId: string; amount: string }) => {
+      await apiRequest("PATCH", `/api/savings-goals/${goalId}/add`, { amount });
+    },
+    onSuccess: () => {
+      toast({
+        title: "تم إضافة المبلغ",
+        description: "تم إضافة المبلغ إلى هدف الادخار بنجاح",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/savings-goals"] });
+    },
+    onError: (error) => {
+      toast({
+        title: "خطأ في الإضافة",
+        description: "حدث خطأ أثناء إضافة المبلغ",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const resetForm = () => {
+    setGoalTitle("");
+    setGoalTitleAr("");
+    setTargetAmount("");
+    setEmoji("🎯");
+  };
+
+  const handleCreateGoal = () => {
+    if (!goalTitleAr || !targetAmount) {
+      toast({
+        title: "بيانات ناقصة",
+        description: "يرجى إدخال عنوان الهدف والمبلغ المستهدف",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const amount = parseFloat(targetAmount);
+    if (amount <= 0) {
+      toast({
+        title: "مبلغ غير صحيح",
+        description: "يرجى إدخال مبلغ مستهدف صحيح",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    createGoalMutation.mutate({
+      title: goalTitle || goalTitleAr,
+      titleAr: goalTitleAr,
+      targetAmount: targetAmount,
+      emoji: emoji,
+    });
+  };
+
+  const handleAddToGoal = (goalId: string) => {
+    const amount = prompt("كم تريد أن تضيف لهذا الهدف؟");
+    if (amount && parseFloat(amount) > 0) {
+      addToGoalMutation.mutate({ goalId, amount });
+    }
+  };
+
+  const totalGoals = savingsGoals.length;
+  const completedGoals = savingsGoals.filter(goal => goal.isCompleted).length;
+  const totalSaved = savingsGoals.reduce((sum, goal) => sum + parseFloat(goal.currentAmount), 0);
+  const totalTarget = savingsGoals.reduce((sum, goal) => sum + parseFloat(goal.targetAmount), 0);
+
+  return (
+    <Layout>
+      <div className="p-6 space-y-6">
+        {/* Header */}
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+            🎯 أهداف الادخار
+          </h1>
+          <p className="text-gray-600 dark:text-gray-400">
+            حدد أهدافك وحققها خطوة بخطوة
+          </p>
+        </div>
+
+        {/* Overview Stats */}
+        <div className="grid grid-cols-2 gap-4">
+          <Card className="border-0 shadow-md">
+            <CardContent className="p-4 text-center">
+              <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                <Target className="w-6 h-6 text-primary" />
+              </div>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">{totalGoals}</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">إجمالي الأهداف</p>
+            </CardContent>
+          </Card>
+          
+          <Card className="border-0 shadow-md">
+            <CardContent className="p-4 text-center">
+              <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                <CheckCircle className="w-6 h-6 text-emerald-600" />
+              </div>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">{completedGoals}</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">أهداف مكتملة</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Total Progress */}
+        {totalTarget > 0 && (
+          <Card className="bg-gradient-to-r from-emerald-500 to-primary text-white border-0">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="font-semibold text-lg">إجمالي التقدم</h3>
+                  <p className="text-sm opacity-90">مجموع جميع أهدافك</p>
+                </div>
+                <TrendingUp className="w-8 h-8" />
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span>{formatCurrency(totalSaved)}</span>
+                  <span>{formatCurrency(totalTarget)}</span>
+                </div>
+                <Progress value={(totalSaved / totalTarget) * 100} className="bg-white/20" />
+                <p className="text-center text-sm opacity-90">
+                  {Math.round((totalSaved / totalTarget) * 100)}% من الهدف العام
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Add Goal Button */}
+        <Dialog open={isAddGoalOpen} onOpenChange={setIsAddGoalOpen}>
+          <DialogTrigger asChild>
+            <Button className="w-full bg-primary hover:bg-primary-600">
+              <Plus className="w-5 h-5 ml-2" />
+              إضافة هدف جديد
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>إنشاء هدف ادخار جديد</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="goal-title-ar">عنوان الهدف (بالعربية)</Label>
+                <Input
+                  id="goal-title-ar"
+                  placeholder="مثال: PlayStation 5"
+                  value={goalTitleAr}
+                  onChange={(e) => setGoalTitleAr(e.target.value)}
+                />
+              </div>
+              <div>
+                <Label htmlFor="goal-title">عنوان الهدف (بالإنجليزية)</Label>
+                <Input
+                  id="goal-title"
+                  placeholder="Example: PlayStation 5"
+                  value={goalTitle}
+                  onChange={(e) => setGoalTitle(e.target.value)}
+                />
+              </div>
+              <div>
+                <Label htmlFor="target-amount">المبلغ المستهدف</Label>
+                <Input
+                  id="target-amount"
+                  type="number"
+                  placeholder="0.00"
+                  value={targetAmount}
+                  onChange={(e) => setTargetAmount(e.target.value)}
+                />
+              </div>
+              <div>
+                <Label htmlFor="emoji">الرمز التعبيري</Label>
+                <div className="grid grid-cols-6 gap-2 mt-2">
+                  {["🎯", "🎮", "📱", "💻", "🚗", "🏠", "📚", "✈️", "👕", "⌚", "🎸", "🏀"].map((e) => (
+                    <Button
+                      key={e}
+                      variant={emoji === e ? "default" : "outline"}
+                      className="h-12 text-xl"
+                      onClick={() => setEmoji(e)}
+                    >
+                      {e}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+              <Button 
+                onClick={handleCreateGoal} 
+                className="w-full"
+                disabled={createGoalMutation.isPending}
+              >
+                {createGoalMutation.isPending ? "جاري الإنشاء..." : "إنشاء الهدف"}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Goals List */}
+        <div className="space-y-4">
+          {savingsGoals.length > 0 ? (
+            savingsGoals.map((goal) => {
+              const progress = (parseFloat(goal.currentAmount) / parseFloat(goal.targetAmount)) * 100;
+              const remaining = parseFloat(goal.targetAmount) - parseFloat(goal.currentAmount);
+              
+              return (
+                <Card key={goal.id} className={`border-0 shadow-md ${
+                  goal.isCompleted ? 'border-2 border-emerald-500' : ''
+                }`}>
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center space-x-3 space-x-reverse">
+                        <span className="text-3xl">{goal.emoji}</span>
+                        <div>
+                          <h3 className="font-semibold text-gray-900 dark:text-white">
+                            {goal.titleAr || goal.title}
+                          </h3>
+                          {goal.isCompleted && (
+                            <div className="flex items-center text-emerald-600">
+                              <CheckCircle className="w-4 h-4 ml-1" />
+                              <span className="text-sm">مكتمل!</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <div className="text-left">
+                        <p className="text-sm text-gray-500">{Math.round(progress)}%</p>
+                        {goal.targetDate && (
+                          <div className="flex items-center text-gray-500 text-xs">
+                            <Calendar className="w-3 h-3 ml-1" />
+                            <span>{new Date(goal.targetDate).toLocaleDateString('ar-SA')}</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    
+                    <Progress value={progress} className="mb-3" />
+                    
+                    <div className="flex justify-between items-center">
+                      <div className="text-sm text-gray-600 dark:text-gray-400">
+                        <p>
+                          {formatCurrency(parseFloat(goal.currentAmount))} من {formatCurrency(parseFloat(goal.targetAmount))}
+                        </p>
+                        {!goal.isCompleted && (
+                          <p>متبقي {formatCurrency(remaining)}</p>
+                        )}
+                      </div>
+                      
+                      {!goal.isCompleted && (
+                        <Button
+                          size="sm"
+                          onClick={() => handleAddToGoal(goal.id)}
+                          disabled={addToGoalMutation.isPending}
+                        >
+                          <Plus className="w-4 h-4 ml-1" />
+                          إضافة
+                        </Button>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })
+          ) : (
+            <Card className="border-2 border-dashed border-gray-300 dark:border-gray-600">
+              <CardContent className="p-8 text-center">
+                <Target className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+                  لا توجد أهداف ادخار حتى الآن
+                </h3>
+                <p className="text-gray-600 dark:text-gray-400 mb-4">
+                  ابدأ بإنشاء هدف ادخار لتتبع تقدمك المالي
+                </p>
+                <Button onClick={() => setIsAddGoalOpen(true)}>
+                  <Plus className="w-4 h-4 ml-2" />
+                  إنشاء هدف أول
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      </div>
+    </Layout>
+  );
+}

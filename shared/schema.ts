@@ -1,0 +1,267 @@
+import {
+  pgTable,
+  text,
+  varchar,
+  timestamp,
+  jsonb,
+  index,
+  decimal,
+  integer,
+  boolean,
+  uuid,
+} from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+import { relations } from "drizzle-orm";
+
+// Session storage table.
+// (IMPORTANT) This table is mandatory for Replit Auth, don't drop it.
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: jsonb("sess").notNull(),
+    expire: timestamp("expire").notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)],
+);
+
+// User storage table.
+// (IMPORTANT) This table is mandatory for Replit Auth, don't drop it.
+export const users = pgTable("users", {
+  id: varchar("id").primaryKey().notNull(),
+  email: varchar("email").unique(),
+  firstName: varchar("first_name"),
+  lastName: varchar("last_name"),
+  profileImageUrl: varchar("profile_image_url"),
+  balance: decimal("balance", { precision: 10, scale: 2 }).default("0.00"),
+  points: integer("points").default(0),
+  isChild: boolean("is_child").default(false),
+  parentId: varchar("parent_id"),
+  pin: varchar("pin"),
+  theme: varchar("theme").default("light"),
+  language: varchar("language").default("ar"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const categories = pgTable("categories", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  nameAr: text("name_ar").notNull(),
+  icon: text("icon").notNull(),
+  color: text("color").notNull(),
+  isDefault: boolean("is_default").default(true),
+  userId: varchar("user_id"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const transactions = pgTable("transactions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: varchar("user_id").notNull(),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  type: varchar("type").notNull(), // 'income', 'expense', 'transfer'
+  categoryId: uuid("category_id"),
+  description: text("description"),
+  descriptionAr: text("description_ar"),
+  merchant: text("merchant"),
+  merchantAr: text("merchant_ar"),
+  status: varchar("status").default("completed"), // 'pending', 'completed', 'failed'
+  metadata: jsonb("metadata"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const savingsGoals = pgTable("savings_goals", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: varchar("user_id").notNull(),
+  title: text("title").notNull(),
+  titleAr: text("title_ar").notNull(),
+  targetAmount: decimal("target_amount", { precision: 10, scale: 2 }).notNull(),
+  currentAmount: decimal("current_amount", { precision: 10, scale: 2 }).default("0.00"),
+  emoji: text("emoji").default("🎯"),
+  targetDate: timestamp("target_date"),
+  isCompleted: boolean("is_completed").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const achievements = pgTable("achievements", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  nameAr: text("name_ar").notNull(),
+  description: text("description"),
+  descriptionAr: text("description_ar"),
+  emoji: text("emoji").notNull(),
+  points: integer("points").notNull(),
+  condition: text("condition").notNull(), // JSON string describing the condition
+  isDefault: boolean("is_default").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const userAchievements = pgTable("user_achievements", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: varchar("user_id").notNull(),
+  achievementId: uuid("achievement_id").notNull(),
+  unlockedAt: timestamp("unlocked_at").defaultNow(),
+});
+
+export const educationContent = pgTable("education_content", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  title: text("title").notNull(),
+  titleAr: text("title_ar").notNull(),
+  content: text("content").notNull(),
+  contentAr: text("content_ar").notNull(),
+  type: varchar("type").notNull(), // 'article', 'video', 'quiz', 'lesson'
+  difficulty: varchar("difficulty").default("beginner"), // 'beginner', 'intermediate', 'advanced'
+  duration: integer("duration"), // in minutes
+  emoji: text("emoji").default("📚"),
+  isPublished: boolean("is_published").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const userProgress = pgTable("user_progress", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: varchar("user_id").notNull(),
+  contentId: uuid("content_id").notNull(),
+  progress: integer("progress").default(0), // percentage 0-100
+  isCompleted: boolean("is_completed").default(false),
+  timeSpent: integer("time_spent").default(0), // in minutes
+  lastAccessedAt: timestamp("last_accessed_at").defaultNow(),
+});
+
+export const aiInsights = pgTable("ai_insights", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: varchar("user_id").notNull(),
+  type: varchar("type").notNull(), // 'spending_tip', 'savings_advice', 'budget_warning'
+  title: text("title").notNull(),
+  titleAr: text("title_ar").notNull(),
+  message: text("message").notNull(),
+  messageAr: text("message_ar").notNull(),
+  data: jsonb("data"), // additional data used to generate the insight
+  isRead: boolean("is_read").default(false),
+  validUntil: timestamp("valid_until"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Relations
+export const usersRelations = relations(users, ({ many, one }) => ({
+  transactions: many(transactions),
+  savingsGoals: many(savingsGoals),
+  userAchievements: many(userAchievements),
+  userProgress: many(userProgress),
+  aiInsights: many(aiInsights),
+  categories: many(categories),
+  parent: one(users, {
+    fields: [users.parentId],
+    references: [users.id],
+  }),
+}));
+
+export const transactionsRelations = relations(transactions, ({ one }) => ({
+  user: one(users, {
+    fields: [transactions.userId],
+    references: [users.id],
+  }),
+  category: one(categories, {
+    fields: [transactions.categoryId],
+    references: [categories.id],
+  }),
+}));
+
+export const savingsGoalsRelations = relations(savingsGoals, ({ one }) => ({
+  user: one(users, {
+    fields: [savingsGoals.userId],
+    references: [users.id],
+  }),
+}));
+
+export const userAchievementsRelations = relations(userAchievements, ({ one }) => ({
+  user: one(users, {
+    fields: [userAchievements.userId],
+    references: [users.id],
+  }),
+  achievement: one(achievements, {
+    fields: [userAchievements.achievementId],
+    references: [achievements.id],
+  }),
+}));
+
+export const userProgressRelations = relations(userProgress, ({ one }) => ({
+  user: one(users, {
+    fields: [userProgress.userId],
+    references: [users.id],
+  }),
+  content: one(educationContent, {
+    fields: [userProgress.contentId],
+    references: [educationContent.id],
+  }),
+}));
+
+export const aiInsightsRelations = relations(aiInsights, ({ one }) => ({
+  user: one(users, {
+    fields: [aiInsights.userId],
+    references: [users.id],
+  }),
+}));
+
+export const categoriesRelations = relations(categories, ({ one, many }) => ({
+  user: one(users, {
+    fields: [categories.userId],
+    references: [users.id],
+  }),
+  transactions: many(transactions),
+}));
+
+// Insert schemas
+export const insertUserSchema = createInsertSchema(users).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertTransactionSchema = createInsertSchema(transactions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertSavingsGoalSchema = createInsertSchema(savingsGoals).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertCategorySchema = createInsertSchema(categories).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertEducationContentSchema = createInsertSchema(educationContent).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertUserProgressSchema = createInsertSchema(userProgress).omit({
+  id: true,
+  lastAccessedAt: true,
+});
+
+export const insertAiInsightSchema = createInsertSchema(aiInsights).omit({
+  id: true,
+  createdAt: true,
+});
+
+// Types
+export type UpsertUser = typeof users.$inferInsert;
+export type User = typeof users.$inferSelect;
+export type InsertTransaction = z.infer<typeof insertTransactionSchema>;
+export type Transaction = typeof transactions.$inferSelect;
+export type InsertSavingsGoal = z.infer<typeof insertSavingsGoalSchema>;
+export type SavingsGoal = typeof savingsGoals.$inferSelect;
+export type InsertCategory = z.infer<typeof insertCategorySchema>;
+export type Category = typeof categories.$inferSelect;
+export type EducationContent = typeof educationContent.$inferSelect;
+export type UserProgress = typeof userProgress.$inferSelect;
+export type Achievement = typeof achievements.$inferSelect;
+export type UserAchievement = typeof userAchievements.$inferSelect;
+export type AiInsight = typeof aiInsights.$inferSelect;
+export type InsertAiInsight = z.infer<typeof insertAiInsightSchema>;
