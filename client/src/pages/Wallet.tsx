@@ -34,7 +34,6 @@ export default function Wallet() {
   });
 
   const { data: spendingTrends = [] } = useQuery({
-    queryKey: ["/api/spending/trends"],
     queryKey: ["/api/spending/trends", { days: 7 }],
   });
 
