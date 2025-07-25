@@ -73,11 +73,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const transaction = await storage.createTransaction(validatedData);
       
-      // Update user balance if it's an expense
-      if (transaction.type === 'expense') {
-        const user = await storage.getUser(userId);
-        if (user) {
-          const newBalance = (parseFloat(user.balance) - parseFloat(transaction.amount)).toString();
+      // Update user balance based on transaction type
+      const user = await storage.getUser(userId);
+      if (user) {
+        let newBalance: string;
+        if (transaction.type === 'expense') {
+          newBalance = (parseFloat(user.balance || "0") - parseFloat(transaction.amount)).toString();
+        } else if (transaction.type === 'income') {
+          newBalance = (parseFloat(user.balance || "0") + parseFloat(transaction.amount)).toString();
+        } else {
+          newBalance = user.balance || "0"; // For transfer type, no balance change
+        }
+        
+        if (transaction.type === 'expense' || transaction.type === 'income') {
           await storage.updateUserBalance(userId, newBalance);
         }
       }

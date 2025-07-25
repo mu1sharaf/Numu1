@@ -21,19 +21,19 @@ export default function Wallet() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: user } = useQuery({
+  const { data: user } = useQuery<any>({
     queryKey: ["/api/auth/user"],
   });
 
-  const { data: transactions = [] } = useQuery({
+  const { data: transactions = [] } = useQuery<any[]>({
     queryKey: ["/api/transactions"],
   });
 
-  const { data: categories = [] } = useQuery({
+  const { data: categories = [] } = useQuery<any[]>({
     queryKey: ["/api/categories"],
   });
 
-  const { data: spendingTrends = [] } = useQuery({
+  const { data: spendingTrends = [] } = useQuery<any[]>({
     queryKey: ["/api/spending/trends", { days: 7 }],
   });
 
@@ -62,8 +62,7 @@ export default function Wallet() {
 
   const topUpMutation = useMutation({
     mutationFn: async (amount: string) => {
-      const newBalance = (parseFloat(user?.balance || "0") + parseFloat(amount)).toString();
-      await apiRequest("PATCH", "/api/user/balance", { amount: newBalance });
+      // Create income transaction - this will automatically update the balance in the backend
       await apiRequest("POST", "/api/transactions", {
         amount,
         type: "income",
