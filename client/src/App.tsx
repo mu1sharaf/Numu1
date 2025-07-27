@@ -66,8 +66,8 @@ function Router() {
       {/* Regular App Routes */}
       {isLoading || !isAuthenticated ? (
         <>
-          <Route path="/" component={Login} />
-          <Route path="/landing" component={Landing} />
+          <Route path="/" component={Landing} />
+          <Route path="/login" component={Login} />
         </>
       ) : (
         <>
