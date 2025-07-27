@@ -65,7 +65,12 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       icon: BookOpen, 
       label: "تعلم", 
       color: "text-green-500",
-      bgColor: "bg-green-100 dark:bg-green-900/30"
+      bgColor: "bg-green-100 dark:bg-green-900/30",
+      hasSubItems: true,
+      subItems: [
+        { path: "/children/games", label: "ألعاب", icon: Gamepad2 },
+        { path: "/children/stories", label: "قصص", icon: BookOpen }
+      ]
     },
     { 
       path: "/children/goals", 
@@ -80,20 +85,6 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       label: "حاسبة", 
       color: "text-indigo-500",
       bgColor: "bg-indigo-100 dark:bg-indigo-900/30"
-    },
-    { 
-      path: "/children/games", 
-      icon: Gamepad2, 
-      label: "ألعاب", 
-      color: "text-yellow-500",
-      bgColor: "bg-yellow-100 dark:bg-yellow-900/30"
-    },
-    { 
-      path: "/children/stories", 
-      icon: BookOpen, 
-      label: "قصص", 
-      color: "text-orange-500",
-      bgColor: "bg-orange-100 dark:bg-orange-900/30"
     },
   ];
 

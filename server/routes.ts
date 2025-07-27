@@ -59,7 +59,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Valid amount is required" });
       }
 
-      const user = await storage.updateChildBalance(userId, amount);
+      const user = await storage.updateUserChildBalance(userId, amount);
       res.json(user);
     } catch (error) {
       console.error("Error updating child balance:", error);
@@ -506,11 +506,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.getUser(userId);
       
       res.json({
-        balance: parseFloat(user?.balance || "0"),
+        balance: parseFloat(user?.childBalance || "150"),
         todaySavings: 5,
         weekSavings: 25,
         monthSavings: 100,
-        totalSavings: parseFloat(user?.balance || "0"),
+        totalSavings: parseFloat(user?.childBalance || "150"),
         streak: 3
       });
     } catch (error) {
@@ -530,11 +530,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const user = await storage.getUser(userId);
       if (user) {
-        const newBalance = (parseFloat(user.balance || "0") + amount).toString();
-        await storage.updateUserBalance(userId, newBalance);
+        const newChildBalance = (parseFloat(user.childBalance || "150") + amount).toString();
+        await storage.updateUserChildBalance(userId, newChildBalance);
         
         // Award points for saving
-        const newPoints = (parseInt(user.points || "0") + Math.floor(amount)).toString();
+        const newPoints = parseInt(user.points || "0") + Math.floor(amount);
         await storage.updateUserPoints(userId, newPoints);
       }
 
@@ -555,9 +555,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const user = await storage.getUser(userId);
-      if (user && parseFloat(user.balance || "0") >= amount) {
-        const newBalance = (parseFloat(user.balance || "0") - amount).toString();
-        await storage.updateUserBalance(userId, newBalance);
+      if (user && parseFloat(user.childBalance || "150") >= amount) {
+        const newChildBalance = (parseFloat(user.childBalance || "150") - amount).toString();
+        await storage.updateUserChildBalance(userId, newChildBalance);
       } else {
         return res.status(400).json({ message: "Insufficient balance" });
       }

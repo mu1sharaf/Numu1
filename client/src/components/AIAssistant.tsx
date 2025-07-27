@@ -168,7 +168,7 @@ export default function AIAssistant({ mode = 'adult', isOpen, onToggle }: AIAssi
     return (
       <Button
         onClick={onToggle}
-        className={`fixed bottom-20 right-6 w-14 h-14 rounded-full shadow-lg z-50 ${
+        className={`fixed bottom-24 right-6 w-14 h-14 rounded-full shadow-lg z-50 ${
           mode === 'child' ? 
             'bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600' :
             'bg-black hover:bg-gray-800'
@@ -180,7 +180,7 @@ export default function AIAssistant({ mode = 'adult', isOpen, onToggle }: AIAssi
   }
 
   return (
-    <div className={`fixed bottom-20 right-6 w-96 h-[500px] z-50 ${isMinimized ? 'h-16' : ''}`}>
+    <div className={`fixed bottom-24 right-6 w-96 h-[500px] z-50 ${isMinimized ? 'h-16' : ''}`}>
       <Card className={`h-full border-2 shadow-xl ${
         mode === 'child' ? 'border-pink-300 bg-gradient-to-br from-pink-50 to-purple-50 dark:from-pink-900/20 dark:to-purple-900/20' : 'border-gray-800 bg-white dark:bg-gray-900'
       }`}>
