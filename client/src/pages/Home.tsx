@@ -35,10 +35,12 @@ import {
 } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
+import { useLocation } from "wouter";
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
   const [isEmotionalTipsExpanded, setIsEmotionalTipsExpanded] = useState(false);
+  const [, setLocation] = useLocation();
   
   const { data: dashboardData, isLoading, refetch: refetchDashboard } = useQuery({
     queryKey: ["/api/dashboard"],
@@ -146,6 +148,7 @@ export default function Home() {
           <div className="grid grid-cols-4 gap-3">
             <Button
               variant="ghost"
+              onClick={() => setLocation('/wallet')}
               className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
             >
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
@@ -155,6 +158,7 @@ export default function Home() {
             </Button>
             <Button
               variant="ghost"
+              onClick={() => setLocation('/goals')}
               className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
             >
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
@@ -164,6 +168,7 @@ export default function Home() {
             </Button>
             <Button
               variant="ghost"
+              onClick={() => setLocation('/education')}
               className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
             >
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
@@ -173,6 +178,7 @@ export default function Home() {
             </Button>
             <Button
               variant="ghost"
+              onClick={() => setLocation('/profile')}
               className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
             >
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
@@ -307,7 +313,12 @@ export default function Home() {
                 <TrendingUp className="w-5 h-5 ml-2 text-black dark:text-white" />
                 أهداف الادخار
               </h3>
-                <Button variant="ghost" size="sm" className="text-primary">
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setLocation('/goals')}
+                  className="text-primary"
+                >
                   + إضافة هدف
                 </Button>
               </div>
@@ -354,7 +365,7 @@ export default function Home() {
               <div className="flex items-center space-x-1 space-x-reverse">
                 <ArrowUpRight className="w-5 h-5 text-black dark:text-white" />
                 <span className="font-bold text-gray-800 dark:text-gray-200">
-                  {user?.points || 0}
+                  {user?.points || 150} نقطة
                 </span>
               </div>
             </div>
@@ -398,7 +409,12 @@ export default function Home() {
                 <Wallet className="w-5 h-5 ml-2 text-black dark:text-white" />
                 المعاملات الأخيرة
               </h3>
-              <Button variant="ghost" size="sm" className="text-primary">
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => setLocation('/wallet')}
+                className="text-primary"
+              >
                 عرض الكل
               </Button>
             </div>
@@ -443,6 +459,71 @@ export default function Home() {
                   <p>لا توجد معاملات حديثة</p>
                 </div>
               )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Educational Progress */}
+        <Card className="border-0 shadow-md">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
+                <BookOpen className="w-5 h-5 ml-2 text-black dark:text-white" />
+                التقدم التعليمي
+              </h3>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => setLocation('/education')}
+                className="text-primary"
+              >
+                عرض المزيد
+              </Button>
+            </div>
+            
+            <div className="space-y-4">
+              <div className="flex items-center justify-between p-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800">
+                <div className="flex items-center space-x-3 space-x-reverse">
+                  <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-800 rounded-full flex items-center justify-center">
+                    <BookOpen className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-emerald-900 dark:text-emerald-100">أساسيات الادخار</p>
+                    <p className="text-sm text-emerald-700 dark:text-emerald-300">مكتمل</p>
+                  </div>
+                </div>
+                <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-800 rounded-full flex items-center justify-center">
+                  <Award className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                </div>
+              </div>
+              
+              <div className="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800">
+                <div className="flex items-center space-x-3 space-x-reverse">
+                  <div className="w-10 h-10 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center">
+                    <BarChart3 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-blue-900 dark:text-blue-100">إدارة الميزانية</p>
+                    <p className="text-sm text-blue-700 dark:text-blue-300">75% مكتمل</p>
+                  </div>
+                </div>
+                <div className="w-12 h-2 bg-blue-200 dark:bg-blue-800 rounded-full">
+                  <div className="w-9 h-2 bg-blue-500 rounded-full"></div>
+                </div>
+              </div>
+              
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+                <div className="flex items-center space-x-3 space-x-reverse">
+                  <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-gray-500" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-700 dark:text-gray-300">الاستثمار الأساسي</p>
+                    <p className="text-sm text-gray-500">غير مبدوء</p>
+                  </div>
+                </div>
+                <div className="w-6 h-6 border-2 border-gray-300 dark:border-gray-600 rounded-full"></div>
+              </div>
             </div>
           </CardContent>
         </Card>
