@@ -171,3 +171,5 @@ Preferred communication style: Simple, everyday language.
 - ✓ Adjusted AI chat bot position to avoid covering bottom navigation (moved from bottom-6 to bottom-20)
 - ✓ Fixed home button navigation to point to /home instead of root for proper wallet access
 - ✓ Enhanced children's layout with proper "الرئيسية" label instead of "البيت"
+- ✓ Made emotional control tips section collapsible with expand/collapse functionality
+- ✓ Added ChevronUp/ChevronDown icons for better user experience in collapsible sections
