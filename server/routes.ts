@@ -10,7 +10,7 @@ import {
   insertUserProgressSchema,
   insertAiInsightSchema 
 } from "@shared/schema";
-import { analyzeSpendingPatterns, generateSavingsAdvice, generateEducationalContent } from "./openai";
+import { analyzeSpendingPatterns, generateSavingsAdvice, generateEducationalContent, generateEmotionalControlAdvice } from "./openai";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
@@ -368,6 +368,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error marking insight as read:", error);
       res.status(500).json({ message: "Failed to mark insight as read" });
+    }
+  });
+
+  // Generate emotional control advice
+  app.post('/api/insights/emotional-control', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Get recent transactions to analyze spending pattern
+      const transactions = await storage.getTransactionsByUser(userId, 20);
+      
+      // Analyze spending pattern
+      let spendingPattern = "normal";
+      if (transactions.length > 0) {
+        const recentCount = transactions.filter(t => 
+          t.createdAt && new Date(t.createdAt).getTime() > Date.now() - 7 * 24 * 60 * 60 * 1000
+        ).length;
+        
+        if (recentCount > 10) spendingPattern = "frequent";
+        else if (recentCount < 2) spendingPattern = "minimal";
+      }
+      
+      const advice = await generateEmotionalControlAdvice(userId, transactions, spendingPattern);
+      
+      // Save the advice to database
+      const savedAdvice = await storage.createAiInsight({
+        userId,
+        type: advice.type,
+        title: advice.title,
+        titleAr: advice.titleAr,
+        message: advice.message,
+        messageAr: advice.messageAr,
+        data: { priority: advice.priority, spendingPattern },
+      });
+
+      res.json(savedAdvice);
+    } catch (error) {
+      console.error("Error generating emotional control advice:", error);
+      res.status(500).json({ message: "Failed to generate emotional control advice" });
     }
   });
 

@@ -162,3 +162,7 @@ Preferred communication style: Simple, everyday language.
 - ✓ Added password protection for switching from children's mode to adult mode (default: 1234)
 - ✓ Removed "parental controls" references from adult wallet descriptions - controls are only for children's wallets
 - ✓ Enhanced children's layout with secure password modal for mode switching
+- ✓ Enhanced AI system to focus on emotional control and impulse management in financial decisions
+- ✓ Added dedicated "Emotional Control Tips" section in Home page with practical advice
+- ✓ Integrated behavioral finance advice: 24-hour rule, self-reflection questions, and breathing techniques
+- ✓ Updated AI prompts to emphasize patience, self-discipline, and avoiding emotional spending triggers

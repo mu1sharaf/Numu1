@@ -27,7 +27,8 @@ import {
   PieChart,
   LineChart,
   Award,
-  Shield
+  Shield,
+  Heart
 } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
@@ -227,6 +228,53 @@ export default function Home() {
             </CardContent>
           </Card>
         )}
+
+        {/* Emotional Control Tips */}
+        <Card className="bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20 border border-orange-200 dark:border-orange-800 shadow-lg">
+          <CardContent className="p-6">
+            <div className="flex items-center mb-4">
+              <div className="w-10 h-10 bg-orange-100 dark:bg-orange-800 rounded-xl flex items-center justify-center ml-3">
+                <Heart className="w-5 h-5 text-orange-600 dark:text-orange-400" />
+              </div>
+              <div>
+                <h3 className="font-bold text-lg text-orange-900 dark:text-orange-100">تحكم في مشاعرك المالية</h3>
+                <p className="text-sm text-orange-700 dark:text-orange-300">نصائح للتحكم في العواطف والتسرع</p>
+              </div>
+            </div>
+            
+            <div className="space-y-4">
+              <div className="flex items-start space-x-3 space-x-reverse">
+                <div className="w-6 h-6 bg-orange-200 dark:bg-orange-700 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <span className="text-xs font-bold text-orange-800 dark:text-orange-200">1</span>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-orange-900 dark:text-orange-100 mb-1">قاعدة الـ 24 ساعة</p>
+                  <p className="text-xs text-orange-700 dark:text-orange-300">قبل أي شراء غير ضروري، انتظر يوماً كاملاً للتفكير</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start space-x-3 space-x-reverse">
+                <div className="w-6 h-6 bg-orange-200 dark:bg-orange-700 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <span className="text-xs font-bold text-orange-800 dark:text-orange-200">2</span>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-orange-900 dark:text-orange-100 mb-1">توقف واسأل نفسك</p>
+                  <p className="text-xs text-orange-700 dark:text-orange-300">هل أحتاج هذا حقاً؟ أم أنني أشتري بسبب المشاعر؟</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start space-x-3 space-x-reverse">
+                <div className="w-6 h-6 bg-orange-200 dark:bg-orange-700 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <span className="text-xs font-bold text-orange-800 dark:text-orange-200">3</span>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-orange-900 dark:text-orange-100 mb-1">تنفس بعمق</p>
+                  <p className="text-xs text-orange-700 dark:text-orange-300">عند الرغبة في الشراء، خذ 3 أنفاس عميقة وعد إلى 10</p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Savings Goals */}
         {savingsGoals.length > 0 && (
