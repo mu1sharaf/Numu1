@@ -13,11 +13,11 @@ export default function Layout({ children, showNavigation = true, showAI = false
   const [location] = useLocation();
   const [isAIOpen, setIsAIOpen] = useState(false);
 
-  // Auto-open AI assistant on wallet pages
+  // Don't auto-open AI assistant, just make it available on wallet pages
   useEffect(() => {
     const walletPages = ['/home', '/children'];
-    if (walletPages.includes(location)) {
-      setIsAIOpen(true);
+    if (!walletPages.includes(location)) {
+      setIsAIOpen(false);
     }
   }, [location]);
 
