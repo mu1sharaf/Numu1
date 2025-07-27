@@ -49,6 +49,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Children's balance update endpoint
+  app.patch('/api/children/balance', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { amount } = req.body;
+      
+      if (!amount || isNaN(parseFloat(amount))) {
+        return res.status(400).json({ message: "Valid amount is required" });
+      }
+
+      const user = await storage.updateChildBalance(userId, amount);
+      res.json(user);
+    } catch (error) {
+      console.error("Error updating child balance:", error);
+      res.status(500).json({ message: "Failed to update child balance" });
+    }
+  });
+
   app.patch('/api/user/points', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
@@ -452,7 +470,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.getUser(userId);
       
       res.json({
-        balance: parseFloat(user?.balance || "0"),
+        balance: parseFloat(user?.childBalance || "100.00"), // Use separate child balance
         weeklyAllowance: 50, // Fixed weekly allowance for children
         savingsGoals: [], // Simplified for children
         achievements: [],

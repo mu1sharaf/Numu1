@@ -132,7 +132,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-4xl font-bold mb-3">
-                {formatCurrency(parseFloat(user?.balance || "0"))}
+                {formatCurrency(parseFloat(user?.balance || "1500"))}
               </p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center">

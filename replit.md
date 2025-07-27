@@ -184,3 +184,7 @@ Preferred communication style: Simple, everyday language.
 - ✓ Added comprehensive educational content with AI-generated lessons for all categories
 - ✓ Enhanced lessons with detailed content previews and progress tracking
 - ✓ Added educational content for basics, investment, and budgeting sections
+- ✓ Implemented separate balance system: Adults have 1500 SAR, Children have 150 SAR
+- ✓ Added childBalance column to users table and updated database schema
+- ✓ Created separate API endpoints for children's balance management
+- ✓ Fixed balance separation between adult and children modes
