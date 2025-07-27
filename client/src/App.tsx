@@ -13,6 +13,7 @@ import Wallet from "@/pages/Wallet";
 import Education from "@/pages/Education";
 import Goals from "@/pages/Goals";
 import Profile from "@/pages/Profile";
+import SavingsCalculator from "@/pages/SavingsCalculator";
 import ChildrenMode from "@/pages/ChildrenMode";
 import ChildrenPiggyBank from "@/pages/ChildrenPiggyBank";
 import ChildrenLearn from "@/pages/ChildrenLearn";
@@ -78,6 +79,7 @@ function Router() {
           <Route path="/wallet" component={Wallet} />
           <Route path="/education" component={Education} />
           <Route path="/goals" component={Goals} />
+          <Route path="/calculator" component={SavingsCalculator} />
           <Route path="/profile" component={Profile} />
           <Route path="/parental" component={ParentalDashboard} />
         </>

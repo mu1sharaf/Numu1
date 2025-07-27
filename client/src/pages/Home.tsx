@@ -31,7 +31,8 @@ import {
   Shield,
   Heart,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Calculator
 } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
@@ -145,7 +146,8 @@ export default function Home() {
           </Card>
 
           {/* Quick Actions */}
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3">
+            {/* Row 1 */}
             <Button
               variant="ghost"
               onClick={() => setLocation('/wallet')}
@@ -166,6 +168,18 @@ export default function Home() {
               </div>
               <span className="text-xs font-medium">الأهداف</span>
             </Button>
+            
+            {/* Row 2 */}
+            <Button
+              variant="ghost"
+              onClick={() => setLocation('/calculator')}
+              className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
+            >
+              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
+                <Calculator className="w-5 h-5" />
+              </div>
+              <span className="text-xs font-medium">حاسبة الادخار</span>
+            </Button>
             <Button
               variant="ghost"
               onClick={() => setLocation('/education')}
@@ -175,16 +189,6 @@ export default function Home() {
                 <BookOpen className="w-5 h-5" />
               </div>
               <span className="text-xs font-medium">التعلم</span>
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() => setLocation('/profile')}
-              className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
-            >
-              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
-                <Star className="w-5 h-5" />
-              </div>
-              <span className="text-xs font-medium">المزيد</span>
             </Button>
           </div>
           
