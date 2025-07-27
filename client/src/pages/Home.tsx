@@ -21,7 +21,13 @@ import {
   Wallet,
   Target,
   BookOpen,
-  Star
+  Star,
+  ArrowUpRight,
+  BarChart3,
+  PieChart,
+  LineChart,
+  Award,
+  Shield
 } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
@@ -228,7 +234,7 @@ export default function Home() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
-                <Target className="w-5 h-5 ml-2 text-black dark:text-white" />
+                <TrendingUp className="w-5 h-5 ml-2 text-black dark:text-white" />
                 أهداف الادخار
               </h3>
                 <Button variant="ghost" size="sm" className="text-primary">
@@ -245,7 +251,7 @@ export default function Home() {
                     <div key={goal.id} className="border border-gray-100 dark:border-gray-700 rounded-xl p-4">
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center space-x-2 space-x-reverse">
-                          <Target className="w-6 h-6 text-black dark:text-white" />
+                          <ArrowUpRight className="w-6 h-6 text-black dark:text-white" />
                           <p className="font-medium text-gray-800 dark:text-gray-200">
                             {goal.titleAr || goal.title}
                           </p>
@@ -272,11 +278,11 @@ export default function Home() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
-                <Target className="w-5 h-5 ml-2 text-black dark:text-white" />
+                <Award className="w-5 h-5 ml-2 text-black dark:text-white" />
                 الإنجازات
               </h3>
               <div className="flex items-center space-x-1 space-x-reverse">
-                <Star className="w-5 h-5 text-black dark:text-white" />
+                <ArrowUpRight className="w-5 h-5 text-black dark:text-white" />
                 <span className="font-bold text-gray-800 dark:text-gray-200">
                   {user?.points || 0}
                 </span>
@@ -285,12 +291,12 @@ export default function Home() {
             
             <div className="grid grid-cols-3 gap-3">
               {[
-                { Icon: Target, title: "موفر ماهر", unlocked: true },
-                { Icon: TrendingUp, title: "محلل مالي", unlocked: true },
-                { Icon: BookOpen, title: "طالب نشط", unlocked: true },
-                { Icon: Star, title: "التحدي اليومي", unlocked: false },
-                { Icon: Coffee, title: "حارس الأمان", unlocked: false },
-                { Icon: Plus, title: "قريباً", unlocked: false },
+                { Icon: ArrowUpRight, title: "موفر ماهر", unlocked: true },
+                { Icon: LineChart, title: "محلل مالي", unlocked: true },
+                { Icon: BarChart3, title: "طالب نشط", unlocked: true },
+                { Icon: TrendingUp, title: "التحدي اليومي", unlocked: false },
+                { Icon: Shield, title: "حارس الأمان", unlocked: false },
+                { Icon: Award, title: "قريباً", unlocked: false },
               ].map((achievement, index) => (
                 <div
                   key={index}

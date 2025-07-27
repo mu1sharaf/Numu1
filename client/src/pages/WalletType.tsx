@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Users, User, Shield, Settings } from "lucide-react";
+import { Users, User, Shield, Settings, TrendingUp, BarChart3 } from "lucide-react";
 import { useLocation } from "wouter";
 import Layout from "@/components/Layout";
 
@@ -42,7 +42,7 @@ export default function WalletType() {
 
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center gap-3 text-[hsl(30,20%,25%)]">
-                      <Settings className="w-4 h-4" />
+                      <TrendingUp className="w-4 h-4" />
                       <span>إدارة كاملة للحسابات</span>
                     </div>
                     <div className="flex items-center gap-3 text-[hsl(30,20%,25%)]">
@@ -50,7 +50,7 @@ export default function WalletType() {
                       <span>إنشاء محافظ للأطفال</span>
                     </div>
                     <div className="flex items-center gap-3 text-[hsl(30,20%,25%)]">
-                      <Shield className="w-4 h-4" />
+                      <BarChart3 className="w-4 h-4" />
                       <span>رقابة أبوية وتقارير AI</span>
                     </div>
                   </div>

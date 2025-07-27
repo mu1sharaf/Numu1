@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, Settings, FileText, Plus, Eye, Shield } from "lucide-react";
+import { Users, Settings, FileText, Plus, Eye, Shield, Bot, ArrowUpRight, LineChart, BarChart3, TrendingUp } from "lucide-react";
 import Layout from "@/components/Layout";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 
@@ -140,7 +140,10 @@ export default function ParentalDashboard() {
                       </div>
                       <div className="flex justify-between items-center">
                         <span className="text-sm text-[hsl(25,40%,40%)]">النقاط:</span>
-                        <span className="font-semibold text-[hsl(42,55%,65%)]">{child.points} نقطة</span>
+                        <div className="flex items-center">
+                          <ArrowUpRight className="w-4 h-4 text-black dark:text-white ml-1" />
+                          <span className="font-semibold text-[hsl(30,20%,25%)]">{child.points}</span>
+                        </div>
                       </div>
                       <Button
                         size="sm"

@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { TrendingUp, ArrowUpRight, BookOpen, BarChart3 } from "lucide-react";
 import Layout from "@/components/Layout";
 import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 
@@ -53,25 +54,25 @@ export default function Landing() {
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div className="text-center p-3">
                     <div className="w-14 h-14 bg-gradient-to-br from-[hsl(25,40%,40%)] to-[hsl(25,35%,50%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
-                      <span className="text-xl text-black">🌱</span>
+                      <TrendingUp className="w-6 h-6 text-white" />
                     </div>
                     <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">النمو المالي</p>
                   </div>
                   <div className="text-center p-3">
                     <div className="w-14 h-14 bg-gradient-to-br from-[hsl(42,55%,65%)] to-[hsl(42,50%,70%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
-                      <span className="text-xl text-black">🎯</span>
+                      <ArrowUpRight className="w-6 h-6 text-black" />
                     </div>
                     <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">أهداف الادخار</p>
                   </div>
                   <div className="text-center p-3">
                     <div className="w-14 h-14 bg-gradient-to-br from-[hsl(35,30%,75%)] to-[hsl(35,25%,80%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
-                      <span className="text-xl text-black">📚</span>
+                      <BookOpen className="w-6 h-6 text-black" />
                     </div>
                     <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">التعليم المالي</p>
                   </div>
                   <div className="text-center p-3">
                     <div className="w-14 h-14 bg-gradient-to-br from-[hsl(48,35%,90%)] to-[hsl(45,30%,92%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
-                      <span className="text-xl text-black">🏆</span>
+                      <BarChart3 className="w-6 h-6 text-black" />
                     </div>
                     <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">الإنجازات</p>
                   </div>
