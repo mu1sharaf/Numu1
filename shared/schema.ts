@@ -36,7 +36,7 @@ export const users = pgTable("users", {
   profileImageUrl: varchar("profile_image_url"),
   balance: decimal("balance", { precision: 10, scale: 2 }).default("0.00"),
   points: integer("points").default(0),
-  accountType: varchar("account_type").$type<"adult" | "child">().default("adult"),
+  isChild: boolean("is_child").default(false),
   parentId: varchar("parent_id"),
   nafathId: varchar("nafath_id").unique(),
   pin: varchar("pin"),

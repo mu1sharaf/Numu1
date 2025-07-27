@@ -148,10 +148,13 @@ export class DatabaseStorage implements IStorage {
       .where(eq(aiTrainingData.userId, userId));
     
     if (category) {
-      query = query.where(and(
-        eq(aiTrainingData.userId, userId),
-        eq(aiTrainingData.category, category as any)
-      ));
+      query = db
+        .select()
+        .from(aiTrainingData)
+        .where(and(
+          eq(aiTrainingData.userId, userId),
+          eq(aiTrainingData.category, category as any)
+        ));
     }
     
     return await query.orderBy(desc(aiTrainingData.createdAt));
@@ -180,7 +183,7 @@ export class DatabaseStorage implements IStorage {
       .insert(users)
       .values({
         ...childData,
-        accountType: "child"
+        isChild: true
       })
       .returning();
     return newChild;
@@ -274,7 +277,14 @@ export class DatabaseStorage implements IStorage {
     }
     
     if (conditions.length > 1) {
-      query = query.where(and(...conditions));
+      query = db
+        .select({
+          categoryId: transactions.categoryId,
+          total: sum(transactions.amount),
+          count: count(transactions.id),
+        })
+        .from(transactions)
+        .where(and(...conditions));
     }
 
     return await query.groupBy(transactions.categoryId);
