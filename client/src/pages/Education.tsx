@@ -63,21 +63,84 @@ export default function Education() {
       emoji: "💰",
       color: "from-emerald-500 to-emerald-600",
       videos: [],
-      lessons: []
+      lessons: [
+        {
+          id: "basics-lesson-1",
+          title: "ما هو المال وأهميته",
+          titleAr: "ما هو المال وأهميته",
+          difficulty: "beginner",
+          duration: "8",
+          progress: 100,
+          completed: true,
+          content: "المال هو وسيلة التبادل التي نستخدمها لشراء السلع والخدمات. يُعتبر المال أداة مهمة في حياتنا اليومية، فهو يساعدنا على تلبية احتياجاتنا الأساسية مثل الطعام والسكن والملبس. كما يمكن استخدام المال لتحقيق أهدافنا المستقبلية من خلال الادخار والاستثمار. من المهم أن نتعلم كيفية إدارة المال بحكمة منذ الصغر."
+        },
+        {
+          id: "basics-lesson-2",
+          title: "الفرق بين الحاجات والرغبات",
+          titleAr: "الفرق بين الحاجات والرغبات",
+          difficulty: "beginner",
+          duration: "6",
+          progress: 80,
+          completed: false,
+          content: "الحاجات هي الأشياء الضرورية للبقاء والعيش بكرامة، مثل الطعام والماء والمأوى والتعليم والرعاية الصحية. أما الرغبات فهي الأشياء التي نريدها ولكنها ليست ضرورية للبقاء، مثل الألعاب الإضافية أو الملابس الفاخرة. فهم هذا الفرق مهم جداً في اتخاذ قرارات مالية حكيمة وترتيب الأولويات."
+        }
+      ]
     },
     investment: {
       title: "الاستثمار", 
       emoji: "📈",
       color: "from-purple-500 to-purple-600",
       videos: [],
-      lessons: []
+      lessons: [
+        {
+          id: "investment-lesson-1",
+          title: "مقدمة في الاستثمار",
+          titleAr: "مقدمة في الاستثمار",
+          difficulty: "intermediate",
+          duration: "12",
+          progress: 0,
+          completed: false,
+          content: "الاستثمار هو استخدام المال لشراء أصول أو أدوات مالية بهدف تحقيق عوائد مالية في المستقبل. يمكن الاستثمار في أشياء مختلفة مثل الأسهم، السندات، العقارات، أو الذهب. الهدف من الاستثمار هو نمو رأس المال مع مرور الوقت. من المهم فهم أن كل استثمار يحمل مخاطر، لذلك يجب التعلم والاستعانة بالخبراء قبل اتخاذ قرارات استثمارية."
+        },
+        {
+          id: "investment-lesson-2",
+          title: "أنواع الاستثمارات الأساسية",
+          titleAr: "أنواع الاستثمارات الأساسية",
+          difficulty: "intermediate",
+          duration: "15",
+          progress: 0,
+          completed: false,
+          content: "هناك عدة أنواع من الاستثمارات: 1) الأسهم: شراء حصة في شركة. 2) السندات: إقراض المال للحكومة أو الشركات مقابل فوائد. 3) الصناديق الاستثمارية: تجميع أموال عدة مستثمرين لاستثمارها في محفظة متنوعة. 4) العقارات: شراء الأراضي أو المباني. 5) الذهب والمعادن النفيسة. كل نوع له مميزاته ومخاطره الخاصة."
+        }
+      ]
     },
     budget: {
       title: "الميزانية",
       emoji: "📊", 
       color: "from-amber-500 to-amber-600",
       videos: [],
-      lessons: []
+      lessons: [
+        {
+          id: "budget-lesson-1",
+          title: "كيفية إعداد ميزانية شخصية",
+          titleAr: "كيفية إعداد ميزانية شخصية",
+          difficulty: "beginner",
+          duration: "10",
+          progress: 100,
+          completed: true,
+          content: "الميزانية الشخصية هي خطة مالية تساعدك على تتبع دخلك ومصروفاتك. لإعداد ميزانية فعالة: 1) احسب إجمالي دخلك الشهري. 2) اكتب جميع مصروفاتك الثابتة (إيجار، فواتير). 3) حدد المصروفات المتغيرة (طعام، ترفيه). 4) خصص مبلغاً للادخار (10-20% من الدخل). 5) راجع ميزانيتك شهرياً وعدّلها حسب الحاجة."
+        },
+        {
+          id: "budget-lesson-2",
+          title: "قاعدة 50/30/20 في الميزانية",
+          titleAr: "قاعدة 50/30/20 في الميزانية",
+          difficulty: "beginner",
+          duration: "8",
+          progress: 60,
+          completed: false,
+          content: "قاعدة 50/30/20 هي طريقة بسيطة لتوزيع الدخل: 50% للحاجات الأساسية (إيجار، طعام، فواتير)، 30% للرغبات (ترفيه، تسوق، هوايات)، 20% للادخار والاستثمار. هذه القاعدة تساعد على تحقيق توازن صحي بين تلبية الاحتياجات الحالية والتخطيط للمستقبل."
+        }
+      ]
     }
   };
 
@@ -112,9 +175,24 @@ export default function Education() {
     }
   };
 
-  const averageProgress = userProgress.length > 0 
-    ? userProgress.reduce((sum, p) => sum + p.progress, 0) / userProgress.length 
-    : 0;
+  // Calculate realistic progress based on completed lessons
+  const getAllLessons = () => {
+    return Object.values(staticContent).reduce((acc, category) => {
+      return acc + category.lessons.length + category.videos.length;
+    }, 0);
+  };
+
+  const getCompletedLessons = () => {
+    return Object.values(staticContent).reduce((acc, category) => {
+      const completedLessons = category.lessons.filter(lesson => lesson.completed).length;
+      const watchedVideos = category.videos.filter(video => video.watched).length;
+      return acc + completedLessons + watchedVideos;
+    }, 0);
+  };
+
+  const totalLessons = getAllLessons();
+  const completedLessons = getCompletedLessons();
+  const averageProgress = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
 
   return (
     <Layout>
@@ -138,10 +216,10 @@ export default function Education() {
                 <p className="text-sm opacity-90">استمر في التعلم!</p>
               </div>
               <div className="text-right">
-                <div className="text-2xl font-bold">{Math.round(averageProgress)}%</div>
+                <div className="text-2xl font-bold">{averageProgress}%</div>
                 <div className="flex items-center">
                   <Star className="w-4 h-4 ml-1" />
-                  <span className="text-sm">{userProgress.filter(p => p.isCompleted).length} دروس مكتملة</span>
+                  <span className="text-sm">{completedLessons} من {totalLessons} دروس مكتملة</span>
                 </div>
               </div>
             </div>
@@ -355,6 +433,14 @@ export default function Education() {
                               <span className="font-medium">{Math.round(lesson.progress)}%</span>
                             </div>
                             <Progress value={lesson.progress} />
+                          </div>
+                        )}
+                        
+                        {lesson.content && (
+                          <div className="mt-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                              {lesson.content.substring(0, 200)}...
+                            </p>
                           </div>
                         )}
                       </Card>
