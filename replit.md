@@ -1,8 +1,8 @@
-# SmartFi - Smart Digital Wallet
+# نمو - تطبيق التعليم المالي من بنك الانماء
 
 ## Overview
 
-SmartFi is a comprehensive digital wallet application designed for youth and children, combining digital payments, financial education, cybersecurity, and AI-powered analytics. The platform provides an integrated experience from financial education to practical money management, serving multiple user demographics with features tailored to their needs.
+نمو هو تطبيق التعليم المالي الرسمي من بنك الانماء، مخصص لتعليم الأطفال والشباب أساسيات الإدارة المالية والادخار والاستثمار. يجمع التطبيق بين التعليم المالي التفاعلي والذكاء الاصطناعي وأدوات الادخار الآمنة، مع تركيز خاص على البيئة الآمنة للأطفال تحت إشراف أولياء الأمور.
 
 ## User Preferences
 
@@ -135,8 +135,19 @@ Preferred communication style: Simple, everyday language.
 - **Internationalization**: Built-in Arabic and English support for Middle Eastern markets
 
 ### Key Design Decisions
-- **Mobile-First**: Recognizing the target demographic's mobile usage patterns
+- **Arabic-First Design**: Primary focus on Arabic language with RTL layout support
+- **Alinma Bank Branding**: Official bank colors (Navy Blue #1a3f8f & Growth Green #2d8b57) and visual identity
+- **Parent-Child Architecture**: Dual interfaces for parents/guardians and children with safety controls
 - **AI Integration**: Leveraging AI for personalized financial education and insights
-- **Bilingual Support**: Arabic and English to serve the regional market
-- **Gamification**: Achievement system to encourage financial literacy
-- **Security Focus**: Comprehensive security measures for financial data protection
+- **Mobile-First**: Recognizing the target demographic's mobile usage patterns
+- **Banking Standards**: Compliance with Alinma Bank's security and regulatory requirements
+- **Gamification**: Achievement system to encourage financial literacy in children
+
+### Recent Changes (July 27, 2025)
+- ✓ Complete rebranding from "SmartFi" to "نمو" (Numu/Growth)
+- ✓ Updated visual identity to match Alinma Bank's official branding
+- ✓ Integrated Alinma Bank logo and color scheme throughout the application
+- ✓ Redesigned landing page with Arabic-first approach and bank-style interface
+- ✓ Updated HTML metadata with Arabic language and SEO optimization
+- ✓ Implemented gradient color schemes using Alinma Bank's official colors
+- → Currently fixing Home.tsx JSX structure issues and TypeScript errors

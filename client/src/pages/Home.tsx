@@ -17,9 +17,14 @@ import {
   ArrowDown,
   Gamepad2,
   TrendingUp,
-  Baby
+  Baby,
+  Wallet,
+  Target,
+  BookOpen,
+  Star
 } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
+import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
@@ -49,105 +54,140 @@ export default function Home() {
   const savingsGoals = dashboardData?.savingsGoals || [];
   const categorySpending = dashboardData?.categorySpending || [];
   const userAchievements = dashboardData?.userAchievements || [];
-  const aiInsights = insights || [];
+  const aiInsights = (insights as any[]) || [];
 
   return (
     <Layout>
       {/* Header */}
-      <header className="bg-gradient-to-br from-primary to-purple-600 dark:from-primary-700 dark:to-purple-800 text-white p-6 rounded-b-3xl">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center space-x-3 space-x-reverse">
-            <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-              <span className="text-lg">👤</span>
+      <header className="gradient-alinma text-white p-6 rounded-b-3xl relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-4 right-4 w-24 h-24 border border-white/20 rounded-full"></div>
+          <div className="absolute bottom-8 left-8 w-16 h-16 border border-white/20 rounded-full"></div>
+        </div>
+        
+        <div className="relative z-10">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4 space-x-reverse">
+              <div className="w-12 h-12 bg-white rounded-xl p-1.5 shadow-lg">
+                <img 
+                  src={alinmaLogo} 
+                  alt="بنك الانماء" 
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <p className="text-sm opacity-90">مرحباً في نمو،</p>
+                <p className="font-bold text-lg">
+                  {user?.firstName && user?.lastName 
+                    ? `${user.firstName} ${user.lastName}` 
+                    : "العضو المميز"
+                  }
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="text-sm opacity-90">مرحباً،</p>
-              <p className="font-semibold">
-                {user?.firstName && user?.lastName 
-                  ? `${user.firstName} ${user.lastName}` 
-                  : "المستخدم"
-                }
+            <div className="flex items-center space-x-2 space-x-reverse">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="w-11 h-11 bg-white/15 backdrop-blur-sm rounded-xl text-white hover:bg-white/25 transition-all duration-200"
+              >
+                <Bell className="w-5 h-5" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggleTheme}
+                className="w-11 h-11 bg-white/15 backdrop-blur-sm rounded-xl text-white hover:bg-white/25 transition-all duration-200"
+              >
+                {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+              </Button>
+            </div>
+          </div>
+          
+          {/* Balance Card */}
+          <Card className="bg-white/15 backdrop-blur-md border-0 mb-6 shadow-xl">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-sm opacity-90 flex items-center">
+                  <Wallet className="w-4 h-4 ml-2" />
+                  رصيد نمو
+                </p>
+                <div className="text-xs bg-white/20 px-2 py-1 rounded-full">
+                  حساب الأطفال
+                </div>
+              </div>
+              <p className="text-4xl font-bold mb-3">
+                {formatCurrency(parseFloat(user?.balance || "0"))}
               </p>
-            </div>
-          </div>
-          <div className="flex items-center space-x-2 space-x-reverse">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="w-10 h-10 bg-white/20 rounded-full text-white hover:bg-white/30"
-            >
-              <Bell className="w-5 h-5" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              className="w-10 h-10 bg-white/20 rounded-full text-white hover:bg-white/30"
-            >
-              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
-            </Button>
-          </div>
-        </div>
-        
-        {/* Balance Card */}
-        <Card className="bg-white/10 backdrop-blur-sm border-0 mb-4">
-          <CardContent className="p-4">
-            <p className="text-sm opacity-90 mb-1">رصيدك الحالي</p>
-            <p className="text-3xl font-bold">
-              {formatCurrency(parseFloat(user?.balance || "0"))}
-            </p>
-            <div className="flex items-center mt-2">
-              <TrendingUp className="w-4 h-4 text-emerald-400 ml-1" />
-              <span className="text-sm opacity-90">نمو هذا الشهر</span>
-            </div>
-          </CardContent>
-        </Card>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <div className="w-2 h-2 bg-[hsl(142,76%,46%)] rounded-full ml-2"></div>
+                  <span className="text-sm opacity-90">+٢٥٪ نمو هذا الشهر</span>
+                </div>
+                <TrendingUp className="w-5 h-5 text-[hsl(142,76%,46%)]" />
+              </div>
+            </CardContent>
+          </Card>
 
-        {/* Quick Actions */}
-        <div className="grid grid-cols-4 gap-3">
-          <Button
-            variant="ghost"
-            className="bg-white/20 backdrop-blur-sm rounded-xl p-3 h-auto flex-col text-white hover:bg-white/30"
-          >
-            <Send className="w-6 h-6 mb-2" />
-            <span className="text-xs">تحويل</span>
-          </Button>
-          <Button
-            variant="ghost"
-            className="bg-white/20 backdrop-blur-sm rounded-xl p-3 h-auto flex-col text-white hover:bg-white/30"
-          >
-            <HandCoins className="w-6 h-6 mb-2" />
-            <span className="text-xs">طلب</span>
-          </Button>
-          <Button
-            variant="ghost"
-            className="bg-white/20 backdrop-blur-sm rounded-xl p-3 h-auto flex-col text-white hover:bg-white/30"
-          >
-            <QrCode className="w-6 h-6 mb-2" />
-            <span className="text-xs">دفع</span>
-          </Button>
-          <Button
-            variant="ghost"
-            className="bg-white/20 backdrop-blur-sm rounded-xl p-3 h-auto flex-col text-white hover:bg-white/30"
-          >
-            <Plus className="w-6 h-6 mb-2" />
-            <span className="text-xs">شحن</span>
-          </Button>
-        </div>
-        
-        {/* Children's Mode Button */}
-        <div className="mt-4">
-          <Button
-            variant="ghost"
-            onClick={() => window.location.href = "/children"}
-            className="w-full bg-gradient-to-r from-pink-400 to-purple-500 backdrop-blur-sm rounded-xl p-4 h-auto text-white hover:from-pink-500 hover:to-purple-600"
-          >
-            <Baby className="w-8 h-8 mb-2" />
-            <div className="text-center">
-              <div className="font-semibold">وضع الأطفال</div>
-              <div className="text-xs opacity-90">واجهة آمنة ومصممة للصغار</div>
-            </div>
-          </Button>
+          {/* Quick Actions */}
+          <div className="grid grid-cols-4 gap-3">
+            <Button
+              variant="ghost"
+              className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
+            >
+              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
+                <Send className="w-5 h-5" />
+              </div>
+              <span className="text-xs font-medium">تحويل</span>
+            </Button>
+            <Button
+              variant="ghost"
+              className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
+            >
+              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
+                <Target className="w-5 h-5" />
+              </div>
+              <span className="text-xs font-medium">الأهداف</span>
+            </Button>
+            <Button
+              variant="ghost"
+              className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
+            >
+              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <span className="text-xs font-medium">التعلم</span>
+            </Button>
+            <Button
+              variant="ghost"
+              className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
+            >
+              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
+                <Star className="w-5 h-5" />
+              </div>
+              <span className="text-xs font-medium">المزيد</span>
+            </Button>
+          </div>
+          
+          {/* Children's Mode Button */}
+          <div className="mt-6">
+            <Button
+              variant="ghost"
+              onClick={() => window.location.href = "/children"}
+              className="w-full bg-gradient-to-r from-[hsl(25,95%,53%)] to-[hsl(45,100%,50%)] backdrop-blur-sm rounded-2xl p-5 h-auto text-white hover:from-[hsl(25,95%,48%)] hover:to-[hsl(45,100%,45%)] shadow-lg transition-all duration-200"
+            >
+              <div className="flex items-center justify-center space-x-4 space-x-reverse">
+                <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                  <Baby className="w-7 h-7" />
+                </div>
+                <div className="text-right">
+                  <div className="font-bold text-lg">وضع الأطفال</div>
+                  <div className="text-sm opacity-90">بيئة آمنة وتعليمية للصغار</div>
+                </div>
+              </div>
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -155,21 +195,29 @@ export default function Home() {
       <div className="p-6 space-y-6">
         {/* AI Insights */}
         {aiInsights.length > 0 && (
-          <Card className="bg-gradient-to-r from-purple-500 to-primary text-white border-0">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold">💡 نصائح ذكية</h3>
-                <Bot className="w-6 h-6" />
+          <Card className="gradient-growth text-white border-0 shadow-xl">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center">
+                  <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center ml-3">
+                    <Bot className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg">مساعد نمو الذكي</h3>
+                    <p className="text-sm opacity-90">نصائح شخصية لك</p>
+                  </div>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-white/80 hover:text-white hover:bg-white/20 rounded-xl"
+                >
+                  عرض الكل
+                </Button>
               </div>
-              <p className="text-sm opacity-90 mb-3">
-                {aiInsights[0]?.messageAr || aiInsights[0]?.message}
+              <p className="text-base leading-relaxed">
+                {(aiInsights[0] as any)?.messageAr || (aiInsights[0] as any)?.message}
               </p>
-              <Button
-                variant="ghost"
-                className="bg-white/20 backdrop-blur-sm rounded-lg px-4 py-2 text-sm font-medium text-white hover:bg-white/30"
-              >
-                عرض المزيد
-              </Button>
             </CardContent>
           </Card>
         )}
@@ -186,7 +234,7 @@ export default function Home() {
               </div>
               
               <div className="space-y-4">
-                {savingsGoals.slice(0, 2).map((goal) => {
+                {savingsGoals.slice(0, 2).map((goal: any) => {
                   const progress = (parseFloat(goal.currentAmount) / parseFloat(goal.targetAmount)) * 100;
                   const remaining = parseFloat(goal.targetAmount) - parseFloat(goal.currentAmount);
                   
@@ -268,7 +316,7 @@ export default function Home() {
             
             <div className="space-y-3">
               {recentTransactions.length > 0 ? (
-                recentTransactions.slice(0, 5).map((transaction) => (
+                recentTransactions.slice(0, 5).map((transaction: any) => (
                   <div key={transaction.id} className="flex items-center justify-between py-2">
                     <div className="flex items-center space-x-3 space-x-reverse">
                       <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
