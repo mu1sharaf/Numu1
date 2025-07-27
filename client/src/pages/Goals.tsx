@@ -23,11 +23,12 @@ export default function Goals() {
 
   const { data: savingsGoals = [] } = useQuery({
     queryKey: ["/api/savings-goals"],
+    queryFn: () => fetch("/api/savings-goals?walletType=adult").then(res => res.json()),
   });
 
   const createGoalMutation = useMutation({
     mutationFn: async (data: any) => {
-      await apiRequest("POST", "/api/savings-goals", data);
+      await apiRequest("POST", "/api/savings-goals", { ...data, walletType: "adult" });
     },
     onSuccess: () => {
       toast({

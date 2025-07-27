@@ -95,20 +95,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const transaction = await storage.createTransaction(validatedData);
       
-      // Update user balance based on transaction type
+      // Update user balance based on transaction type and wallet
       const user = await storage.getUser(userId);
       if (user) {
+        const walletType = transaction.walletType || "adult";
+        const currentBalance = walletType === "child" ? user.childBalance : user.balance;
+        
         let newBalance: string;
         if (transaction.type === 'expense') {
-          newBalance = (parseFloat(user.balance || "0") - parseFloat(transaction.amount)).toString();
+          newBalance = (parseFloat(currentBalance || "0") - parseFloat(transaction.amount)).toString();
         } else if (transaction.type === 'income') {
-          newBalance = (parseFloat(user.balance || "0") + parseFloat(transaction.amount)).toString();
+          newBalance = (parseFloat(currentBalance || "0") + parseFloat(transaction.amount)).toString();
         } else {
-          newBalance = user.balance || "0"; // For transfer type, no balance change
+          newBalance = currentBalance || "0"; // For transfer type, no balance change
         }
         
         if (transaction.type === 'expense' || transaction.type === 'income') {
-          await storage.updateUserBalance(userId, newBalance);
+          if (walletType === "child") {
+            await storage.updateUserChildBalance(userId, newBalance);
+          } else {
+            await storage.updateUserBalance(userId, newBalance);
+          }
         }
       }
 
@@ -123,8 +130,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const limit = req.query.limit ? parseInt(req.query.limit) : 50;
+      const walletType = req.query.walletType || "adult";
       
-      const transactions = await storage.getTransactionsByUser(userId, limit);
+      const transactions = await storage.getTransactionsByUser(userId, walletType, limit);
       res.json(transactions);
     } catch (error) {
       console.error("Error fetching transactions:", error);
@@ -135,12 +143,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/spending/categories', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { startDate, endDate } = req.query;
+      const { startDate, endDate, walletType } = req.query;
       
       const start = startDate ? new Date(startDate as string) : undefined;
       const end = endDate ? new Date(endDate as string) : undefined;
       
-      const spending = await storage.getSpendingByCategory(userId, start, end);
+      const spending = await storage.getSpendingByCategory(userId, start, end, walletType || "adult");
       res.json(spending);
     } catch (error) {
       console.error("Error fetching spending by category:", error);
@@ -152,8 +160,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const days = req.query.days ? parseInt(req.query.days) : 7;
+      const walletType = req.query.walletType || "adult";
       
-      const trends = await storage.getSpendingTrends(userId, days);
+      const trends = await storage.getSpendingTrends(userId, days, walletType);
       res.json(trends);
     } catch (error) {
       console.error("Error fetching spending trends:", error);
@@ -181,7 +190,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/savings-goals', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const goals = await storage.getSavingsGoalsByUser(userId);
+      const walletType = req.query.walletType || "adult";
+      const goals = await storage.getSavingsGoalsByUser(userId, walletType);
       res.json(goals);
     } catch (error) {
       console.error("Error fetching savings goals:", error);

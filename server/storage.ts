@@ -46,14 +46,14 @@ export interface IStorage {
   
   // Transaction operations
   createTransaction(transaction: InsertTransaction): Promise<Transaction>;
-  getTransactionsByUser(userId: string, limit?: number): Promise<Transaction[]>;
-  getTransactionsByCategory(userId: string, categoryId: string): Promise<Transaction[]>;
-  getSpendingByCategory(userId: string, startDate?: Date, endDate?: Date): Promise<any[]>;
-  getSpendingTrends(userId: string, days: number): Promise<any[]>;
+  getTransactionsByUser(userId: string, walletType?: string, limit?: number): Promise<Transaction[]>;
+  getTransactionsByCategory(userId: string, categoryId: string, walletType?: string): Promise<Transaction[]>;
+  getSpendingByCategory(userId: string, startDate?: Date, endDate?: Date, walletType?: string): Promise<any[]>;
+  getSpendingTrends(userId: string, days: number, walletType?: string): Promise<any[]>;
   
   // Savings goals operations
   createSavingsGoal(goal: InsertSavingsGoal): Promise<SavingsGoal>;
-  getSavingsGoalsByUser(userId: string): Promise<SavingsGoal[]>;
+  getSavingsGoalsByUser(userId: string, walletType?: string): Promise<SavingsGoal[]>;
   updateSavingsGoal(id: string, updates: Partial<SavingsGoal>): Promise<SavingsGoal>;
   addToSavingsGoal(goalId: string, amount: string): Promise<SavingsGoal>;
   
@@ -248,11 +248,14 @@ export class DatabaseStorage implements IStorage {
     return newTransaction;
   }
 
-  async getTransactionsByUser(userId: string, limit = 50): Promise<Transaction[]> {
+  async getTransactionsByUser(userId: string, walletType = "adult", limit = 50): Promise<Transaction[]> {
     return await db
       .select()
       .from(transactions)
-      .where(eq(transactions.userId, userId))
+      .where(and(
+        eq(transactions.userId, userId),
+        eq(transactions.walletType, walletType)
+      ))
       .orderBy(desc(transactions.createdAt))
       .limit(limit);
   }
@@ -268,17 +271,11 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(transactions.createdAt));
   }
 
-  async getSpendingByCategory(userId: string, startDate?: Date, endDate?: Date): Promise<any[]> {
-    let query = db
-      .select({
-        categoryId: transactions.categoryId,
-        total: sum(transactions.amount),
-        count: count(transactions.id),
-      })
-      .from(transactions)
-      .where(eq(transactions.userId, userId));
-
-    let conditions = [eq(transactions.userId, userId)];
+  async getSpendingByCategory(userId: string, startDate?: Date, endDate?: Date, walletType = "adult"): Promise<any[]> {
+    let conditions = [
+      eq(transactions.userId, userId),
+      eq(transactions.walletType, walletType)
+    ];
     
     if (startDate) {
       conditions.push(gte(transactions.createdAt, startDate));
@@ -288,21 +285,19 @@ export class DatabaseStorage implements IStorage {
       conditions.push(lte(transactions.createdAt, endDate));
     }
     
-    if (conditions.length > 1) {
-      query = db
-        .select({
-          categoryId: transactions.categoryId,
-          total: sum(transactions.amount),
-          count: count(transactions.id),
-        })
-        .from(transactions)
-        .where(and(...conditions));
-    }
+    const query = db
+      .select({
+        categoryId: transactions.categoryId,
+        total: sum(transactions.amount),
+        count: count(transactions.id),
+      })
+      .from(transactions)
+      .where(and(...conditions));
 
     return await query.groupBy(transactions.categoryId);
   }
 
-  async getSpendingTrends(userId: string, days: number): Promise<any[]> {
+  async getSpendingTrends(userId: string, days: number, walletType = "adult"): Promise<any[]> {
     const startDate = new Date();
     startDate.setDate(startDate.getDate() - days);
 
@@ -315,6 +310,7 @@ export class DatabaseStorage implements IStorage {
       .from(transactions)
       .where(and(
         eq(transactions.userId, userId),
+        eq(transactions.walletType, walletType),
         gte(transactions.createdAt, startDate)
       ))
       .orderBy(transactions.createdAt);
@@ -329,11 +325,14 @@ export class DatabaseStorage implements IStorage {
     return newGoal;
   }
 
-  async getSavingsGoalsByUser(userId: string): Promise<SavingsGoal[]> {
+  async getSavingsGoalsByUser(userId: string, walletType = "adult"): Promise<SavingsGoal[]> {
     return await db
       .select()
       .from(savingsGoals)
-      .where(eq(savingsGoals.userId, userId))
+      .where(and(
+        eq(savingsGoals.userId, userId),
+        eq(savingsGoals.walletType, walletType)
+      ))
       .orderBy(desc(savingsGoals.createdAt));
   }
 

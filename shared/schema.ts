@@ -61,6 +61,7 @@ export const categories = pgTable("categories", {
 export const transactions = pgTable("transactions", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: varchar("user_id").notNull(),
+  walletType: varchar("wallet_type").default("adult"), // 'adult' or 'child'
   amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
   type: varchar("type").notNull(), // 'income', 'expense', 'transfer'
   categoryId: uuid("category_id"),
@@ -76,6 +77,7 @@ export const transactions = pgTable("transactions", {
 export const savingsGoals = pgTable("savings_goals", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: varchar("user_id").notNull(),
+  walletType: varchar("wallet_type").default("adult"), // 'adult' or 'child'
   title: text("title").notNull(),
   titleAr: text("title_ar").notNull(),
   targetAmount: decimal("target_amount", { precision: 10, scale: 2 }).notNull(),
@@ -103,6 +105,7 @@ export const achievements = pgTable("achievements", {
 export const userAchievements = pgTable("user_achievements", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: varchar("user_id").notNull(),
+  walletType: varchar("wallet_type").default("adult"), // 'adult' or 'child'
   achievementId: uuid("achievement_id").notNull(),
   unlockedAt: timestamp("unlocked_at").defaultNow(),
 });
