@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { registerParentalRoutes } from "./routes/parental";
 import { 
   insertTransactionSchema, 
   insertSavingsGoalSchema, 
@@ -26,6 +27,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Failed to fetch user" });
     }
   });
+
+  // Register parental control routes
+  registerParentalRoutes(app);
 
   // User routes
   app.patch('/api/user/balance', isAuthenticated, async (req: any, res) => {

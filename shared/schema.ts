@@ -36,8 +36,9 @@ export const users = pgTable("users", {
   profileImageUrl: varchar("profile_image_url"),
   balance: decimal("balance", { precision: 10, scale: 2 }).default("0.00"),
   points: integer("points").default(0),
-  isChild: boolean("is_child").default(false),
+  accountType: varchar("account_type").$type<"adult" | "child">().default("adult"),
   parentId: varchar("parent_id"),
+  nafathId: varchar("nafath_id").unique(),
   pin: varchar("pin"),
   theme: varchar("theme").default("light"),
   language: varchar("language").default("ar"),
@@ -251,8 +252,56 @@ export const insertAiInsightSchema = createInsertSchema(aiInsights).omit({
 });
 
 // Types
+// جدول التقارير الأبوية
+export const parentalReports = pgTable("parental_reports", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  parentId: varchar("parent_id").notNull(),
+  childId: varchar("child_id").notNull(),
+  reportType: varchar("report_type").$type<"weekly" | "monthly" | "spending_alert" | "achievement">().notNull(),
+  title: text("title").notNull(),
+  content: text("content").notNull(),
+  aiGenerated: boolean("ai_generated").default(true),
+  metadata: jsonb("metadata"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// جدول بيانات تدريب الذكاء الاصطناعي
+export const aiTrainingData = pgTable("ai_training_data", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: varchar("user_id").notNull(),
+  category: varchar("category").$type<"spending_pattern" | "saving_goal" | "educational_content" | "achievement">().notNull(),
+  inputData: jsonb("input_data").notNull(),
+  expectedOutput: text("expected_output"),
+  actualOutput: text("actual_output"),
+  feedback: varchar("feedback").$type<"positive" | "negative" | "neutral">(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// جدول إعدادات الرقابة الأبوية
+export const parentalControls = pgTable("parental_controls", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  parentId: varchar("parent_id").notNull(),
+  childId: varchar("child_id").notNull(),
+  dailySpendingLimit: decimal("daily_spending_limit", { precision: 10, scale: 2 }).default("0.00"),
+  weeklySpendingLimit: decimal("weekly_spending_limit", { precision: 10, scale: 2 }).default("0.00"),
+  monthlySpendingLimit: decimal("monthly_spending_limit", { precision: 10, scale: 2 }).default("0.00"),
+  allowedCategories: jsonb("allowed_categories").default([]),
+  requireApprovalForTransactions: boolean("require_approval_for_transactions").default(true),
+  enableSpendingAlerts: boolean("enable_spending_alerts").default(true),
+  enableWeeklyReports: boolean("enable_weekly_reports").default(true),
+  enableMonthlyReports: boolean("enable_monthly_reports").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
+export type ParentalReport = typeof parentalReports.$inferSelect;
+export type InsertParentalReport = typeof parentalReports.$inferInsert;
+export type AITrainingData = typeof aiTrainingData.$inferSelect;
+export type InsertAITrainingData = typeof aiTrainingData.$inferInsert;
+export type ParentalControls = typeof parentalControls.$inferSelect;
+export type InsertParentalControls = typeof parentalControls.$inferInsert;
 export type InsertTransaction = z.infer<typeof insertTransactionSchema>;
 export type Transaction = typeof transactions.$inferSelect;
 export type InsertSavingsGoal = z.infer<typeof insertSavingsGoalSchema>;

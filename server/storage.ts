@@ -8,6 +8,9 @@ import {
   educationContent,
   userProgress,
   aiInsights,
+  parentalReports,
+  aiTrainingData,
+  parentalControls,
   type User,
   type UpsertUser,
   type Transaction,
@@ -22,6 +25,12 @@ import {
   type UserProgress,
   type AiInsight,
   type InsertAiInsight,
+  type ParentalReport,
+  type InsertParentalReport,
+  type AITrainingData,
+  type InsertAITrainingData,
+  type ParentalControls,
+  type InsertParentalControls,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, sum, count, gte, lte } from "drizzle-orm";
@@ -69,6 +78,113 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
+  
+  // Parental Control operations
+  async createParentalControls(controls: InsertParentalControls): Promise<ParentalControls> {
+    const [newControls] = await db
+      .insert(parentalControls)
+      .values(controls)
+      .returning();
+    return newControls;
+  }
+
+  async getParentalControlsByChild(childId: string): Promise<ParentalControls | undefined> {
+    const [controls] = await db
+      .select()
+      .from(parentalControls)
+      .where(eq(parentalControls.childId, childId));
+    return controls;
+  }
+
+  async updateParentalControls(childId: string, updates: Partial<ParentalControls>): Promise<ParentalControls> {
+    const [updatedControls] = await db
+      .update(parentalControls)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(parentalControls.childId, childId))
+      .returning();
+    return updatedControls;
+  }
+
+  // Parental Report operations
+  async createParentalReport(report: InsertParentalReport): Promise<ParentalReport> {
+    const [newReport] = await db
+      .insert(parentalReports)
+      .values(report)
+      .returning();
+    return newReport;
+  }
+
+  async getParentalReportsByParent(parentId: string, limit = 20): Promise<ParentalReport[]> {
+    return await db
+      .select()
+      .from(parentalReports)
+      .where(eq(parentalReports.parentId, parentId))
+      .orderBy(desc(parentalReports.createdAt))
+      .limit(limit);
+  }
+
+  async getParentalReportsByChild(childId: string, limit = 20): Promise<ParentalReport[]> {
+    return await db
+      .select()
+      .from(parentalReports)
+      .where(eq(parentalReports.childId, childId))
+      .orderBy(desc(parentalReports.createdAt))
+      .limit(limit);
+  }
+
+  // AI Training Data operations
+  async addAITrainingData(data: InsertAITrainingData): Promise<AITrainingData> {
+    const [newData] = await db
+      .insert(aiTrainingData)
+      .values(data)
+      .returning();
+    return newData;
+  }
+
+  async getAITrainingDataByUser(userId: string, category?: string): Promise<AITrainingData[]> {
+    let query = db
+      .select()
+      .from(aiTrainingData)
+      .where(eq(aiTrainingData.userId, userId));
+    
+    if (category) {
+      query = query.where(and(
+        eq(aiTrainingData.userId, userId),
+        eq(aiTrainingData.category, category as any)
+      ));
+    }
+    
+    return await query.orderBy(desc(aiTrainingData.createdAt));
+  }
+
+  async updateAITrainingDataFeedback(id: string, feedback: "positive" | "negative" | "neutral"): Promise<AITrainingData> {
+    const [updatedData] = await db
+      .update(aiTrainingData)
+      .set({ feedback })
+      .where(eq(aiTrainingData.id, id))
+      .returning();
+    return updatedData;
+  }
+
+  // Child user operations
+  async getChildrenByParent(parentId: string): Promise<User[]> {
+    return await db
+      .select()
+      .from(users)
+      .where(eq(users.parentId, parentId))
+      .orderBy(users.firstName);
+  }
+
+  async createChildUser(childData: UpsertUser): Promise<User> {
+    const [newChild] = await db
+      .insert(users)
+      .values({
+        ...childData,
+        accountType: "child"
+      })
+      .returning();
+    return newChild;
+  }
   // User operations
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
@@ -147,18 +263,18 @@ export class DatabaseStorage implements IStorage {
       .from(transactions)
       .where(eq(transactions.userId, userId));
 
+    let conditions = [eq(transactions.userId, userId)];
+    
     if (startDate) {
-      query = query.where(and(
-        eq(transactions.userId, userId),
-        gte(transactions.createdAt, startDate)
-      ));
+      conditions.push(gte(transactions.createdAt, startDate));
     }
 
     if (endDate) {
-      query = query.where(and(
-        eq(transactions.userId, userId),
-        lte(transactions.createdAt, endDate)
-      ));
+      conditions.push(lte(transactions.createdAt, endDate));
+    }
+    
+    if (conditions.length > 1) {
+      query = query.where(and(...conditions));
     }
 
     return await query.groupBy(transactions.categoryId);
@@ -218,11 +334,11 @@ export class DatabaseStorage implements IStorage {
       throw new Error("Savings goal not found");
     }
 
-    const newAmount = (parseFloat(goal.currentAmount) + parseFloat(amount)).toString();
+    const newAmount = (parseFloat(goal.currentAmount || "0") + parseFloat(amount)).toString();
     
     return await this.updateSavingsGoal(goalId, {
       currentAmount: newAmount,
-      isCompleted: parseFloat(newAmount) >= parseFloat(goal.targetAmount),
+      isCompleted: parseFloat(newAmount) >= parseFloat(goal.targetAmount || "0"),
     });
   }
 

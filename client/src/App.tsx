@@ -21,6 +21,8 @@ import ChildrenGames from "@/pages/ChildrenGames";
 import ChildrenStories from "@/pages/ChildrenStories";
 import ChildrenLayout from "@/components/ChildrenLayout";
 import Login from "@/pages/Login";
+import WalletType from "@/pages/WalletType";
+import ParentalDashboard from "@/pages/ParentalDashboard";
 import AIAssistant from "@/components/AIAssistant";
 
 function Router() {
@@ -71,11 +73,13 @@ function Router() {
         </>
       ) : (
         <>
-          <Route path="/" component={Home} />
+          <Route path="/" component={WalletType} />
+          <Route path="/home" component={Home} />
           <Route path="/wallet" component={Wallet} />
           <Route path="/education" component={Education} />
           <Route path="/goals" component={Goals} />
           <Route path="/profile" component={Profile} />
+          <Route path="/parental" component={ParentalDashboard} />
         </>
       )}
       <Route component={NotFound} />
