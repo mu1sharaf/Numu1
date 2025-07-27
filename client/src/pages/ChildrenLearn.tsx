@@ -51,16 +51,20 @@ export default function ChildrenLearn() {
   // Complete lesson mutation
   const completeLessonMutation = useMutation({
     mutationFn: async (lessonId: number) => {
-      return apiRequest(`/api/children/complete-lesson`, {
-        method: "POST",
+      const response = await fetch('/api/children/complete-lesson', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({ lessonId }),
       });
+      return response.json();
     },
-    onSuccess: (data) => {
+    onSuccess: (data: any) => {
       queryClient.invalidateQueries({ queryKey: ["/api/children/learning"] });
       toast({
         title: "رائع! 🌟",
-        description: `أكملت درساً جديداً وحصلت على ${data.pointsEarned} نقطة!`,
+        description: `أكملت درساً جديداً وحصلت على ${data.pointsEarned || 10} نقطة!`,
       });
       setSelectedLesson(null);
     },

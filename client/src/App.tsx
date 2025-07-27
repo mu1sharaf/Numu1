@@ -25,7 +25,6 @@ import ChildrenLayout from "@/components/ChildrenLayout";
 import Login from "@/pages/Login";
 import WalletType from "@/pages/WalletType";
 import ParentalDashboard from "@/pages/ParentalDashboard";
-import AIAssistant from "@/components/AIAssistant";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -96,23 +95,10 @@ function Router() {
 }
 
 function AppWithAI() {
-  const [isAIOpen, setIsAIOpen] = useState(false);
   const [location] = useLocation();
   
-  // Determine if we're in children's mode based on the current route
-  const isChildrenMode = location.startsWith('/children');
-  
-  return (
-    <>
-      <Router />
-      {/* AI Assistant - available on all pages */}
-      <AIAssistant 
-        mode={isChildrenMode ? 'child' : 'adult'}
-        isOpen={isAIOpen}
-        onToggle={() => setIsAIOpen(!isAIOpen)}
-      />
-    </>
-  );
+  // AI is now handled in Layout component
+  return <Router />;
 }
 
 function App() {

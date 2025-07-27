@@ -1,6 +1,6 @@
 import { ReactNode, useState, useEffect } from "react";
 import BottomNavigation from "./BottomNavigation";
-import AIAssistant from "./AIAssistant";
+import CentralChatAssistant from "./CentralChatAssistant";
 import { useLocation } from "wouter";
 
 interface LayoutProps {
@@ -31,10 +31,8 @@ export default function Layout({ children, showNavigation = true, showAI = false
       </main>
       {showNavigation && <BottomNavigation />}
       {shouldShowAI && (
-        <AIAssistant 
-          mode={aiMode}
-          isOpen={isAIOpen}
-          onToggle={() => setIsAIOpen(!isAIOpen)}
+        <CentralChatAssistant 
+          isChildMode={aiMode === 'child'}
         />
       )}
     </div>

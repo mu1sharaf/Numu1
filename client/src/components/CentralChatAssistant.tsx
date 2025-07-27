@@ -19,12 +19,17 @@ export default function CentralChatAssistant({ isChildMode = false }: CentralCha
   const [message, setMessage] = useState('');
 
   const chatMutation = useMutation({
-    mutationFn: (data: { message: string; mode: string; context?: any }) =>
-      apiRequest('/api/ai-chat', {
+    mutationFn: async (data: { message: string; mode: string; context?: any }) => {
+      const response = await fetch('/api/ai-chat', {
         method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify(data),
-      }),
-    onSuccess: (response) => {
+      });
+      return response.json();
+    },
+    onSuccess: (response: any) => {
       if (response.message) {
         setMessages(prev => [...prev, { type: 'assistant', content: response.message }]);
       }

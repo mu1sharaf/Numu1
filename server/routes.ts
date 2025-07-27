@@ -76,7 +76,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Valid points value is required" });
       }
 
-      const user = await storage.updateUserPoints(userId, parseInt(points));
+      const user = await storage.updateUserPoints(userId, points);
       res.json(user);
     } catch (error) {
       console.error("Error updating points:", error);
@@ -546,7 +546,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         // Award points for saving
         const newPoints = parseInt(user.points || "0") + Math.floor(amount);
-        await storage.updateUserPoints(userId, newPoints);
+        await storage.updateUserPoints(userId, newPoints.toString());
         
         res.json({ 
           success: true, 
@@ -654,7 +654,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (user) {
         const pointsEarned = 20;
         const newPoints = (parseInt(user.points || "0") + pointsEarned).toString();
-        await storage.updateUserPoints(userId, newPoints);
+        await storage.updateUserPoints(userId, newPoints.toString());
         
         res.json({ success: true, pointsEarned });
       } else {
@@ -695,9 +695,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const goalData = {
         userId,
         title,
+        titleAr: title,
         targetAmount: targetAmount.toString(),
         currentAmount: "0",
-        icon: icon || "🎁"
+        emoji: icon || "🎁",
+        walletType: "child"
       };
 
       const goal = await storage.createSavingsGoal(goalData);
@@ -718,7 +720,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid amount for children's goal" });
       }
 
-      const goal = await storage.getSavingsGoal(goalId);
+      const goals = await storage.getSavingsGoalsByUser(userId, "child");
+      const goal = goals.find(g => g.id === goalId);
       if (!goal || goal.userId !== userId) {
         return res.status(404).json({ message: "Goal not found" });
       }
@@ -808,7 +811,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/ai-suspicious', isAuthenticated, async (req: any, res) => {
     try {
       // Check for suspicious activities
-      const activities = [
+      const activities: any[] = [
         // Empty array means no suspicious activities detected
       ];
       
