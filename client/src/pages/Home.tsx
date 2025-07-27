@@ -49,11 +49,11 @@ export default function Home() {
     );
   }
 
-  const user = dashboardData?.user;
-  const recentTransactions = dashboardData?.recentTransactions || [];
-  const savingsGoals = dashboardData?.savingsGoals || [];
-  const categorySpending = dashboardData?.categorySpending || [];
-  const userAchievements = dashboardData?.userAchievements || [];
+  const user = (dashboardData as any)?.user;
+  const recentTransactions = (dashboardData as any)?.recentTransactions || [];
+  const savingsGoals = (dashboardData as any)?.savingsGoals || [];
+  const categorySpending = (dashboardData as any)?.categorySpending || [];
+  const userAchievements = (dashboardData as any)?.userAchievements || [];
   const aiInsights = (insights as any[]) || [];
 
   return (
