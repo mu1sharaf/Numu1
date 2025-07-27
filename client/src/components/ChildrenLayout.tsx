@@ -105,6 +105,13 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       expandKey: "learn"
     },
     { 
+      path: "/children/calculator", 
+      icon: Calculator, 
+      label: "الحاسبة", 
+      color: "text-indigo-500",
+      bgColor: "bg-indigo-100 dark:bg-indigo-900/30"
+    },
+    { 
       path: "/children/goals", 
       icon: Target, 
       label: "أهدافي", 
@@ -299,34 +306,27 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
                 <ChevronDown className="w-5 h-5" />
               </Button>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3">
               <button
                 onClick={() => { setLocation('/children/learn'); setExpandedSection(null); }}
                 className="flex flex-col items-center p-4 bg-gradient-to-br from-green-100 to-emerald-100 dark:from-green-900/30 dark:to-emerald-900/30 rounded-2xl border border-green-200 dark:border-green-800 hover:shadow-lg transition-all"
               >
                 <BookOpen className="w-8 h-8 text-green-600 dark:text-green-400 mb-2" />
-                <span className="text-sm font-medium text-green-800 dark:text-green-200">دروس تعليمية</span>
+                <span className="text-sm font-medium text-green-800 dark:text-green-200">الدروس التعليمية</span>
               </button>
               <button
                 onClick={() => { setLocation('/children/games'); setExpandedSection(null); }}
                 className="flex flex-col items-center p-4 bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 rounded-2xl border border-purple-200 dark:border-purple-800 hover:shadow-lg transition-all"
               >
                 <Gamepad2 className="w-8 h-8 text-purple-600 dark:text-purple-400 mb-2" />
-                <span className="text-sm font-medium text-purple-800 dark:text-purple-200">ألعاب مالية</span>
+                <span className="text-sm font-medium text-purple-800 dark:text-purple-200">الألعاب المالية</span>
               </button>
               <button
                 onClick={() => { setLocation('/children/stories'); setExpandedSection(null); }}
                 className="flex flex-col items-center p-4 bg-gradient-to-br from-orange-100 to-yellow-100 dark:from-orange-900/30 dark:to-yellow-900/30 rounded-2xl border border-orange-200 dark:border-orange-800 hover:shadow-lg transition-all"
               >
                 <BookOpen className="w-8 h-8 text-orange-600 dark:text-orange-400 mb-2" />
-                <span className="text-sm font-medium text-orange-800 dark:text-orange-200">قصص تفاعلية</span>
-              </button>
-              <button
-                onClick={() => { setLocation('/children/calculator'); setExpandedSection(null); }}
-                className="flex flex-col items-center p-4 bg-gradient-to-br from-indigo-100 to-blue-100 dark:from-indigo-900/30 dark:to-blue-900/30 rounded-2xl border border-indigo-200 dark:border-indigo-800 hover:shadow-lg transition-all"
-              >
-                <Calculator className="w-8 h-8 text-indigo-600 dark:text-indigo-400 mb-2" />
-                <span className="text-sm font-medium text-indigo-800 dark:text-indigo-200">حاسبة الأحلام</span>
+                <span className="text-sm font-medium text-orange-800 dark:text-orange-200">القصص التفاعلية</span>
               </button>
             </div>
           </div>
@@ -334,7 +334,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
 
         {/* Main Navigation Bar */}
         <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg border-t border-gray-200 dark:border-gray-700">
-          <div className="flex justify-around items-center py-3 px-6">
+          <div className="flex justify-around items-center py-2 px-4">
             {mainNavItems.map((item) => {
               const isActive = location === item.path;
               const isExpanded = expandedSection === item.expandKey;
@@ -348,12 +348,12 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
                       : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
                   }`}
                 >
-                  <div className={`p-2 rounded-xl transition-all duration-200 ${
+                  <div className={`p-1.5 rounded-xl transition-all duration-200 ${
                     isActive || isExpanded
                       ? `${item.bgColor} shadow-lg` 
                       : "hover:bg-gray-100 dark:hover:bg-gray-800"
                   }`}>
-                    <item.icon className="h-6 w-6" />
+                    <item.icon className="h-5 w-5" />
                   </div>
                   <span className="text-xs font-medium">{item.label}</span>
                 </button>

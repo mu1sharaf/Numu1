@@ -207,3 +207,6 @@ Preferred communication style: Simple, everyday language.
 - ✓ Enhanced database schema to support complete data separation between adult and child wallets
 - ✓ Updated storage layer to filter data by wallet type (adult/child)
 - ✓ Implemented collapsible navigation menu with education section expandable to show games, stories, lessons, and calculator
+- ✓ Separated calculator from education section: now has its own navigation button outside education dropdown
+- ✓ Reorganized children's navigation: Home, Piggy Bank, Learn (expandable), Calculator, Goals
+- ✓ Education section now contains only: lessons, games, and interactive stories
