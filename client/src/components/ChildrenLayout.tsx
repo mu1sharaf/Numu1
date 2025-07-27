@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import CentralChatAssistant from "@/components/CentralChatAssistant";
 import { 
   Home, 
   PiggyBank, 
@@ -362,6 +363,9 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           </div>
         </div>
       </div>
+
+      {/* Chat Assistant */}
+      <CentralChatAssistant isChildMode={true} />
     </div>
   );
 }

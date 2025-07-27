@@ -115,6 +115,46 @@ export default function ChildrenMode() {
           </CardContent>
         </Card>
 
+        {/* Kids Bank Card */}
+        <Card className="bg-gradient-to-br from-pink-400 via-purple-400 to-blue-400 border-0 text-white overflow-hidden relative">
+          <CardContent className="p-4">
+            <div className="flex justify-between items-start mb-3">
+              <div>
+                <p className="text-sm font-medium opacity-90">بطاقة الأطفال 🎈</p>
+                <p className="text-xs opacity-75">بنك الإنماء</p>
+              </div>
+              <div className="text-right">
+                <div className="w-8 h-6 bg-white/20 rounded flex items-center justify-center">
+                  <div className="w-4 h-3 bg-white/40 rounded-sm"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="mb-3">
+              <div className="text-lg font-bold tracking-wider">
+                •••• •••• •••• 1234
+              </div>
+            </div>
+            
+            <div className="flex justify-between items-end">
+              <div>
+                <p className="text-xs opacity-75">اسم الطفل</p>
+                <p className="text-sm font-semibold">{user?.firstName || "طفلي العزيز"} 👶</p>
+              </div>
+              <div className="text-right">
+                <p className="text-xs opacity-75">تاريخ الانتهاء</p>
+                <p className="text-sm font-semibold">12/28</p>
+              </div>
+            </div>
+            
+            {/* Decorative elements */}
+            <div className="absolute -top-6 -right-6 w-24 h-24 bg-white/10 rounded-full"></div>
+            <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-white/10 rounded-full"></div>
+            <div className="absolute top-2 right-16 text-2xl">🌟</div>
+            <div className="absolute bottom-2 left-16 text-lg">🎯</div>
+          </CardContent>
+        </Card>
+
         {/* Weekly Progress - قابل للطي */}
         <Card>
           <CardHeader 
@@ -290,8 +330,7 @@ export default function ChildrenMode() {
         </div>
       </div>
 
-      {/* Chat Assistant */}
-      <ChatAssistant isChildMode={true} />
+
     </div>
   );
 }
