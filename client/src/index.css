@@ -13,28 +13,31 @@
   --card-foreground: hsl(20, 14.3%, 4.1%);
   --border: hsl(20, 5.9%, 90%);
   --input: hsl(20, 5.9%, 90%);
-  --primary: hsl(210, 100%, 25%);
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(210, 40%, 95%);
-  --secondary-foreground: hsl(210, 10%, 15%);
-  --accent: hsl(210, 40%, 95%);
-  --accent-foreground: hsl(210, 10%, 15%);
+  --primary: hsl(30, 20%, 25%);
+  --primary-foreground: hsl(45, 30%, 92%);
+  --secondary: hsl(40, 35%, 88%);
+  --secondary-foreground: hsl(30, 25%, 15%);
+  --accent: hsl(45, 25%, 85%);
+  --accent-foreground: hsl(30, 25%, 20%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(210, 100%, 25%);
+  --ring: hsl(30, 20%, 25%);
   --radius: 0.75rem;
   
-  /* Alinma Bank نمو Colors */
-  --alinma-primary: hsl(210, 100%, 25%);
-  --alinma-primary-light: hsl(210, 100%, 35%);
-  --alinma-primary-dark: hsl(210, 100%, 15%);
-  --alinma-secondary: hsl(45, 100%, 50%);
-  --alinma-accent: hsl(210, 40%, 95%);
-  --growth-green: hsl(142, 76%, 36%);
-  --growth-light-green: hsl(142, 76%, 46%);
-  --savings-blue: hsl(220, 100%, 60%);
-  --education-orange: hsl(25, 95%, 53%);
-  --achievement-gold: hsl(45, 100%, 50%);
+  /* Alinma Bank نمو Colors - Cream & Brown Theme */
+  --alinma-primary: hsl(30, 20%, 25%);
+  --alinma-primary-light: hsl(30, 25%, 35%);
+  --alinma-primary-dark: hsl(30, 25%, 15%);
+  --alinma-cream: hsl(45, 30%, 92%);
+  --alinma-cream-dark: hsl(45, 25%, 85%);
+  --alinma-brown: hsl(25, 40%, 40%);
+  --alinma-brown-light: hsl(25, 35%, 50%);
+  --alinma-brown-dark: hsl(25, 45%, 30%);
+  --alinma-accent: hsl(40, 35%, 88%);
+  --growth-cream: hsl(48, 35%, 90%);
+  --savings-brown: hsl(25, 40%, 45%);
+  --education-beige: hsl(35, 30%, 75%);
+  --achievement-gold: hsl(42, 55%, 65%);
 }
 
 .dark {
@@ -48,8 +51,8 @@
   --card-foreground: hsl(0, 0%, 98%);
   --border: hsl(240, 3.7%, 15.9%);
   --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(210, 100%, 35%);
-  --primary-foreground: hsl(0, 0%, 100%);
+  --primary: hsl(30, 25%, 35%);
+  --primary-foreground: hsl(45, 30%, 92%);
   --secondary: hsl(240, 3.7%, 15.9%);
   --secondary-foreground: hsl(0, 0%, 98%);
   --accent: hsl(240, 3.7%, 15.9%);
@@ -95,21 +98,25 @@
 }
 
 @layer components {
-  /* Alinma Bank نمو gradient backgrounds */
+  /* Alinma Bank نمو gradient backgrounds - Cream & Brown */
   .gradient-bg {
-    background: linear-gradient(135deg, hsl(210, 100%, 25%) 0%, hsl(210, 100%, 35%) 100%);
+    background: linear-gradient(135deg, hsl(30, 20%, 25%) 0%, hsl(25, 40%, 40%) 100%);
   }
   
   .gradient-bg-dark {
-    background: linear-gradient(135deg, hsl(210, 100%, 15%) 0%, hsl(210, 100%, 25%) 100%);
+    background: linear-gradient(135deg, hsl(30, 25%, 15%) 0%, hsl(30, 20%, 25%) 100%);
   }
   
   .gradient-alinma {
-    background: linear-gradient(135deg, hsl(210, 100%, 25%) 0%, hsl(142, 76%, 36%) 100%);
+    background: linear-gradient(135deg, hsl(30, 20%, 25%) 0%, hsl(25, 40%, 40%) 100%);
   }
   
   .gradient-growth {
-    background: linear-gradient(90deg, hsl(142, 76%, 36%) 0%, hsl(220, 100%, 60%) 100%);
+    background: linear-gradient(90deg, hsl(25, 40%, 40%) 0%, hsl(42, 55%, 65%) 100%);
+  }
+  
+  .gradient-cream {
+    background: linear-gradient(135deg, hsl(45, 30%, 92%) 0%, hsl(40, 35%, 88%) 100%);
   }
   
   /* Custom card shadows */
@@ -123,7 +130,7 @@
   
   /* Balance card styling */
   .balance-card {
-    background: linear-gradient(135deg, hsl(210, 100%, 25%) 0%, hsl(142, 76%, 36%) 100%);
+    background: linear-gradient(135deg, hsl(30, 20%, 25%) 0%, hsl(25, 40%, 40%) 100%);
     border-radius: 24px;
   }
   

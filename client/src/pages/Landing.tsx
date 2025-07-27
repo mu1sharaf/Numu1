@@ -31,10 +31,10 @@ export default function Landing() {
                   />
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-[hsl(210,100%,25%)] mb-1">
+                  <div className="text-3xl font-bold text-[hsl(30,20%,25%)] mb-1">
                     نمو
                   </div>
-                  <div className="text-sm text-gray-600 dark:text-gray-300">
+                  <div className="text-sm text-[hsl(25,40%,40%)] dark:text-[hsl(25,35%,50%)]">
                     من بنك الانماء
                   </div>
                 </div>
@@ -52,40 +52,40 @@ export default function Landing() {
               <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div className="text-center p-3">
-                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(142,76%,36%)] to-[hsl(142,76%,46%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(25,40%,40%)] to-[hsl(25,35%,50%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
                       <span className="text-xl">🌱</span>
                     </div>
-                    <p className="text-gray-700 dark:text-gray-300 font-medium">النمو المالي</p>
+                    <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">النمو المالي</p>
                   </div>
                   <div className="text-center p-3">
-                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(220,100%,60%)] to-[hsl(220,100%,70%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(42,55%,65%)] to-[hsl(42,50%,70%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
                       <span className="text-xl">🎯</span>
                     </div>
-                    <p className="text-gray-700 dark:text-gray-300 font-medium">أهداف الادخار</p>
+                    <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">أهداف الادخار</p>
                   </div>
                   <div className="text-center p-3">
-                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(25,95%,53%)] to-[hsl(25,95%,63%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(35,30%,75%)] to-[hsl(35,25%,80%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
                       <span className="text-xl">📚</span>
                     </div>
-                    <p className="text-gray-700 dark:text-gray-300 font-medium">التعليم المالي</p>
+                    <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">التعليم المالي</p>
                   </div>
                   <div className="text-center p-3">
-                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(45,100%,50%)] to-[hsl(45,100%,60%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(48,35%,90%)] to-[hsl(45,30%,92%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
                       <span className="text-xl">🏆</span>
                     </div>
-                    <p className="text-gray-700 dark:text-gray-300 font-medium">الإنجازات</p>
+                    <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">الإنجازات</p>
                   </div>
                 </div>
 
                 <div className="space-y-3">
                   <Button 
                     onClick={handleLogin}
-                    className="w-full bg-gradient-to-r from-[hsl(210,100%,25%)] to-[hsl(142,76%,36%)] hover:from-[hsl(210,100%,20%)] hover:to-[hsl(142,76%,30%)] text-white font-semibold py-4 rounded-2xl text-lg shadow-lg transition-all duration-200 hover:shadow-xl"
+                    className="w-full bg-gradient-to-r from-[hsl(30,20%,25%)] to-[hsl(25,40%,40%)] hover:from-[hsl(30,25%,20%)] hover:to-[hsl(25,45%,35%)] text-[hsl(45,30%,92%)] font-semibold py-4 rounded-2xl text-lg shadow-lg transition-all duration-200 hover:shadow-xl"
                   >
                     ابدأ رحلة النمو
                   </Button>
                   
-                  <p className="text-xs text-gray-500 dark:text-gray-400 text-center leading-relaxed">
+                  <p className="text-xs text-[hsl(25,40%,40%)] dark:text-[hsl(25,35%,50%)] text-center leading-relaxed">
                     بالضغط على "ابدأ رحلة النمو" فإنك توافق على شروط الاستخدام وسياسة الخصوصية الخاصة ببنك الانماء
                   </p>
                 </div>
