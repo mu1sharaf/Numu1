@@ -37,6 +37,7 @@ import {
 import { formatCurrency } from "@/lib/utils";
 import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 import { useLocation } from "wouter";
+import ChatAssistant from "@/components/ChatAssistant";
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
@@ -532,6 +533,9 @@ export default function Home() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Chat Assistant */}
+      <ChatAssistant isChildMode={false} />
     </Layout>
   );
 }
