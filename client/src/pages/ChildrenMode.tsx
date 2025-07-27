@@ -13,7 +13,8 @@ import {
   Star,
   PiggyBank,
   Gamepad2,
-  Heart
+  Heart,
+  Calculator
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -262,19 +263,42 @@ export default function ChildrenMode() {
         {/* Action Buttons */}
         <div className="grid grid-cols-2 gap-4">
           <Button 
-            size="lg" 
+            size="lg"
+            onClick={() => window.location.href = '/children/piggy-bank'}
             className="h-16 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold text-lg"
           >
             <PiggyBank className="h-6 w-6 ml-2" />
             أضف لحصالتي
           </Button>
           <Button 
-            size="lg" 
+            size="lg"
+            onClick={() => window.location.href = '/children/calculator'}
+            className="h-16 bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-600 hover:to-blue-600 text-white font-bold text-lg"
+          >
+            <Calculator className="h-6 w-6 ml-2" />
+            🧮 الحاسبة السحرية
+          </Button>
+        </div>
+        
+        {/* Second row of action buttons */}
+        <div className="grid grid-cols-2 gap-4">
+          <Button 
+            size="lg"
+            onClick={() => window.location.href = '/children/learn'}
             variant="outline"
-            className="h-16 border-2 border-purple-300 text-purple-700 hover:bg-purple-50 font-bold text-lg"
+            className="h-16 border-2 border-green-300 text-green-700 hover:bg-green-50 font-bold text-lg"
           >
             <BookOpen className="h-6 w-6 ml-2" />
-            تعلم معي
+            📚 تعلم معي
+          </Button>
+          <Button 
+            size="lg"
+            onClick={() => window.location.href = '/children/games'}
+            variant="outline"
+            className="h-16 border-2 border-yellow-300 text-yellow-700 hover:bg-yellow-50 font-bold text-lg"
+          >
+            <Gamepad2 className="h-6 w-6 ml-2" />
+            🎮 ألعاب مرحة
           </Button>
         </div>
 

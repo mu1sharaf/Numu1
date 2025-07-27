@@ -19,7 +19,8 @@ import {
   Gamepad2,
   Lock,
   Eye,
-  EyeOff
+  EyeOff,
+  Calculator
 } from "lucide-react";
 
 interface ChildrenLayoutProps {
@@ -72,6 +73,13 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       label: "أهدافي", 
       color: "text-purple-500",
       bgColor: "bg-purple-100 dark:bg-purple-900/30"
+    },
+    { 
+      path: "/children/calculator", 
+      icon: Calculator, 
+      label: "حاسبة", 
+      color: "text-indigo-500",
+      bgColor: "bg-indigo-100 dark:bg-indigo-900/30"
     },
     { 
       path: "/children/games", 
