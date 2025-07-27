@@ -36,7 +36,7 @@ export default function WalletType() {
                   <div>
                     <h2 className="text-2xl font-bold text-[hsl(30,20%,25%)] mb-3">محفظة البالغين</h2>
                     <p className="text-[hsl(25,40%,40%)] leading-relaxed mb-6">
-                      إدارة شاملة للأموال مع إمكانية إنشاء محافظ للأطفال والرقابة الأبوية
+                      إدارة شاملة للأموال مع إمكانية إنشاء محافظ للأطفال وتقارير مالية ذكية
                     </p>
                   </div>
 
@@ -51,7 +51,7 @@ export default function WalletType() {
                     </div>
                     <div className="flex items-center gap-3 text-[hsl(30,20%,25%)]">
                       <BarChart3 className="w-4 h-4" />
-                      <span>رقابة أبوية وتقارير AI</span>
+                      <span>تقارير مالية ذكية</span>
                     </div>
                   </div>
 
