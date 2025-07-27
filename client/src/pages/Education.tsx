@@ -26,13 +26,13 @@ export default function Education() {
       videos: [
         {
           id: "savings-video-1",
-          title: "ازاي تبدا تدخر فلوسك من صفر",
-          titleAr: "ازاي تبدا تدخر فلوسك من صفر",
+          title: "ثقافة الادخار 💰",
+          titleAr: "ثقافة الادخار 💰",
           youtubeId: "k4qKR0Cz7yA",
           thumbnail: `https://img.youtube.com/vi/k4qKR0Cz7yA/maxresdefault.jpg`,
-          duration: "12:45",
-          description: "تعلم كيفية بدء الادخار من الصفر بخطوات عملية وبسيطة",
-          descriptionAr: "تعلم كيفية بدء الادخار من الصفر بخطوات عملية وبسيطة",
+          duration: "1:11",
+          description: "تعلم أهمية ثقافة الادخار وكيفية تطبيقها في حياتك اليومية",
+          descriptionAr: "تعلم أهمية ثقافة الادخار وكيفية تطبيقها في حياتك اليومية",
           difficulty: "beginner",
           watched: false
         }
