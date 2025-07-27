@@ -199,8 +199,8 @@ export default function Home() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center">
-                  <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center ml-3">
-                    <Bot className="w-5 h-5" />
+                  <div className="w-10 h-10 bg-black/30 rounded-xl flex items-center justify-center ml-3">
+                    <Bot className="w-5 h-5 text-white" />
                   </div>
                   <div>
                     <h3 className="font-bold text-lg">مساعد نمو الذكي</h3>
@@ -227,7 +227,10 @@ export default function Home() {
           <Card className="border-0 shadow-md">
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold text-gray-800 dark:text-gray-200">🎯 أهداف الادخار</h3>
+                <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
+                <Target className="w-5 h-5 ml-2 text-black dark:text-white" />
+                أهداف الادخار
+              </h3>
                 <Button variant="ghost" size="sm" className="text-primary">
                   + إضافة هدف
                 </Button>
@@ -242,7 +245,7 @@ export default function Home() {
                     <div key={goal.id} className="border border-gray-100 dark:border-gray-700 rounded-xl p-4">
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center space-x-2 space-x-reverse">
-                          <span className="text-2xl">{goal.emoji}</span>
+                          <Target className="w-6 h-6 text-black dark:text-white" />
                           <p className="font-medium text-gray-800 dark:text-gray-200">
                             {goal.titleAr || goal.title}
                           </p>
@@ -268,9 +271,12 @@ export default function Home() {
         <Card className="border-0 shadow-md">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-200">🏆 الإنجازات</h3>
+              <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
+                <Target className="w-5 h-5 ml-2 text-black dark:text-white" />
+                الإنجازات
+              </h3>
               <div className="flex items-center space-x-1 space-x-reverse">
-                <span className="text-amber-500 text-lg">⭐</span>
+                <Star className="w-5 h-5 text-black dark:text-white" />
                 <span className="font-bold text-gray-800 dark:text-gray-200">
                   {user?.points || 0}
                 </span>
@@ -279,22 +285,26 @@ export default function Home() {
             
             <div className="grid grid-cols-3 gap-3">
               {[
-                { emoji: "🎯", title: "موفر ماهر", unlocked: true },
-                { emoji: "📊", title: "محلل مالي", unlocked: true },
-                { emoji: "🎓", title: "طالب نشط", unlocked: true },
-                { emoji: "💪", title: "التحدي اليومي", unlocked: false },
-                { emoji: "🔒", title: "حارس الأمان", unlocked: false },
-                { emoji: "❓", title: "قريباً", unlocked: false },
+                { Icon: Target, title: "موفر ماهر", unlocked: true },
+                { Icon: TrendingUp, title: "محلل مالي", unlocked: true },
+                { Icon: BookOpen, title: "طالب نشط", unlocked: true },
+                { Icon: Star, title: "التحدي اليومي", unlocked: false },
+                { Icon: Coffee, title: "حارس الأمان", unlocked: false },
+                { Icon: Plus, title: "قريباً", unlocked: false },
               ].map((achievement, index) => (
                 <div
                   key={index}
-                  className={`text-center p-3 rounded-xl ${
+                  className={`text-center p-3 rounded-xl border ${
                     achievement.unlocked
-                      ? "bg-amber-50 dark:bg-amber-900/20"
-                      : "bg-gray-100 dark:bg-gray-800 opacity-50"
+                      ? "bg-[hsl(45,30%,92%)] dark:bg-[hsl(30,20%,25%)] border-[hsl(30,20%,25%)] dark:border-[hsl(45,30%,92%)]"
+                      : "bg-gray-100 dark:bg-gray-800 opacity-50 border-gray-300 dark:border-gray-600"
                   }`}
                 >
-                  <div className="text-2xl mb-1">{achievement.emoji}</div>
+                  <achievement.Icon className={`w-6 h-6 mx-auto mb-2 ${
+                    achievement.unlocked 
+                      ? "text-black dark:text-white" 
+                      : "text-gray-400 dark:text-gray-600"
+                  }`} />
                   <p className="text-xs font-medium text-gray-700 dark:text-gray-300">
                     {achievement.title}
                   </p>
@@ -308,7 +318,10 @@ export default function Home() {
         <Card className="border-0 shadow-md">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-200">💳 المعاملات الأخيرة</h3>
+              <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
+                <Wallet className="w-5 h-5 ml-2 text-black dark:text-white" />
+                المعاملات الأخيرة
+              </h3>
               <Button variant="ghost" size="sm" className="text-primary">
                 عرض الكل
               </Button>

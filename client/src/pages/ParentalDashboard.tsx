@@ -109,7 +109,9 @@ export default function ParentalDashboard() {
             {children.length === 0 ? (
               <Card className="text-center py-12">
                 <CardContent>
-                  <Users className="w-16 h-16 text-[hsl(25,40%,40%)] mx-auto mb-4" />
+                  <div className="w-16 h-16 bg-[hsl(30,20%,25%)] rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Users className="w-8 h-8 text-[hsl(45,30%,92%)]" />
+                  </div>
                   <h3 className="text-xl font-semibold text-[hsl(30,20%,25%)] mb-2">لا يوجد أطفال مسجلين</h3>
                   <p className="text-[hsl(25,40%,40%)] mb-4">ابدأ بإنشاء محفظة لطفلك لتعليمه أساسيات المال والادخار</p>
                   <Button onClick={handleCreateChild} className="bg-gradient-to-r from-[hsl(30,20%,25%)] to-[hsl(25,40%,40%)] text-[hsl(45,30%,92%)]">
@@ -165,7 +167,9 @@ export default function ParentalDashboard() {
             ) : reports.length === 0 ? (
               <Card className="text-center py-12">
                 <CardContent>
-                  <FileText className="w-16 h-16 text-[hsl(25,40%,40%)] mx-auto mb-4" />
+                  <div className="w-16 h-16 bg-[hsl(30,20%,25%)] rounded-full flex items-center justify-center mx-auto mb-4">
+                    <FileText className="w-8 h-8 text-[hsl(45,30%,92%)]" />
+                  </div>
                   <h3 className="text-xl font-semibold text-[hsl(30,20%,25%)] mb-2">لا توجد تقارير</h3>
                   <p className="text-[hsl(25,40%,40%)]">ستظهر التقارير الأسبوعية والشهرية هنا تلقائياً</p>
                 </CardContent>
@@ -179,8 +183,9 @@ export default function ParentalDashboard() {
                         <CardTitle className="text-lg text-[hsl(30,20%,25%)]">{report.title}</CardTitle>
                         <div className="flex items-center gap-2">
                           {report.aiGenerated && (
-                            <Badge variant="secondary" className="bg-[hsl(42,55%,65%)] text-black">
-                              <span className="text-black">🤖</span> مُولد بالذكاء الاصطناعي
+                            <Badge variant="secondary" className="bg-[hsl(42,55%,65%)] text-black flex items-center">
+                              <Bot className="w-3 h-3 ml-1 text-black" />
+                              مُولد بالذكاء الاصطناعي
                             </Badge>
                           )}
                           <Badge 

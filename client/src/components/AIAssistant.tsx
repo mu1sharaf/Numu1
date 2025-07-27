@@ -171,7 +171,7 @@ export default function AIAssistant({ mode = 'adult', isOpen, onToggle }: AIAssi
         className={`fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-lg z-50 ${
           mode === 'child' ? 
             'bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600' :
-            'bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600'
+            'bg-black hover:bg-gray-800'
         }`}
       >
         <Bot className="h-6 w-6 text-white" />
@@ -182,11 +182,11 @@ export default function AIAssistant({ mode = 'adult', isOpen, onToggle }: AIAssi
   return (
     <div className={`fixed bottom-6 right-6 w-96 h-[500px] z-50 ${isMinimized ? 'h-16' : ''}`}>
       <Card className={`h-full border-2 shadow-xl ${
-        mode === 'child' ? 'border-pink-300 bg-gradient-to-br from-pink-50 to-purple-50 dark:from-pink-900/20 dark:to-purple-900/20' : 'border-blue-300'
+        mode === 'child' ? 'border-pink-300 bg-gradient-to-br from-pink-50 to-purple-50 dark:from-pink-900/20 dark:to-purple-900/20' : 'border-gray-800 bg-white dark:bg-gray-900'
       }`}>
         {/* Header */}
         <CardHeader className={`p-4 border-b ${
-          mode === 'child' ? 'bg-gradient-to-r from-pink-400 to-purple-400 text-white' : 'bg-gradient-to-r from-blue-400 to-purple-400 text-white'
+          mode === 'child' ? 'bg-gradient-to-r from-pink-400 to-purple-400 text-white' : 'bg-black text-white'
         }`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">

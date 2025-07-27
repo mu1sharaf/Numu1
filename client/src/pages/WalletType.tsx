@@ -70,7 +70,7 @@ export default function WalletType() {
               <CardContent className="p-8">
                 <div className="text-center space-y-6">
                   <div className="w-20 h-20 bg-gradient-to-br from-[hsl(42,55%,65%)] to-[hsl(48,35%,90%)] rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform">
-                    <span className="text-3xl text-black">🎈</span>
+                    <Users className="w-10 h-10 text-black" />
                   </div>
                   
                   <div>
