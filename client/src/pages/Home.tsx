@@ -36,8 +36,9 @@ import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
   
-  const { data: dashboardData, isLoading } = useQuery({
+  const { data: dashboardData, isLoading, refetch: refetchDashboard } = useQuery({
     queryKey: ["/api/dashboard"],
+    refetchInterval: 5000, // Refetch every 5 seconds to keep balance updated
   });
 
   const { data: insights } = useQuery({
@@ -121,7 +122,7 @@ export default function Home() {
                   رصيد نمو
                 </p>
                 <div className="text-xs bg-white/20 px-2 py-1 rounded-full">
-                  حساب الأطفال
+                  محفظة البالغين
                 </div>
               </div>
               <p className="text-4xl font-bold mb-3">

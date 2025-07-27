@@ -166,3 +166,8 @@ Preferred communication style: Simple, everyday language.
 - ✓ Added dedicated "Emotional Control Tips" section in Home page with practical advice
 - ✓ Integrated behavioral finance advice: 24-hour rule, self-reflection questions, and breathing techniques
 - ✓ Updated AI prompts to emphasize patience, self-discipline, and avoiding emotional spending triggers
+- ✓ Fixed balance not updating issue by adding automatic refetch every 5 seconds
+- ✓ Corrected account label from "حساب الأطفال" to "محفظة البالغين" in adult mode
+- ✓ Adjusted AI chat bot position to avoid covering bottom navigation (moved from bottom-6 to bottom-20)
+- ✓ Fixed home button navigation to point to /home instead of root for proper wallet access
+- ✓ Enhanced children's layout with proper "الرئيسية" label instead of "البيت"

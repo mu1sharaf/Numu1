@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 const navItems = [
-  { id: "home", path: "/", icon: Home, label: "الرئيسية" },
+  { id: "home", path: "/home", icon: Home, label: "الرئيسية" },
   { id: "wallet", path: "/wallet", icon: Wallet, label: "المحفظة" },
   { id: "education", path: "/education", icon: GraduationCap, label: "تعلم" },
   { id: "goals", path: "/goals", icon: Target, label: "الأهداف" },

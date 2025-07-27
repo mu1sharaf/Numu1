@@ -48,7 +48,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
     { 
       path: "/children", 
       icon: Home, 
-      label: "البيت", 
+      label: "الرئيسية", 
       color: "text-blue-500",
       bgColor: "bg-blue-100 dark:bg-blue-900/30"
     },
