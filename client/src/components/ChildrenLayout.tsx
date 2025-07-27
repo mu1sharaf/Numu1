@@ -20,7 +20,9 @@ import {
   Lock,
   Eye,
   EyeOff,
-  Calculator
+  Calculator,
+  ChevronDown,
+  ChevronUp
 } from "lucide-react";
 
 interface ChildrenLayoutProps {
@@ -35,6 +37,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [passwordError, setPasswordError] = useState("");
+  const [expandedSection, setExpandedSection] = useState<string | null>(null);
 
   useEffect(() => {
     // Apply theme
@@ -45,7 +48,40 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
     }
   }, [isDarkMode]);
 
+  const handleNavClick = (item: any) => {
+    if (item.expandKey) {
+      setExpandedSection(expandedSection === item.expandKey ? null : item.expandKey);
+    } else {
+      setLocation(item.path);
+      setExpandedSection(null);
+    }
+  };
+
   const childNavItems = [
+    { 
+      path: "/children", 
+      icon: Home, 
+      label: "الرئيسية", 
+      color: "text-blue-500",
+      bgColor: "bg-blue-100 dark:bg-blue-900/30"
+    },
+    { 
+      path: "/children/piggy-bank", 
+      icon: PiggyBank, 
+      label: "حصالتي", 
+      color: "text-pink-500",
+      bgColor: "bg-pink-100 dark:bg-pink-900/30"
+    },
+    { 
+      path: "/children/goals", 
+      icon: Target, 
+      label: "أهدافي", 
+      color: "text-purple-500",
+      bgColor: "bg-purple-100 dark:bg-purple-900/30"
+    },
+  ];
+
+  const mainNavItems = [
     { 
       path: "/children", 
       icon: Home, 
@@ -66,11 +102,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       label: "تعلم", 
       color: "text-green-500",
       bgColor: "bg-green-100 dark:bg-green-900/30",
-      hasSubItems: true,
-      subItems: [
-        { path: "/children/games", label: "ألعاب", icon: Gamepad2 },
-        { path: "/children/stories", label: "قصص", icon: BookOpen }
-      ]
+      expandKey: "learn"
     },
     { 
       path: "/children/goals", 
@@ -78,13 +110,6 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       label: "أهدافي", 
       color: "text-purple-500",
       bgColor: "bg-purple-100 dark:bg-purple-900/30"
-    },
-    { 
-      path: "/children/calculator", 
-      icon: Calculator, 
-      label: "حاسبة", 
-      color: "text-indigo-500",
-      bgColor: "bg-indigo-100 dark:bg-indigo-900/30"
     },
   ];
 
@@ -254,6 +279,89 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           </Card>
         </div>
       )}
+
+      {/* Bottom Navigation with collapsible sections */}
+      <div className="fixed bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-md">
+        {/* Expanded Learn Section */}
+        {expandedSection === 'learn' && (
+          <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg border border-gray-200 dark:border-gray-700 rounded-t-3xl shadow-2xl p-4 mb-2">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-bold text-lg text-gray-800 dark:text-gray-200 flex items-center">
+                <BookOpen className="w-5 h-5 ml-2 text-green-500" />
+                التعليم والترفيه
+              </h3>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setExpandedSection(null)}
+                className="text-gray-500 hover:text-gray-700"
+              >
+                <ChevronDown className="w-5 h-5" />
+              </Button>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                onClick={() => { setLocation('/children/learn'); setExpandedSection(null); }}
+                className="flex flex-col items-center p-4 bg-gradient-to-br from-green-100 to-emerald-100 dark:from-green-900/30 dark:to-emerald-900/30 rounded-2xl border border-green-200 dark:border-green-800 hover:shadow-lg transition-all"
+              >
+                <BookOpen className="w-8 h-8 text-green-600 dark:text-green-400 mb-2" />
+                <span className="text-sm font-medium text-green-800 dark:text-green-200">دروس تعليمية</span>
+              </button>
+              <button
+                onClick={() => { setLocation('/children/games'); setExpandedSection(null); }}
+                className="flex flex-col items-center p-4 bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 rounded-2xl border border-purple-200 dark:border-purple-800 hover:shadow-lg transition-all"
+              >
+                <Gamepad2 className="w-8 h-8 text-purple-600 dark:text-purple-400 mb-2" />
+                <span className="text-sm font-medium text-purple-800 dark:text-purple-200">ألعاب مالية</span>
+              </button>
+              <button
+                onClick={() => { setLocation('/children/stories'); setExpandedSection(null); }}
+                className="flex flex-col items-center p-4 bg-gradient-to-br from-orange-100 to-yellow-100 dark:from-orange-900/30 dark:to-yellow-900/30 rounded-2xl border border-orange-200 dark:border-orange-800 hover:shadow-lg transition-all"
+              >
+                <BookOpen className="w-8 h-8 text-orange-600 dark:text-orange-400 mb-2" />
+                <span className="text-sm font-medium text-orange-800 dark:text-orange-200">قصص تفاعلية</span>
+              </button>
+              <button
+                onClick={() => { setLocation('/children/calculator'); setExpandedSection(null); }}
+                className="flex flex-col items-center p-4 bg-gradient-to-br from-indigo-100 to-blue-100 dark:from-indigo-900/30 dark:to-blue-900/30 rounded-2xl border border-indigo-200 dark:border-indigo-800 hover:shadow-lg transition-all"
+              >
+                <Calculator className="w-8 h-8 text-indigo-600 dark:text-indigo-400 mb-2" />
+                <span className="text-sm font-medium text-indigo-800 dark:text-indigo-200">حاسبة الأحلام</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Main Navigation Bar */}
+        <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg border-t border-gray-200 dark:border-gray-700">
+          <div className="flex justify-around items-center py-3 px-6">
+            {mainNavItems.map((item) => {
+              const isActive = location === item.path;
+              const isExpanded = expandedSection === item.expandKey;
+              return (
+                <button
+                  key={item.path}
+                  onClick={() => handleNavClick(item)}
+                  className={`flex flex-col items-center space-y-1 transition-all duration-200 ${
+                    isActive || isExpanded
+                      ? `${item.color} scale-110` 
+                      : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                  }`}
+                >
+                  <div className={`p-2 rounded-xl transition-all duration-200 ${
+                    isActive || isExpanded
+                      ? `${item.bgColor} shadow-lg` 
+                      : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                  }`}>
+                    <item.icon className="h-6 w-6" />
+                  </div>
+                  <span className="text-xs font-medium">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
