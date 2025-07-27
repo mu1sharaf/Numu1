@@ -535,23 +535,65 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { amount } = req.body;
       
       if (!amount || amount <= 0 || amount > 100) {
-        return res.status(400).json({ message: "Invalid amount for children" });
+        return res.status(400).json({ message: "مبلغ غير صحيح للأطفال" });
       }
 
       const user = await storage.getUser(userId);
       if (user) {
-        const newChildBalance = (parseFloat(user.childBalance || "150") + amount).toString();
+        const currentBalance = parseFloat(user.childBalance || "150");
+        const newChildBalance = (currentBalance + amount).toString();
         await storage.updateUserChildBalance(userId, newChildBalance);
         
         // Award points for saving
         const newPoints = parseInt(user.points || "0") + Math.floor(amount);
         await storage.updateUserPoints(userId, newPoints);
+        
+        res.json({ 
+          success: true, 
+          amount,
+          newBalance: newChildBalance,
+          pointsEarned: Math.floor(amount)
+        });
+      } else {
+        res.status(404).json({ message: "المستخدم غير موجود" });
       }
-
-      res.json({ success: true, amount });
     } catch (error) {
       console.error("Error adding money:", error);
-      res.status(500).json({ message: "Failed to add money" });
+      res.status(500).json({ message: "فشل في إضافة المال" });
+    }
+  });
+
+  app.post('/api/children/spend-money', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { amount } = req.body;
+      
+      if (!amount || amount <= 0) {
+        return res.status(400).json({ message: "مبلغ غير صحيح" });
+      }
+
+      const user = await storage.getUser(userId);
+      if (user) {
+        const currentBalance = parseFloat(user.childBalance || "150");
+        
+        if (currentBalance < amount) {
+          return res.status(400).json({ message: "رصيد غير كافي في الحصالة" });
+        }
+        
+        const newChildBalance = (currentBalance - amount).toString();
+        await storage.updateUserChildBalance(userId, newChildBalance);
+        
+        res.json({ 
+          success: true, 
+          amount,
+          newBalance: newChildBalance
+        });
+      } else {
+        res.status(404).json({ message: "المستخدم غير موجود" });
+      }
+    } catch (error) {
+      console.error("Error spending money:", error);
+      res.status(500).json({ message: "فشل في صرف المال" });
     }
   });
 

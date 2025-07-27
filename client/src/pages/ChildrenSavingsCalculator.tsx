@@ -60,30 +60,29 @@ export default function ChildrenSavingsCalculator() {
   };
 
   return (
-    <div className="p-4 space-y-6 bg-gradient-to-br from-pink-100 via-purple-50 to-blue-100 dark:from-pink-900/20 dark:via-purple-900/20 dark:to-blue-900/20 min-h-screen">
-      {/* Cute Header */}
+    <div className="p-4 space-y-6 bg-gray-50 dark:bg-gray-900 min-h-screen">
+      {/* Simple Header */}
       <div className="text-center mb-6">
-        <div className="w-24 h-24 mx-auto mb-4 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full flex items-center justify-center animate-bounce">
-          <Calculator className="w-12 h-12 text-white" />
+        <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
+          <Calculator className="w-8 h-8 text-blue-600 dark:text-blue-400" />
         </div>
-        <h1 className="text-3xl font-bold text-purple-800 dark:text-purple-200 mb-2">
-          🧮 حاسبة الادخار السحرية 
+        <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">
+          حاسبة الادخار الذكية
         </h1>
-        <p className="text-purple-600 dark:text-purple-300 text-lg">
-          احسب كم تحتاج لشراء لعبتك المفضلة! 🎁
+        <p className="text-gray-600 dark:text-gray-300 text-base">
+          احسب كم تحتاج لتوفير كل شهر لتحقيق هدفك
         </p>
       </div>
 
-      {/* Fun Calculator Form */}
-      <Card className="border-4 border-pink-300 bg-white/90 dark:bg-gray-800/90 shadow-2xl rounded-3xl overflow-hidden">
-        <CardHeader className="bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 text-white">
-          <CardTitle className="flex items-center gap-3 text-xl justify-center">
-            <PiggyBank className="w-8 h-8" />
-            دعنا نحسب معاً! 
-            <Star className="w-8 h-8" />
+      {/* Calculator Form */}
+      <Card className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-lg rounded-lg">
+        <CardHeader className="bg-blue-50 dark:bg-blue-900/20 border-b border-gray-200 dark:border-gray-700">
+          <CardTitle className="flex items-center gap-2 text-lg text-gray-800 dark:text-gray-100">
+            <PiggyBank className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            حاسبة التوفير الشخصية
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-8 space-y-8">
+        <CardContent className="p-6 space-y-6">
           {/* Allowance Input */}
           <div className="space-y-4">
             <Label className="text-2xl font-bold text-purple-800 dark:text-purple-200 flex items-center gap-3">

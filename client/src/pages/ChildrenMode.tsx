@@ -120,7 +120,7 @@ export default function ChildrenMode() {
           <CardContent className="p-4">
             <div className="flex justify-between items-start mb-3">
               <div>
-                <p className="text-sm font-medium opacity-90">بطاقة الأطفال 🎈</p>
+                <p className="text-sm font-medium opacity-90">بطاقة الأطفال</p>
                 <p className="text-xs opacity-75">بنك الإنماء</p>
               </div>
               <div className="text-right">
@@ -139,7 +139,7 @@ export default function ChildrenMode() {
             <div className="flex justify-between items-end">
               <div>
                 <p className="text-xs opacity-75">اسم الطفل</p>
-                <p className="text-sm font-semibold">{user?.firstName || "طفلي العزيز"} 👶</p>
+                <p className="text-sm font-semibold">{user?.firstName || "طفلي العزيز"}</p>
               </div>
               <div className="text-right">
                 <p className="text-xs opacity-75">تاريخ الانتهاء</p>
@@ -150,8 +150,6 @@ export default function ChildrenMode() {
             {/* Decorative elements */}
             <div className="absolute -top-6 -right-6 w-24 h-24 bg-white/10 rounded-full"></div>
             <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-white/10 rounded-full"></div>
-            <div className="absolute top-2 right-16 text-2xl">🌟</div>
-            <div className="absolute bottom-2 left-16 text-lg">🎯</div>
           </CardContent>
         </Card>
 

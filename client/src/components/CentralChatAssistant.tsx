@@ -57,16 +57,20 @@ export default function CentralChatAssistant({ isChildMode = false }: CentralCha
     setMessage('');
   };
 
+  const buttonStyle = isChildMode 
+    ? "bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600" 
+    : "bg-gradient-to-r from-[#8B6B47] to-[#D4AF37] hover:from-[#6B5137] hover:to-[#B8941F]";
+
   return (
     <div className="fixed bottom-4 right-1/2 transform translate-x-1/2 z-50">
       <div 
-        className={`bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full px-6 py-3 cursor-pointer transition-all duration-300 shadow-lg flex items-center gap-2 ${
-          isAssistantOpen ? 'from-red-500 to-red-600' : 'hover:from-purple-600 hover:to-pink-600'
+        className={`${buttonStyle} text-white rounded-full px-6 py-3 cursor-pointer transition-all duration-300 shadow-lg flex items-center gap-2 ${
+          isAssistantOpen ? 'opacity-90' : ''
         }`}
         onClick={() => setIsAssistantOpen(!isAssistantOpen)}
       >
         <Bot className="h-5 w-5" />
-        <span className="text-sm font-medium">مساعد 🤖</span>
+        <span className="text-sm font-medium">{isChildMode ? 'مساعد' : 'المساعد المالي'}</span>
       </div>
       
       {isAssistantOpen && (
