@@ -359,7 +359,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Get user data for analysis
       const [transactions, categorySpending] = await Promise.all([
-        storage.getTransactionsByUser(userId, 100),
+        storage.getTransactionsByUser(userId, "adult", 100),
         storage.getSpendingByCategory(userId)
       ]);
 
@@ -405,7 +405,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       
       // Get recent transactions to analyze spending pattern
-      const transactions = await storage.getTransactionsByUser(userId, 20);
+      const transactions = await storage.getTransactionsByUser(userId, "adult", 20);
       
       // Analyze spending pattern
       let spendingPattern = "normal";
@@ -484,7 +484,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         weeklyAllowance: 50, // Fixed weekly allowance for children
         savingsGoals: [], // Simplified for children
         achievements: [],
-        points: parseInt(user?.points || "0"),
+        points: parseInt(user?.points?.toString() || "0"),
         streak: 0,
         completedLessons: 0
       });
@@ -545,7 +545,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         await storage.updateUserChildBalance(userId, newChildBalance);
         
         // Award points for saving
-        const newPoints = parseInt(user.points || "0") + Math.floor(amount);
+        const newPoints = parseInt(user.points?.toString() || "0") + Math.floor(amount);
         await storage.updateUserPoints(userId, newPoints.toString());
         
         res.json({ 
@@ -597,30 +597,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/children/spend-money', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const { amount } = req.body;
-      
-      if (!amount || amount <= 0) {
-        return res.status(400).json({ message: "Invalid amount" });
-      }
-
-      const user = await storage.getUser(userId);
-      if (user && parseFloat(user.childBalance || "150") >= amount) {
-        const newChildBalance = (parseFloat(user.childBalance || "150") - amount).toString();
-        await storage.updateUserChildBalance(userId, newChildBalance);
-      } else {
-        return res.status(400).json({ message: "Insufficient balance" });
-      }
-
-      res.json({ success: true, amount });
-    } catch (error) {
-      console.error("Error spending money:", error);
-      res.status(500).json({ message: "Failed to spend money" });
-    }
-  });
-
   app.get('/api/children/learning', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
@@ -629,7 +605,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({
         completedLessons: 2,
         totalLessons: 8,
-        points: parseInt(user?.points || "0"),
+        points: parseInt(user?.points?.toString() || "0"),
         streak: 3,
         currentLevel: 1,
         achievements: []
@@ -653,8 +629,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.getUser(userId);
       if (user) {
         const pointsEarned = 20;
-        const newPoints = (parseInt(user.points || "0") + pointsEarned).toString();
-        await storage.updateUserPoints(userId, newPoints.toString());
+        const newPoints = (parseInt(user.points?.toString() || "0") + pointsEarned).toString();
+        await storage.updateUserPoints(userId, newPoints);
         
         res.json({ success: true, pointsEarned });
       } else {

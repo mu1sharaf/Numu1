@@ -83,7 +83,7 @@ export default function ChildrenSavingsCalculator() {
       <Card className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-md rounded-lg">
         <CardHeader className="bg-blue-50 dark:bg-blue-900/20 border-b border-gray-200 dark:border-gray-700 py-3">
           <CardTitle className="flex items-center gap-2 text-base text-gray-800 dark:text-gray-100">
-            <PiggyBank className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            <Calculator className="w-4 h-4 text-blue-600 dark:text-blue-400" />
             حاسبة التوفير الشخصية
           </CardTitle>
         </CardHeader>
@@ -98,7 +98,7 @@ export default function ChildrenSavingsCalculator() {
               <Input
                 type="number"
                 placeholder="مثال: 50"
-                value={monthlyAllowance}
+                value={monthlyAllowance || ""}
                 onChange={(e) => setMonthlyAllowance(e.target.value)}
                 className="text-base py-2 px-3 pr-12 border-2 border-yellow-300 focus:border-yellow-500 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 text-center"
               />
@@ -118,7 +118,7 @@ export default function ChildrenSavingsCalculator() {
               <Input
                 type="number"
                 placeholder="مثال: 200"
-                value={toyPrice}
+                value={toyPrice || ""}
                 onChange={(e) => setToyPrice(e.target.value)}
                 className="text-base py-2 px-3 pr-12 border-2 border-red-300 focus:border-red-500 rounded-lg bg-red-50 dark:bg-red-900/20 text-center"
               />
@@ -138,7 +138,7 @@ export default function ChildrenSavingsCalculator() {
               <Input
                 type="number"
                 placeholder="مثال: 4"
-                value={savingMonths}
+                value={savingMonths || ""}
                 onChange={(e) => setSavingMonths(e.target.value)}
                 className="text-base py-2 px-3 pr-12 border-2 border-blue-300 focus:border-blue-500 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-center"
               />

@@ -42,7 +42,7 @@ export interface IStorage {
   upsertUser(user: UpsertUser): Promise<User>;
   updateUserBalance(userId: string, amount: string): Promise<User>;
   updateUserChildBalance(userId: string, amount: string): Promise<User>;
-  updateUserPoints(userId: string, points: number): Promise<User>;
+  updateUserPoints(userId: string, points: string): Promise<User>;
   
   // Transaction operations
   createTransaction(transaction: InsertTransaction): Promise<Transaction>;
@@ -230,12 +230,12 @@ export class DatabaseStorage implements IStorage {
 
 
 
-  async updateUserPoints(userId: string, points: number): Promise<User> {
+  async updateUserPoints(userId: string, points: string): Promise<User> {
     const [user] = await db
       .update(users)
-      .set({ points, updatedAt: new Date() })
+      .set({ points: parseInt(points), updatedAt: new Date() })
       .where(eq(users.id, userId))
-      .returning();
+      .returning(); 
     return user;
   }
 

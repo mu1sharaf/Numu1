@@ -196,7 +196,7 @@ export default function ChildrenPiggyBank() {
             <Input
               type="number"
               placeholder="أدخل المبلغ..."
-              value={amount}
+              value={amount || ""}
               onChange={(e) => {
                 setAmount(e.target.value);
                 setSelectedAmount(null);
