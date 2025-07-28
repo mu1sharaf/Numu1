@@ -51,6 +51,16 @@
   --savings-brown: hsl(25, 40%, 45%);
   --education-beige: hsl(35, 30%, 75%);
   --achievement-gold: hsl(42, 55%, 65%);
+  
+  /* Modern Design Variables */
+  --modern-radius: 20px;
+  --card-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  --card-shadow-hover: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --gradient-purple: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-blue: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-pink: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-green: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  --gradient-orange: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
 }
 
 .dark {

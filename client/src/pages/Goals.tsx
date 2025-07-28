@@ -245,29 +245,38 @@ export default function Goals() {
           </DialogContent>
         </Dialog>
 
-        {/* Goals List */}
-        <div className="space-y-4">
+        {/* Enhanced Goals List with Modern Design */}
+        <div className="space-y-6">
           {savingsGoals.length > 0 ? (
             savingsGoals.map((goal) => {
               const progress = (parseFloat(goal.currentAmount) / parseFloat(goal.targetAmount)) * 100;
               const remaining = parseFloat(goal.targetAmount) - parseFloat(goal.currentAmount);
               
               return (
-                <Card key={goal.id} className={`border-0 shadow-md ${
-                  goal.isCompleted ? 'border-2 border-emerald-500' : ''
+                <Card key={goal.id} className={`border-0 shadow-2xl rounded-3xl overflow-hidden ${
+                  goal.isCompleted 
+                    ? 'bg-gradient-to-br from-emerald-50 to-green-100 dark:from-emerald-900/30 dark:to-green-900/30 border-2 border-emerald-400' 
+                    : 'bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-50 dark:from-purple-900/20 dark:via-blue-900/20 dark:to-indigo-900/20'
                 }`}>
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center space-x-3 space-x-reverse">
-                        <span className="text-3xl">{goal.emoji}</span>
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none"></div>
+                  <CardContent className="p-6 relative">
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="flex items-center space-x-4 space-x-reverse">
+                        <div className={`w-16 h-16 rounded-3xl flex items-center justify-center shadow-xl ${
+                          goal.isCompleted 
+                            ? 'bg-gradient-to-br from-emerald-400 to-green-500' 
+                            : 'bg-gradient-to-br from-purple-400 to-indigo-500'
+                        }`}>
+                          <span className="text-2xl">{goal.emoji}</span>
+                        </div>
                         <div>
-                          <h3 className="font-semibold text-gray-900 dark:text-white">
+                          <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-1">
                             {goal.titleAr || goal.title}
                           </h3>
                           {goal.isCompleted && (
-                            <div className="flex items-center text-emerald-600">
+                            <div className="flex items-center text-emerald-600 bg-emerald-100 dark:bg-emerald-900/30 px-3 py-1 rounded-2xl">
                               <CheckCircle className="w-4 h-4 ml-1" />
-                              <span className="text-sm">مكتمل!</span>
+                              <span className="text-sm font-medium">🎉 مكتمل!</span>
                             </div>
                           )}
                         </div>
