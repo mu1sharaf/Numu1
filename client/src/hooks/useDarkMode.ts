@@ -1,35 +1,42 @@
 import { useState, useEffect } from 'react';
 
 export function useDarkMode() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  // Initialize with localStorage value immediately
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const saved = localStorage.getItem('childrenDarkMode');
+    return saved === 'true';
+  });
 
-  // تحميل الحالة من localStorage عند بدء التطبيق
+  // Apply theme on mount and when state changes
   useEffect(() => {
-    const savedTheme = localStorage.getItem('childrenDarkMode');
-    const isDark = savedTheme === 'true';
-    setIsDarkMode(isDark);
+    const html = document.documentElement;
     
-    // تطبيق الثيم على HTML
-    if (isDark) {
-      document.documentElement.classList.add('dark');
+    if (isDarkMode) {
+      html.classList.add('dark');
+      html.style.colorScheme = 'dark';
     } else {
-      document.documentElement.classList.remove('dark');
+      html.classList.remove('dark');
+      html.style.colorScheme = 'light';
     }
-  }, []);
+  }, [isDarkMode]);
 
   // تطبيق التأثيرات البصرية عند تغيير الوضع
   const toggleDarkMode = () => {
     const newMode = !isDarkMode;
-    setIsDarkMode(newMode);
     
-    // حفظ الحالة في localStorage
+    // حفظ الحالة في localStorage أولاً
     localStorage.setItem('childrenDarkMode', newMode.toString());
+    
+    // ثم تحديث الحالة
+    setIsDarkMode(newMode);
     
     const html = document.documentElement;
     
     if (newMode) {
       html.style.transition = 'background-color 0.8s ease-in-out';
       html.classList.add('dark');
+      html.style.colorScheme = 'dark';
       document.body.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
       
       // تأثيرات النجوم للوضع الداكن
@@ -54,6 +61,7 @@ export function useDarkMode() {
     } else {
       html.style.transition = 'background-color 0.8s ease-in-out';
       html.classList.remove('dark');
+      html.style.colorScheme = 'light';
       document.body.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
       
       // تأثيرات أشعة الشمس للوضع الفاتح
