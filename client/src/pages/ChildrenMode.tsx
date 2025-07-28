@@ -44,12 +44,56 @@ export default function ChildrenMode() {
   const [showPassword, setShowPassword] = useState(false);
   const [passwordError, setPasswordError] = useState("");
 
-  // Apply theme changes
+  // Apply theme changes with playful animation
   useEffect(() => {
+    const html = document.documentElement;
+    
     if (isDarkMode) {
-      document.documentElement.classList.add('dark');
+      // Add a fun transition class
+      html.style.transition = 'background-color 0.8s ease-in-out';
+      html.classList.add('dark');
+      
+      // Add sparkle effect to body
+      document.body.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+      
+      // Trigger a fun animation
+      setTimeout(() => {
+        const sparkles = document.createElement('div');
+        sparkles.className = 'fixed inset-0 pointer-events-none z-50';
+        sparkles.innerHTML = `
+          <div class="absolute top-10 left-10 w-2 h-2 bg-purple-400 rounded-full animate-ping"></div>
+          <div class="absolute top-20 right-20 w-1 h-1 bg-blue-400 rounded-full animate-pulse"></div>
+          <div class="absolute bottom-32 left-20 w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce"></div>
+          <div class="absolute bottom-20 right-32 w-1 h-1 bg-purple-300 rounded-full animate-ping"></div>
+        `;
+        document.body.appendChild(sparkles);
+        
+        setTimeout(() => {
+          document.body.removeChild(sparkles);
+        }, 2000);
+      }, 100);
+      
     } else {
-      document.documentElement.classList.remove('dark');
+      html.style.transition = 'background-color 0.8s ease-in-out';
+      html.classList.remove('dark');
+      document.body.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+      
+      // Add sun rays effect
+      setTimeout(() => {
+        const sunRays = document.createElement('div');
+        sunRays.className = 'fixed inset-0 pointer-events-none z-50';
+        sunRays.innerHTML = `
+          <div class="absolute top-16 left-16 w-1 h-1 bg-yellow-400 rounded-full animate-ping"></div>
+          <div class="absolute top-24 right-24 w-1.5 h-1.5 bg-orange-400 rounded-full animate-pulse"></div>
+          <div class="absolute bottom-40 left-24 w-1 h-1 bg-yellow-500 rounded-full animate-bounce"></div>
+          <div class="absolute bottom-24 right-40 w-1.5 h-1.5 bg-orange-300 rounded-full animate-ping"></div>
+        `;
+        document.body.appendChild(sunRays);
+        
+        setTimeout(() => {
+          document.body.removeChild(sunRays);
+        }, 2000);
+      }, 100);
     }
   }, [isDarkMode]);
 
@@ -105,9 +149,9 @@ export default function ChildrenMode() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900">
+    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900 transition-all duration-1000 ease-in-out">
       {/* Top Header */}
-      <div className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b">
+      <div className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b transition-all duration-500 ease-in-out">
         <div className="flex items-center justify-between p-4">
           {/* Child Mode Toggle */}
           <div className="flex items-center gap-2">
@@ -117,21 +161,51 @@ export default function ChildrenMode() {
 
           {/* Controls */}
           <div className="flex items-center gap-2">
-            {/* Theme Toggle with Switch */}
+            {/* Playful Dark Mode Toggle */}
             <div className="flex items-center justify-between py-2">
               <div className="text-right ml-3">
                 <p className="text-sm font-bold text-gray-700 dark:text-gray-200">المظهر</p>
-                <p className="text-xs text-gray-400">المظهر الداكن</p>
+                <p className="text-xs text-gray-400">{isDarkMode ? "ليلي 🌙" : "نهاري ☀️"}</p>
               </div>
-              <label className="relative inline-flex items-center cursor-pointer">
+              <label className="relative inline-flex items-center cursor-pointer group">
                 <input 
                   type="checkbox" 
                   className="sr-only peer" 
                   checked={isDarkMode}
                   onChange={() => setIsDarkMode(!isDarkMode)}
                 />
-                <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-500 rounded-full peer peer-checked:bg-purple-600 transition-all duration-300"></div>
-                <div className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-all duration-300 peer-checked:translate-x-5"></div>
+                {/* Animated background */}
+                <div className="w-16 h-8 bg-gradient-to-r from-yellow-300 to-orange-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 rounded-full peer peer-checked:from-indigo-600 peer-checked:to-purple-700 transition-all duration-500 shadow-lg group-hover:scale-105 transform"></div>
+                
+                {/* Animated toggle button with icons */}
+                <div className="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-all duration-500 peer-checked:translate-x-8 shadow-md flex items-center justify-center overflow-hidden">
+                  {/* Sun icon */}
+                  <div className={`absolute transition-all duration-300 ${isDarkMode ? 'opacity-0 rotate-90 scale-50' : 'opacity-100 rotate-0 scale-100'}`}>
+                    <div className="w-3 h-3 bg-yellow-500 rounded-full relative">
+                      <div className="absolute inset-0 animate-spin">
+                        <div className="absolute w-0.5 h-1 bg-yellow-500 -top-1.5 left-1/2 transform -translate-x-1/2"></div>
+                        <div className="absolute w-0.5 h-1 bg-yellow-500 -bottom-1.5 left-1/2 transform -translate-x-1/2"></div>
+                        <div className="absolute w-1 h-0.5 bg-yellow-500 -left-1.5 top-1/2 transform -translate-y-1/2"></div>
+                        <div className="absolute w-1 h-0.5 bg-yellow-500 -right-1.5 top-1/2 transform -translate-y-1/2"></div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Moon icon */}
+                  <div className={`absolute transition-all duration-300 ${isDarkMode ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-50'}`}>
+                    <div className="w-3 h-3 bg-indigo-600 rounded-full relative overflow-hidden">
+                      <div className="absolute w-2 h-2 bg-white rounded-full top-0.5 right-0.5 opacity-90"></div>
+                      <div className="absolute w-1 h-1 bg-white rounded-full top-1 right-1 opacity-70"></div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Sparkle effects */}
+                <div className={`absolute inset-0 transition-opacity duration-300 ${isDarkMode ? 'opacity-100' : 'opacity-0'}`}>
+                  <div className="absolute w-1 h-1 bg-purple-300 rounded-full top-0 right-2 animate-pulse"></div>
+                  <div className="absolute w-0.5 h-0.5 bg-blue-300 rounded-full bottom-1 right-1 animate-ping"></div>
+                  <div className="absolute w-0.5 h-0.5 bg-indigo-300 rounded-full top-1 right-4 animate-pulse"></div>
+                </div>
               </label>
             </div>
 
@@ -151,7 +225,7 @@ export default function ChildrenMode() {
       
       <div className="container mx-auto p-4 space-y-3">
         {/* Welcome Header - مصغر */}
-        <Card className="bg-gradient-to-r from-yellow-400 to-orange-500 border-0 text-white">
+        <Card className="bg-gradient-to-r from-yellow-400 to-orange-500 dark:from-purple-600 dark:to-indigo-700 border-0 text-white transition-all duration-1000 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-2xl">
           <CardContent className="p-3">
             <div className="flex items-center justify-between">
               <div>
@@ -171,7 +245,7 @@ export default function ChildrenMode() {
         </Card>
 
         {/* Balance Card - مصغر */}
-        <Card className="bg-gradient-to-r from-green-400 to-blue-500 border-0 text-white">
+        <Card className="bg-gradient-to-r from-green-400 to-blue-500 dark:from-emerald-600 dark:to-teal-700 border-0 text-white transition-all duration-1000 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-2xl">
           <CardContent className="p-3">
             <div className="text-center">
               <Coins className="h-8 w-8 mx-auto mb-2" />
@@ -184,7 +258,7 @@ export default function ChildrenMode() {
         </Card>
 
         {/* Kids Bank Card */}
-        <Card className="bg-gradient-to-br from-pink-400 via-purple-400 to-blue-400 border-0 text-white overflow-hidden relative">
+        <Card className="bg-gradient-to-br from-pink-400 via-purple-400 to-blue-400 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white overflow-hidden relative transition-all duration-1000 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-2xl">
           <CardContent className="p-4">
             <div className="flex justify-between items-start mb-3">
               <div>
@@ -380,17 +454,17 @@ export default function ChildrenMode() {
           <Button 
             size="lg"
             onClick={() => window.location.href = '/children/piggy-bank'}
-            className="h-14 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold text-sm"
+            className="h-14 bg-gradient-to-r from-purple-500 to-pink-500 dark:from-purple-600 dark:to-pink-600 hover:from-purple-600 hover:to-pink-600 dark:hover:from-purple-700 dark:hover:to-pink-700 text-white font-bold text-sm transition-all duration-500 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-xl"
           >
-            <PiggyBank className="h-5 w-5 ml-2" />
+            <PiggyBank className="h-5 w-5 ml-2 transition-transform duration-300 hover:animate-bounce" />
             أضف لحصالتي
           </Button>
           <Button 
             size="lg"
             onClick={() => window.location.href = '/children/calculator'}
-            className="h-14 bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-600 hover:to-blue-600 text-white font-bold text-sm"
+            className="h-14 bg-gradient-to-r from-indigo-500 to-blue-500 dark:from-indigo-600 dark:to-blue-600 hover:from-indigo-600 hover:to-blue-600 dark:hover:from-indigo-700 dark:hover:to-blue-700 text-white font-bold text-sm transition-all duration-500 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-xl"
           >
-            <Calculator className="h-5 w-5 ml-2" />
+            <Calculator className="h-5 w-5 ml-2 transition-transform duration-300 hover:animate-bounce" />
             حاسبة الادخار
           </Button>
         </div>
