@@ -127,47 +127,27 @@ export default function Home() {
             </div>
           </div>
           
-          {/* Enhanced Balance Card with Modern Design */}
-          <Card className="bg-gradient-to-br from-emerald-400/20 via-blue-500/20 to-purple-600/20 backdrop-blur-lg border-0 mb-6 shadow-2xl rounded-3xl overflow-hidden relative">
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
-            <CardContent className="p-8 relative">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center shadow-lg">
-                    <span className="text-2xl">💰</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-white">رصيد نمو</h3>
-                    <p className="text-sm text-white/80">محفظة البالغين</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 bg-emerald-500/30 px-3 py-1.5 rounded-2xl backdrop-blur-sm">
-                  <TrendingUp className="w-4 h-4 text-emerald-300" />
-                  <span className="text-sm font-medium text-emerald-100">+٢٥٪</span>
+          {/* Balance Card - Enhanced Design matching the screenshots */}
+          <Card className="bg-white/15 backdrop-blur-md border-0 mb-6 shadow-xl rounded-3xl">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-sm opacity-90 flex items-center">
+                  <Wallet className="w-4 h-4 ml-2" />
+                  رصيد نمو
+                </p>
+                <div className="text-xs bg-white/20 px-2 py-1 rounded-full">
+                  محفظة البالغين
                 </div>
               </div>
-              
-              <div className="text-center py-4">
-                <div className="text-5xl font-bold text-white mb-2 flex items-center justify-center gap-3">
-                  <span>💸</span>
-                  {formatCurrencyWithSymbol(parseFloat(user?.balance || "1500"), "xl")}
+              <p className="text-4xl font-bold mb-3">
+                {formatCurrencyWithSymbol(parseFloat(user?.balance || "1500"), "lg")}
+              </p>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <div className="w-2 h-2 bg-[hsl(142,76%,46%)] rounded-full ml-2"></div>
+                  <span className="text-sm opacity-90">+٢٥٪ نمو هذا الشهر</span>
                 </div>
-                <p className="text-white/80 text-lg">الرصيد الحالي متاح للاستخدام</p>
-              </div>
-
-              <div className="grid grid-cols-3 gap-4 mt-6">
-                <div className="text-center p-4 bg-white/20 rounded-2xl backdrop-blur-sm">
-                  <div className="text-2xl font-bold text-yellow-300">⭐ {user?.points || 150}</div>
-                  <div className="text-sm text-white/80">نقاط الإنجاز</div>
-                </div>
-                <div className="text-center p-4 bg-white/20 rounded-2xl backdrop-blur-sm">
-                  <div className="text-2xl font-bold text-blue-300">🎯 {savingsGoals?.filter((g: any) => !g.isCompleted).length || 2}</div>
-                  <div className="text-sm text-white/80">أهداف نشطة</div>
-                </div>
-                <div className="text-center p-4 bg-white/20 rounded-2xl backdrop-blur-sm">
-                  <div className="text-2xl font-bold text-green-300">📊 {recentTransactions?.length || 0}</div>
-                  <div className="text-sm text-white/80">معاملات</div>
-                </div>
+                <TrendingUp className="w-5 h-5 text-[hsl(142,76%,46%)]" />
               </div>
             </CardContent>
           </Card>
@@ -254,33 +234,35 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Main Content */}
+      {/* Main Content with Enhanced Design */}
       <div className="p-6 space-y-6">
-        {/* AI Insights */}
+        {/* AI Insights with Modern Card Design */}
         {aiInsights.length > 0 && (
-          <Card className="gradient-growth text-white border-0 shadow-xl">
+          <Card className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/30 dark:to-purple-900/30 border-0 shadow-2xl rounded-3xl overflow-hidden">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center">
-                  <div className="w-10 h-10 bg-black/30 rounded-xl flex items-center justify-center ml-3">
-                    <Bot className="w-5 h-5 text-white" />
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
+                    <Bot className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg">مساعد نمو الذكي</h3>
-                    <p className="text-sm opacity-90">نصائح شخصية لك</p>
+                    <h3 className="font-bold text-xl text-gray-800 dark:text-white">مساعد نمو الذكي</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">نصائح شخصية لك</p>
                   </div>
                 </div>
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-white/80 hover:text-white hover:bg-white/20 rounded-xl"
+                  className="bg-white/20 hover:bg-white/30 rounded-2xl backdrop-blur-sm"
                 >
                   عرض الكل
                 </Button>
               </div>
-              <p className="text-base leading-relaxed">
-                {(aiInsights[0] as any)?.messageAr || (aiInsights[0] as any)?.message}
-              </p>
+              <div className="bg-white/50 dark:bg-gray-800/50 rounded-2xl p-4 backdrop-blur-sm">
+                <p className="text-base leading-relaxed text-gray-700 dark:text-gray-200">
+                  {(aiInsights[0] as any)?.messageAr || (aiInsights[0] as any)?.message}
+                </p>
+              </div>
             </CardContent>
           </Card>
         )}

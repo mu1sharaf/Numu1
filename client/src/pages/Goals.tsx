@@ -276,45 +276,70 @@ export default function Goals() {
                           {goal.isCompleted && (
                             <div className="flex items-center text-emerald-600 bg-emerald-100 dark:bg-emerald-900/30 px-3 py-1 rounded-2xl">
                               <CheckCircle className="w-4 h-4 ml-1" />
-                              <span className="text-sm font-medium">🎉 مكتمل!</span>
+                              <span className="text-sm font-medium">مكتمل!</span>
                             </div>
                           )}
                         </div>
                       </div>
                       <div className="text-left">
-                        <p className="text-sm text-gray-500">{Math.round(progress)}%</p>
-                        {goal.targetDate && (
-                          <div className="flex items-center text-gray-500 text-xs">
-                            <Calendar className="w-3 h-3 ml-1" />
-                            <span>{new Date(goal.targetDate).toLocaleDateString('ar-SA')}</span>
+                        <div className="text-lg font-bold text-gray-700 dark:text-gray-200">
+                          {formatCurrencyWithSymbol(parseFloat(goal.currentAmount), "md")}
+                        </div>
+                        <div className="text-sm text-gray-500 dark:text-gray-400">
+                          من {formatCurrencyWithSymbol(parseFloat(goal.targetAmount), "sm")}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Enhanced Progress Section with Visual Appeal */}
+                    <div className="space-y-4 mb-6">
+                      <div className="bg-white/50 dark:bg-gray-800/50 rounded-2xl p-4 backdrop-blur-sm">
+                        <div className="flex justify-between items-center mb-3">
+                          <span className="text-lg font-bold text-gray-700 dark:text-gray-200">
+                            {formatCurrencyWithSymbol(parseFloat(goal.currentAmount), "md")}
+                          </span>
+                          <span className="text-lg font-bold text-gray-700 dark:text-gray-200">
+                            {formatCurrencyWithSymbol(parseFloat(goal.targetAmount), "md")}
+                          </span>
+                        </div>
+                        
+                        <Progress 
+                          value={progress} 
+                          className={`h-4 mb-3 ${
+                            goal.isCompleted 
+                              ? 'bg-emerald-200 dark:bg-emerald-800' 
+                              : 'bg-gray-200 dark:bg-gray-700'
+                          }`}
+                        />
+                        
+                        <div className="flex justify-between items-center">
+                          <div className={`px-4 py-2 rounded-2xl text-sm font-bold ${
+                            goal.isCompleted 
+                              ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' 
+                              : 'bg-blue-500/20 text-blue-700 dark:text-blue-300'
+                          }`}>
+                            {Math.round(progress)}% مكتمل
                           </div>
-                        )}
+                          {!goal.isCompleted && (
+                            <div className="text-sm text-gray-600 dark:text-gray-400">
+                              متبقي: {formatCurrencyWithSymbol(remaining, "sm")}
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </div>
-                    
-                    <Progress value={progress} className="mb-3" />
-                    
-                    <div className="flex justify-between items-center">
-                      <div className="text-sm text-gray-600 dark:text-gray-400">
-                        <p>
-                          {formatCurrencyWithSymbol(parseFloat(goal.currentAmount), "sm")} من {formatCurrencyWithSymbol(parseFloat(goal.targetAmount), "sm")}
-                        </p>
-                        {!goal.isCompleted && (
-                          <p>متبقي {formatCurrencyWithSymbol(remaining, "sm")}</p>
-                        )}
-                      </div>
-                      
-                      {!goal.isCompleted && (
-                        <Button
-                          size="sm"
-                          onClick={() => handleAddToGoal(goal.id)}
-                          disabled={addToGoalMutation.isPending}
-                        >
-                          <Plus className="w-4 h-4 ml-1" />
-                          إضافة
-                        </Button>
-                      )}
-                    </div>
+
+                    {!goal.isCompleted && (
+                      <Button
+                        size="sm"
+                        onClick={() => handleAddToGoal(goal.id)}
+                        disabled={addToGoalMutation.isPending}
+                        className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white"
+                      >
+                        <Plus className="w-4 h-4 ml-1" />
+                        إضافة مبلغ
+                      </Button>
+                    )}
                   </CardContent>
                 </Card>
               );
@@ -329,7 +354,7 @@ export default function Goals() {
                 <p className="text-gray-600 dark:text-gray-400 mb-4">
                   ابدأ بإنشاء هدف ادخار لتتبع تقدمك المالي
                 </p>
-                <Button onClick={() => setIsAddGoalOpen(true)}>
+                <Button onClick={() => setIsCreateGoalDialogOpen(true)}>
                   <Plus className="w-4 h-4 ml-2" />
                   إنشاء هدف أول
                 </Button>
