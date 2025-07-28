@@ -17,7 +17,7 @@ import {
   ChevronUp
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import ChatAssistant from "@/components/ChatAssistant";
+
 
 export default function ChildrenMode() {
   const { user } = useAuth();
@@ -88,7 +88,7 @@ export default function ChildrenMode() {
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-lg font-bold mb-1">
-                  أهلاً {user?.firstName || "صغيري"}! 👋
+                  أهلاً {(user as any)?.firstName || "صغيري"}! 👋
                 </h1>
                 <p className="text-sm opacity-90">
                   محفظتي الذكية للأطفال
@@ -139,7 +139,7 @@ export default function ChildrenMode() {
             <div className="flex justify-between items-end">
               <div>
                 <p className="text-xs opacity-75">اسم الطفل</p>
-                <p className="text-sm font-semibold">{user?.firstName || "طفلي العزيز"}</p>
+                <p className="text-sm font-semibold">{(user as any)?.firstName || "طفلي العزيز"}</p>
               </div>
               <div className="text-right">
                 <p className="text-xs opacity-75">تاريخ الانتهاء</p>

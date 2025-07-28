@@ -23,8 +23,10 @@ import {
   EyeOff,
   Calculator,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Bot
 } from "lucide-react";
+import CentralChatAssistant from "@/components/CentralChatAssistant";
 
 interface ChildrenLayoutProps {
   children: React.ReactNode;
@@ -171,6 +173,11 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       {/* Main Content */}
       <main className="pb-20">
         {children}
+        
+        {/* AI Assistant - Always visible in children's pages */}
+        <div className="mt-6 px-4">
+          <CentralChatAssistant isChildMode={true} />
+        </div>
       </main>
 
       {/* Bottom Navigation - Child Friendly */}
