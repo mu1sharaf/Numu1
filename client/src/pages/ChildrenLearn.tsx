@@ -15,7 +15,8 @@ import {
   Target,
   Shield,
   Gamepad2,
-  Award
+  Award,
+  Lock
 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
