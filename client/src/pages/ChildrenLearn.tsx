@@ -10,7 +10,6 @@ import {
   Trophy,
   Play,
   CheckCircle,
-  Lock,
   Coins,
   PiggyBank,
   Target,
@@ -21,6 +20,7 @@ import {
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import ChildrenTopBar from "@/components/ChildrenTopBar";
 
 export default function ChildrenLearn() {
   const { user } = useAuth();
@@ -167,7 +167,10 @@ export default function ChildrenLearn() {
   };
 
   return (
-    <div className="container mx-auto p-4 space-y-6">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 dark:from-green-900 dark:via-blue-900 dark:to-purple-900 transition-all duration-1000 ease-in-out">
+      <ChildrenTopBar />
+      
+      <div className="container mx-auto p-4 space-y-6">
       {/* Header */}
       <Card className="bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 border-0 text-white">
         <CardContent className="p-6">
@@ -409,6 +412,7 @@ export default function ChildrenLearn() {
           </Card>
         </div>
       )}
+      </div>
     </div>
   );
 }

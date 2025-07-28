@@ -18,6 +18,7 @@ import {
   Gift
 } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
+import ChildrenTopBar from "@/components/ChildrenTopBar";
 
 export default function ChildrenStories() {
   const [selectedStory, setSelectedStory] = useState<string | null>(null);
@@ -190,7 +191,10 @@ export default function ChildrenStories() {
   };
 
   return (
-    <div className="container mx-auto p-4 space-y-6">
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50 dark:from-pink-900 dark:via-purple-900 dark:to-indigo-900 transition-all duration-1000 ease-in-out">
+      <ChildrenTopBar />
+      
+      <div className="container mx-auto p-4 space-y-6">
       {/* Header */}
       <Card className="bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 border-0 text-white">
         <CardContent className="p-6">
@@ -396,6 +400,7 @@ export default function ChildrenStories() {
           </CardContent>
         </Card>
       )}
+      </div>
     </div>
   );
 }

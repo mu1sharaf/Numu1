@@ -16,24 +16,16 @@ import {
   Calculator,
   ChevronDown,
   ChevronUp,
-  Baby,
-  User,
-  Sun,
-  Moon,
   Volume2,
-  VolumeX,
-  Lock,
-  Eye,
-  EyeOff
+  VolumeX
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { useDarkMode } from "@/hooks/useDarkMode";
 import RiyalSymbol from "@/components/RiyalSymbol";
+import ChildrenTopBar from "@/components/ChildrenTopBar";
 
 
 export default function ChildrenMode() {
   const { user } = useAuth();
-  const { isDarkMode, toggleDarkMode } = useDarkMode();
   const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
   const [expandedSections, setExpandedSections] = useState({
     weeklyProgress: false,
@@ -41,10 +33,6 @@ export default function ChildrenMode() {
     achievements: false
   });
   const [isMuted, setIsMuted] = useState(false);
-  const [showParentMode, setShowParentMode] = useState(false);
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [passwordError, setPasswordError] = useState("");
 
 
 
@@ -101,78 +89,7 @@ export default function ChildrenMode() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900 transition-all duration-1000 ease-in-out">
-      {/* Top Header */}
-      <div className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b transition-all duration-500 ease-in-out">
-        <div className="flex items-center justify-between p-4">
-          {/* Child Mode Toggle */}
-          <div className="flex items-center gap-2">
-            <Baby className="h-6 w-6 text-purple-500" />
-            <Badge className="bg-purple-500 text-white">وضع الأطفال</Badge>
-          </div>
-
-          {/* Controls */}
-          <div className="flex items-center gap-2">
-            {/* Playful Dark Mode Toggle */}
-            <div className="flex items-center justify-between py-2">
-              <div className="text-right ml-3">
-                <p className="text-sm font-bold text-gray-700 dark:text-gray-200">المظهر</p>
-                <p className="text-xs text-gray-400">{isDarkMode ? "ليلي 🌙" : "نهاري ☀️"}</p>
-              </div>
-              <label className="relative inline-flex items-center cursor-pointer group">
-                <input 
-                  type="checkbox" 
-                  className="sr-only peer" 
-                  checked={isDarkMode}
-                  onChange={toggleDarkMode}
-                />
-                {/* Animated background */}
-                <div className="w-16 h-8 bg-gradient-to-r from-yellow-300 to-orange-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 rounded-full peer peer-checked:from-indigo-600 peer-checked:to-purple-700 transition-all duration-500 shadow-lg group-hover:scale-105 transform"></div>
-                
-                {/* Animated toggle button with icons */}
-                <div className="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-all duration-500 peer-checked:translate-x-8 shadow-md flex items-center justify-center overflow-hidden">
-                  {/* Sun icon */}
-                  <div className={`absolute transition-all duration-300 ${isDarkMode ? 'opacity-0 rotate-90 scale-50' : 'opacity-100 rotate-0 scale-100'}`}>
-                    <div className="w-3 h-3 bg-yellow-500 rounded-full relative">
-                      <div className="absolute inset-0 animate-spin">
-                        <div className="absolute w-0.5 h-1 bg-yellow-500 -top-1.5 left-1/2 transform -translate-x-1/2"></div>
-                        <div className="absolute w-0.5 h-1 bg-yellow-500 -bottom-1.5 left-1/2 transform -translate-x-1/2"></div>
-                        <div className="absolute w-1 h-0.5 bg-yellow-500 -left-1.5 top-1/2 transform -translate-y-1/2"></div>
-                        <div className="absolute w-1 h-0.5 bg-yellow-500 -right-1.5 top-1/2 transform -translate-y-1/2"></div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Moon icon */}
-                  <div className={`absolute transition-all duration-300 ${isDarkMode ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-50'}`}>
-                    <div className="w-3 h-3 bg-indigo-600 rounded-full relative overflow-hidden">
-                      <div className="absolute w-2 h-2 bg-white rounded-full top-0.5 right-0.5 opacity-90"></div>
-                      <div className="absolute w-1 h-1 bg-white rounded-full top-1 right-1 opacity-70"></div>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Sparkle effects */}
-                <div className={`absolute inset-0 transition-opacity duration-300 ${isDarkMode ? 'opacity-100' : 'opacity-0'}`}>
-                  <div className="absolute w-1 h-1 bg-purple-300 rounded-full top-0 right-2 animate-pulse"></div>
-                  <div className="absolute w-0.5 h-0.5 bg-blue-300 rounded-full bottom-1 right-1 animate-ping"></div>
-                  <div className="absolute w-0.5 h-0.5 bg-indigo-300 rounded-full top-1 right-4 animate-pulse"></div>
-                </div>
-              </label>
-            </div>
-
-            {/* Parent Mode */}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowParentMode(true)}
-              className="border-orange-300 text-orange-600 hover:bg-orange-50"
-            >
-              <User className="h-4 w-4 ml-1" />
-              وضع الوالدين
-            </Button>
-          </div>
-        </div>
-      </div>
+      <ChildrenTopBar />
       
       <div className="container mx-auto p-4 space-y-3">
         {/* Welcome Header - مصغر */}
@@ -421,92 +338,7 @@ export default function ChildrenMode() {
         </div>
       </div>
 
-      {/* Parent Mode Modal */}
-      {showParentMode && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <Card className="w-full max-w-md">
-            <CardContent className="p-6">
-              <div className="text-center space-y-6">
-                <div className="flex flex-col items-center space-y-3">
-                  <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center">
-                    <Lock className="h-8 w-8 text-orange-600" />
-                  </div>
-                  <h2 className="text-lg font-bold text-gray-900">وضع الوالدين</h2>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
-                    أدخل كلمة المرور للانتقال إلى وضع البالغين
-                  </p>
-                </div>
 
-                <div className="space-y-4">
-                  <div className="relative">
-                    <Input
-                      type={showPassword ? "text" : "password"}
-                      placeholder="كلمة المرور"
-                      value={password}
-                      onChange={(e) => {
-                        setPassword(e.target.value);
-                        setPasswordError("");
-                      }}
-                      className="w-full pr-12 text-center"
-                      dir="ltr"
-                    />
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8 p-0"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      {showPassword ? (
-                        <EyeOff className="h-4 w-4" />
-                      ) : (
-                        <Eye className="h-4 w-4" />
-                      )}
-                    </Button>
-                  </div>
-
-                  {passwordError && (
-                    <p className="text-red-500 text-sm">{passwordError}</p>
-                  )}
-
-                  <div className="space-y-2">
-                    <Button 
-                      onClick={() => {
-                        if (password === "1234") {
-                          window.location.href = '/';
-                        } else {
-                          setPasswordError("كلمة المرور غير صحيحة");
-                        }
-                      }}
-                      className="w-full bg-orange-500 hover:bg-orange-600 text-white"
-                      disabled={!password}
-                    >
-                      الانتقال للوضع العادي
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      onClick={() => {
-                        setShowParentMode(false);
-                        setPassword("");
-                        setPasswordError("");
-                        setShowPassword(false);
-                      }}
-                      className="w-full"
-                    >
-                      إلغاء
-                    </Button>
-                  </div>
-                </div>
-
-                <div className="text-xs text-gray-500 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg">
-                  <p>كلمة المرور الافتراضية: 1234</p>
-                  <p>يمكن تغييرها من إعدادات الحساب</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
     </div>
   );
 }
