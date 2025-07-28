@@ -6,6 +6,7 @@ import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 
 export default function Landing() {
   const handleLogin = () => {
+    // Direct navigation to login endpoint
     window.location.href = "/api/login";
   };
 
@@ -86,9 +87,16 @@ export default function Landing() {
                     ابدأ رحلة النمو
                   </Button>
                   
-                  <p className="text-xs text-[hsl(25,40%,40%)] dark:text-[hsl(25,35%,50%)] text-center leading-relaxed">
-                    بالضغط على "ابدأ رحلة النمو" فإنك توافق على شروط الاستخدام وسياسة الخصوصية الخاصة ببنك الانماء
-                  </p>
+                  <div className="space-y-2">
+                    <p className="text-xs text-[hsl(25,40%,40%)] dark:text-[hsl(25,35%,50%)] text-center leading-relaxed">
+                      بالضغط على "ابدأ رحلة النمو" فإنك توافق على شروط الاستخدام وسياسة الخصوصية الخاصة ببنك الانماء
+                    </p>
+                    <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
+                      <p className="text-xs text-blue-700 dark:text-blue-300 text-center">
+                        💡 نصيحة: في حالة ظهور رسالة حول التصفح الخاص، اضغط على "Log in" للمتابعة بشكل طبيعي
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
