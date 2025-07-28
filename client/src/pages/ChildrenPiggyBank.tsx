@@ -315,13 +315,13 @@ export default function ChildrenPiggyBank() {
             أحسنت!
           </h3>
           <p className="text-purple-600 dark:text-purple-400 mb-4">
-            <span className="flex items-center justify-center gap-2">كل <RiyalSymbol size="sm" /> تدخره يقربك خطوة من تحقيق أحلامك الكبيرة</span>
+            كل ريال تدخره يقربك خطوة من تحقيق أحلامك الكبيرة
           </p>
           
           {/* Progress towards next milestone */}
           <div className="space-y-2">
             <div className="flex justify-between text-sm text-purple-600 dark:text-purple-400">
-              <span className="flex items-center gap-1">الهدف التالي: 100 <RiyalSymbol size="sm" /></span>
+              <span>الهدف التالي: 100 ريال</span>
               <span>{Math.min(100, savingsData.balance)} / 100</span>
             </div>
             <Progress 
@@ -350,13 +350,13 @@ export default function ChildrenPiggyBank() {
         <CardContent>
           <div className="space-y-3 text-sm">
             <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-              <span className="flex items-center gap-1">💡 لو وفرت 10 <RiyalSymbol size="sm" /> كل يوم، ستجمع 3650 <RiyalSymbol size="sm" /> في السنة!</span>
+              💡 لو وفرت 10 ريال كل يوم، ستجمع 3650 ريال في السنة!
             </div>
             <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
               🌱 التوفير المبكر يعلمك قيمة المال وأهمية التخطيط
             </div>
             <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-              <span className="flex items-center gap-1">✨ كل <RiyalSymbol size="sm" /> توفره اليوم يمكن أن يساعدك في شراء شيء مهم غداً</span>
+              ✨ كل ريال توفره اليوم يمكن أن يساعدك في شراء شيء مهم غداً
             </div>
           </div>
         </CardContent>
