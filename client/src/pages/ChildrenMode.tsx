@@ -174,10 +174,12 @@ export default function ChildrenMode() {
                 <Gamepad2 className="h-5 w-5 text-purple-500" />
                 تقدمي هذا الأسبوع
               </div>
-              {expandedSections.weeklyProgress ? 
-                <ChevronUp className="h-4 w-4" /> : 
-                <ChevronDown className="h-4 w-4" />
-              }
+              <div className="flex items-center">
+                {expandedSections.weeklyProgress ? 
+                  <ChevronUp className="h-4 w-4" /> : 
+                  <ChevronDown className="h-4 w-4" />
+                }
+              </div>
             </CardTitle>
           </CardHeader>
           {expandedSections.weeklyProgress && (
@@ -217,10 +219,12 @@ export default function ChildrenMode() {
                 <Target className="h-5 w-5 text-blue-500" />
                 أهدافي للادخار
               </div>
-              {expandedSections.savingsGoals ? 
-                <ChevronUp className="h-4 w-4" /> : 
-                <ChevronDown className="h-4 w-4" />
-              }
+              <div className="flex items-center">
+                {expandedSections.savingsGoals ? 
+                  <ChevronUp className="h-4 w-4" /> : 
+                  <ChevronDown className="h-4 w-4" />
+                }
+              </div>
             </CardTitle>
           </CardHeader>
           {expandedSections.savingsGoals && (
@@ -281,10 +285,12 @@ export default function ChildrenMode() {
                 <Trophy className="h-5 w-5 text-yellow-500" />
                 شاراتي المكتسبة
               </div>
-              {expandedSections.achievements ? 
-                <ChevronUp className="h-4 w-4" /> : 
-                <ChevronDown className="h-4 w-4" />
-              }
+              <div className="flex items-center">
+                {expandedSections.achievements ? 
+                  <ChevronUp className="h-4 w-4" /> : 
+                  <ChevronDown className="h-4 w-4" />
+                }
+              </div>
             </CardTitle>
           </CardHeader>
           {expandedSections.achievements && (

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { User, Baby, Lock, Eye, EyeOff } from "lucide-react";
+import { User, Baby, Lock, Eye, EyeOff, Sun, Moon } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 
 interface ChildrenTopBarProps {
   onModeSwitch?: () => void;
@@ -13,6 +14,7 @@ export default function ChildrenTopBar({ onModeSwitch }: ChildrenTopBarProps) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [passwordError, setPasswordError] = useState("");
+  const { theme, toggleTheme } = useTheme();
 
   const handleParentModeClick = () => {
     setShowParentMode(true);
@@ -41,26 +43,46 @@ export default function ChildrenTopBar({ onModeSwitch }: ChildrenTopBarProps) {
     <>
       {/* Top Header */}
       <div className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b transition-all duration-500 ease-in-out">
-        <div className="flex items-center justify-center gap-4 p-4">
-          {/* Parent Mode Button - Orange with borders */}
+        <div className="flex items-center justify-between p-4">
+          {/* Theme Toggle Button - Left Side */}
           <Button
-            variant="outline"
+            variant="ghost"
             size="sm"
-            onClick={handleParentModeClick}
-            className="border-2 border-orange-400 text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-900/20 font-medium"
+            onClick={toggleTheme}
+            className="text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
           >
-            <User className="h-4 w-4 ml-1" />
-            وضع الوالدين
+            {theme === "dark" ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
           </Button>
 
-          {/* Children Mode Button - Purple */}
-          <Button
-            size="sm"
-            className="bg-purple-500 hover:bg-purple-600 text-white font-medium"
-          >
-            <Baby className="h-4 w-4 ml-1" />
-            وضع الأطفال
-          </Button>
+          {/* Mode Buttons - Center */}
+          <div className="flex items-center gap-4">
+            {/* Parent Mode Button - Orange with borders */}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleParentModeClick}
+              className="border-2 border-orange-400 text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-900/20 font-medium"
+            >
+              <User className="h-4 w-4 ml-1" />
+              وضع الوالدين
+            </Button>
+
+            {/* Children Mode Button - Purple */}
+            <Button
+              size="sm"
+              className="bg-purple-500 hover:bg-purple-600 text-white font-medium"
+            >
+              <Baby className="h-4 w-4 ml-1" />
+              وضع الأطفال
+            </Button>
+          </div>
+
+          {/* Empty space for balance - Right Side */}
+          <div className="w-10"></div>
         </div>
       </div>
 
