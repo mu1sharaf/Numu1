@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,7 +10,8 @@ import ChildrenLayout from "@/components/ChildrenLayout";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { formatCurrency } from "@/lib/utils";
-import { Target, Plus, TrendingUp, Calendar, CheckCircle, Gift, Star, Heart } from "lucide-react";
+import { Target, Plus, TrendingUp, Calendar, CheckCircle, Gift, Star, Heart, Baby, User, Sun, Moon, Lock, Eye, EyeOff } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export default function ChildrenGoals() {
   const [isAddGoalOpen, setIsAddGoalOpen] = useState(false);
@@ -20,6 +21,59 @@ export default function ChildrenGoals() {
   const [emoji, setEmoji] = useState("🎯");
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [showParentMode, setShowParentMode] = useState(false);
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState("");
+
+  // Apply theme changes with playful animation
+  useEffect(() => {
+    const html = document.documentElement;
+    
+    if (isDarkMode) {
+      html.style.transition = 'background-color 0.8s ease-in-out';
+      html.classList.add('dark');
+      document.body.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+      
+      setTimeout(() => {
+        const sparkles = document.createElement('div');
+        sparkles.className = 'fixed inset-0 pointer-events-none z-50';
+        sparkles.innerHTML = `
+          <div class="absolute top-10 left-10 w-2 h-2 bg-purple-400 rounded-full animate-ping"></div>
+          <div class="absolute top-20 right-20 w-1 h-1 bg-blue-400 rounded-full animate-pulse"></div>
+          <div class="absolute bottom-32 left-20 w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce"></div>
+          <div class="absolute bottom-20 right-32 w-1 h-1 bg-purple-300 rounded-full animate-ping"></div>
+        `;
+        document.body.appendChild(sparkles);
+        
+        setTimeout(() => {
+          document.body.removeChild(sparkles);
+        }, 2000);
+      }, 100);
+      
+    } else {
+      html.style.transition = 'background-color 0.8s ease-in-out';
+      html.classList.remove('dark');
+      document.body.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+      
+      setTimeout(() => {
+        const sunRays = document.createElement('div');
+        sunRays.className = 'fixed inset-0 pointer-events-none z-50';
+        sunRays.innerHTML = `
+          <div class="absolute top-16 left-16 w-1 h-1 bg-yellow-400 rounded-full animate-ping"></div>
+          <div class="absolute top-24 right-24 w-1.5 h-1.5 bg-orange-400 rounded-full animate-pulse"></div>
+          <div class="absolute bottom-40 left-24 w-1 h-1 bg-yellow-500 rounded-full animate-bounce"></div>
+          <div class="absolute bottom-24 right-40 w-1.5 h-1.5 bg-orange-300 rounded-full animate-ping"></div>
+        `;
+        document.body.appendChild(sunRays);
+        
+        setTimeout(() => {
+          document.body.removeChild(sunRays);
+        }, 2000);
+      }, 100);
+    }
+  }, [isDarkMode]);
 
   const { data: savingsGoals = [] } = useQuery({
     queryKey: ["/api/savings-goals"],
