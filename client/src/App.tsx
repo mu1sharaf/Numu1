@@ -20,6 +20,7 @@ import ChildrenLearn from "@/pages/ChildrenLearn";
 import ChildrenGoals from "@/pages/ChildrenGoals";
 import ChildrenGames from "@/pages/ChildrenGames";
 import ChildrenStories from "@/pages/ChildrenStories";
+import ChildrenSecurityGame from "@/pages/ChildrenSecurityGame";
 import ChildrenSavingsCalculator from "@/pages/ChildrenSavingsCalculator";
 import ChildrenLayout from "@/components/ChildrenLayout";
 import Login from "@/pages/Login";
@@ -28,6 +29,7 @@ import Reports from "@/pages/Reports";
 import ChildLinking from "@/pages/ChildLinking";
 import WalletType from "@/pages/WalletType";
 import ParentalDashboard from "@/pages/ParentalDashboard";
+import DigitalAwareness from "@/pages/DigitalAwareness";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -70,6 +72,11 @@ function Router() {
           <ChildrenSavingsCalculator />
         </ChildrenLayout>
       )} />
+      <Route path="/children/security-game" component={() => (
+        <ChildrenLayout>
+          <ChildrenSecurityGame />
+        </ChildrenLayout>
+      )} />
       
       {/* Authentication Routes */}
       <Route path="/login" component={Login} />
@@ -91,6 +98,7 @@ function Router() {
           <Route path="/education" component={Education} />
           <Route path="/goals" component={Goals} />
           <Route path="/calculator" component={SavingsCalculator} />
+          <Route path="/digital-awareness" component={DigitalAwareness} />
           <Route path="/profile" component={Profile} />
           <Route path="/parental" component={ParentalDashboard} />
         </>

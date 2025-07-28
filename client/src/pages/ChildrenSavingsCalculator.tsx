@@ -35,14 +35,14 @@ export default function ChildrenSavingsCalculator() {
 
     if (feasible) {
       if (monthlyAmount <= (allowance * 0.3)) {
-        emoji = "🌟";
+        emoji = "";
         message = "رائع جداً! هذه خطة ممتازة وسهلة التنفيذ!";
       } else {
-        emoji = "👍";
+        emoji = "";
         message = "خطة جيدة! يمكنك تحقيق هدفك بالصبر!";
       }
     } else {
-      emoji = "🤔";
+      emoji = "";
       message = "هممم... قد نحتاج لخطة أفضل أو وقت أطول!";
     }
 

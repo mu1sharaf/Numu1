@@ -24,7 +24,8 @@ import {
   Calculator,
   ChevronDown,
   ChevronUp,
-  Bot
+  Bot,
+  Shield
 } from "lucide-react";
 import CentralChatAssistant from "@/components/CentralChatAssistant";
 
@@ -292,6 +293,14 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
               >
                 <BookOpen className="w-6 h-6 text-orange-600 dark:text-orange-400 ml-3" />
                 <span className="text-sm font-medium text-orange-800 dark:text-orange-200">القصص التفاعلية</span>
+              </button>
+              
+              <button
+                onClick={() => { setLocation('/children/security-game'); setExpandedSection(null); }}
+                className="w-full flex items-center p-3 bg-gradient-to-br from-red-100 to-pink-100 dark:from-red-900/30 dark:to-pink-900/30 rounded-2xl border border-red-200 dark:border-red-800 hover:shadow-lg transition-all"
+              >
+                <Shield className="w-6 h-6 text-red-600 dark:text-red-400 ml-3" />
+                <span className="text-sm font-medium text-red-800 dark:text-red-200">الشرطي الرقمي</span>
               </button>
             </div>
           </div>
