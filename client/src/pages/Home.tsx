@@ -32,7 +32,8 @@ import {
   Heart,
   ChevronDown,
   ChevronUp,
-  Calculator
+  Calculator,
+  Users
 } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
@@ -149,11 +150,20 @@ export default function Home() {
           </Card>
 
           {/* Quick Actions */}
-          <div className="grid grid-cols-2 gap-3">
-            {/* Row 1 */}
+          <div className="grid grid-cols-3 gap-3">
             <Button
               variant="ghost"
               onClick={() => setLocation('/wallet')}
+              className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
+            >
+              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
+                <Plus className="w-5 h-5" />
+              </div>
+              <span className="text-xs font-medium">شحن</span>
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() => setLocation('/transfer')}
               className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
             >
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
@@ -163,55 +173,60 @@ export default function Home() {
             </Button>
             <Button
               variant="ghost"
-              onClick={() => setLocation('/goals')}
+              onClick={() => setLocation('/calculator')}
               className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
             >
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
-                <Target className="w-5 h-5" />
+                <Calculator className="w-5 h-5" />
               </div>
-              <span className="text-xs font-medium">الأهداف</span>
-            </Button>
-            
-            {/* Row 2 */}
-            <Button
-              variant="ghost"
-              onClick={() => setLocation('/reports')}
-              className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
-            >
-              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
-                <BarChart3 className="w-5 h-5" />
-              </div>
-              <span className="text-xs font-medium">التقارير</span>
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() => setLocation('/child-linking')}
-              className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
-            >
-              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
-                <Baby className="w-5 h-5" />
-              </div>
-              <span className="text-xs font-medium">ربط طفل</span>
+              <span className="text-xs font-medium">حاسبة الادخار</span>
             </Button>
           </div>
           
-          {/* Children's Mode Button */}
+          {/* Children's Wallets Section */}
           <div className="mt-6">
-            <Button
-              variant="ghost"
-              onClick={() => window.location.href = "/children"}
-              className="w-full bg-gradient-to-r from-[hsl(25,95%,53%)] to-[hsl(45,100%,50%)] backdrop-blur-sm rounded-2xl p-5 h-auto text-white hover:from-[hsl(25,95%,48%)] hover:to-[hsl(45,100%,45%)] shadow-lg transition-all duration-200"
-            >
-              <div className="flex items-center justify-center space-x-4 space-x-reverse">
-                <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                  <Baby className="w-7 h-7" />
+            <div className="text-center mb-4">
+              <h3 className="text-white text-lg font-semibold mb-2">محافظ الأطفال</h3>
+              <p className="text-white/80 text-sm">إدارة محافظ أطفالك بسهولة</p>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-3">
+              {/* Child Wallet 1 */}
+              <Button
+                variant="ghost"
+                onClick={() => setLocation('/children')}
+                className="bg-gradient-to-br from-blue-500/20 to-purple-500/20 backdrop-blur-sm rounded-2xl p-4 h-auto text-white hover:from-blue-500/30 hover:to-purple-500/30 shadow-lg transition-all duration-200 border border-white/10"
+              >
+                <div className="flex flex-col items-center space-y-2">
+                  <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-500 rounded-xl flex items-center justify-center shadow-lg">
+                    <Baby className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="text-center">
+                    <div className="font-medium text-sm">محفظة سارة</div>
+                    <div className="text-xs opacity-80 flex items-center justify-center gap-1">
+                      150 <RiyalSymbol size="sm" />
+                    </div>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <div className="font-bold text-lg">وضع الأطفال</div>
-                  <div className="text-sm opacity-90">بيئة آمنة وتعليمية للصغار</div>
+              </Button>
+
+              {/* Add New Child Wallet */}
+              <Button
+                variant="ghost"
+                onClick={() => setLocation('/child-linking')}
+                className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 h-auto text-white hover:bg-white/20 shadow-lg transition-all duration-200 border-2 border-dashed border-white/30"
+              >
+                <div className="flex flex-col items-center space-y-2">
+                  <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                    <Plus className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="text-center">
+                    <div className="font-medium text-sm">إضافة طفل</div>
+                    <div className="text-xs opacity-80">محفظة جديدة</div>
+                  </div>
                 </div>
-              </div>
-            </Button>
+              </Button>
+            </div>
           </div>
         </div>
       </header>

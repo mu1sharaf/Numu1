@@ -217,7 +217,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
                     <Button 
                       onClick={() => {
                         if (password === "1234") { // كلمة المرور الافتراضية
-                          setLocation('/');
+                          window.location.href = '/home';
                         } else {
                           setPasswordError("كلمة المرور غير صحيحة");
                         }
