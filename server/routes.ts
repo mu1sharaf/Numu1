@@ -534,8 +534,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const { amount } = req.body;
       
-      if (!amount || amount <= 0 || amount > 100) {
-        return res.status(400).json({ message: "مبلغ غير صحيح للأطفال" });
+      if (!amount || amount <= 0 || amount > 500) {
+        return res.status(400).json({ message: "مبلغ غير صحيح" });
       }
 
       const user = await storage.getUser(userId);

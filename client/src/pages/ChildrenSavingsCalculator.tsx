@@ -249,8 +249,7 @@ export default function ChildrenSavingsCalculator() {
         </Card>
       )}
 
-      {/* Fun Decoration */}
-      <div className="fixed top-4 right-4 text-2xl animate-spin">🌟</div>
+
       </div>
 
 

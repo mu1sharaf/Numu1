@@ -55,7 +55,21 @@ export default function ChildrenPiggyBank() {
   // Add money mutation
   const addMoneyMutation = useMutation({
     mutationFn: async (amount: number) => {
-      return apiRequest(`/api/children/add-money`, "POST", { amount });
+      const response = await fetch('/api/children/add-money', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify({ amount })
+      });
+      
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Failed to add money');
+      }
+      
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/children/savings"] });
@@ -66,12 +80,34 @@ export default function ChildrenPiggyBank() {
       setAmount("");
       setSelectedAmount(null);
     },
+    onError: (error: any) => {
+      console.error("Add money error:", error);
+      toast({
+        title: "خطأ في إضافة المال",
+        description: error.message || "حدث خطأ غير متوقع",
+        variant: "destructive",
+      });
+    },
   });
 
   // Spend money mutation
   const spendMoneyMutation = useMutation({
     mutationFn: async (amount: number) => {
-      return apiRequest(`/api/children/spend-money`, "POST", { amount });
+      const response = await fetch('/api/children/spend-money', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify({ amount })
+      });
+      
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Failed to spend money');
+      }
+      
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/children/savings"] });
@@ -82,6 +118,14 @@ export default function ChildrenPiggyBank() {
       });
       setAmount("");
       setSelectedAmount(null);
+    },
+    onError: (error: any) => {
+      console.error("Spend money error:", error);
+      toast({
+        title: "خطأ في صرف المال",
+        description: error.message || "حدث خطأ غير متوقع",
+        variant: "destructive",
+      });
     },
   });
 
