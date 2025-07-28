@@ -84,20 +84,21 @@ export default function Registration() {
 
   return (
     <Layout showNavigation={false}>
-      <div className="min-h-screen bg-gradient-to-br from-[hsl(45,30%,92%)] to-[hsl(35,25%,80%)] p-4">
-        <div className="max-w-md mx-auto">
+      <div className="min-h-screen bg-gradient-to-br from-[hsl(45,30%,92%)] to-[hsl(35,25%,80%)] flex items-center justify-center p-4 relative">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => setLocation('/')}
+          className="absolute top-6 right-6 p-2 bg-white/80 backdrop-blur-sm rounded-xl hover:bg-white shadow-md z-10"
+        >
+          <ArrowLeft className="h-5 w-5" />
+        </Button>
+        
+        <div className="w-full max-w-md">
           {/* Header */}
-          <div className="flex items-center gap-4 mb-6">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setLocation('/')}
-              className="p-2"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-white rounded-lg p-1.5 shadow-md">
+          <div className="text-center mb-6">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="w-12 h-12 bg-white rounded-lg p-2 shadow-md">
                 <img 
                   src={alinmaLogo} 
                   alt="بنك الانماء" 
