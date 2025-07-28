@@ -11,7 +11,7 @@ import {
   Trophy, 
   Gift, 
   Star,
-  PiggyBank,
+  Wallet,
   Gamepad2,
   Calculator,
   ChevronDown,
@@ -81,7 +81,7 @@ export default function ChildrenMode() {
   }};
 
   const badges = [
-    { name: "محدخر مميز", icon: PiggyBank, color: "bg-blue-500", earned: true },
+    { name: "محدخر مميز", icon: Wallet, color: "bg-blue-500", earned: true },
     { name: "قارئ نشيط", icon: Target, color: "bg-green-500", earned: true },
     { name: "هدف محقق", icon: Target, color: "bg-yellow-500", earned: false },
     { name: "نجمة ذهبية", icon: Star, color: "bg-purple-500", earned: false },
@@ -328,17 +328,17 @@ export default function ChildrenMode() {
           <Button 
             size="sm"
             onClick={() => window.location.href = '/children/piggy-bank'}
-            className="h-10 bg-gradient-to-r from-purple-500 to-pink-500 dark:from-purple-600 dark:to-pink-600 hover:from-purple-600 hover:to-pink-600 dark:hover:from-purple-700 dark:hover:to-pink-700 text-white font-bold text-sm transition-all duration-300 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg"
+            className="h-10 bg-gradient-to-r from-purple-500 to-pink-500 dark:from-purple-600 dark:to-pink-600 hover:from-purple-600 hover:to-pink-600 dark:hover:from-purple-700 dark:hover:to-pink-700 text-white font-bold text-sm"
           >
-            <PiggyBank className="h-4 w-4 ml-2 transition-transform duration-300 hover:animate-bounce" />
+            <Wallet className="h-4 w-4 ml-2" />
             أضف لحصالتي
           </Button>
           <Button 
             size="sm"
             onClick={() => window.location.href = '/children/calculator'}
-            className="h-10 bg-gradient-to-r from-indigo-500 to-blue-500 dark:from-indigo-600 dark:to-blue-600 hover:from-indigo-600 hover:to-blue-600 dark:hover:from-indigo-700 dark:hover:to-blue-700 text-white font-bold text-sm transition-all duration-300 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg"
+            className="h-10 bg-gradient-to-r from-indigo-500 to-blue-500 dark:from-indigo-600 dark:to-blue-600 hover:from-indigo-600 hover:to-blue-600 dark:hover:from-indigo-700 dark:hover:to-blue-700 text-white font-bold text-sm"
           >
-            <Calculator className="h-4 w-4 ml-2 transition-transform duration-300 hover:animate-bounce" />
+            <Calculator className="h-4 w-4 ml-2" />
             حاسبة الادخار
           </Button>
         </div>

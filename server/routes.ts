@@ -452,8 +452,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         insights
       ] = await Promise.all([
         storage.getUser(userId),
-        storage.getTransactionsByUser(userId, 10),
-        storage.getSavingsGoalsByUser(userId),
+        storage.getTransactionsByUser(userId, "adult", 10),
+        storage.getSavingsGoalsByUser(userId, "adult"),
         storage.getSpendingByCategory(userId),
         storage.getUserAchievements(userId),
         storage.getAiInsightsByUser(userId, 5)
@@ -669,7 +669,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/children/goals', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const goals = await storage.getSavingsGoalsByUser(userId);
+      const goals = await storage.getSavingsGoalsByUser(userId, "child");
       
       res.json({
         activeGoals: goals.filter(g => !g.isCompleted),

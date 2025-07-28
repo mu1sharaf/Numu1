@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { 
-  PiggyBank, 
+  Wallet, 
   Coins, 
   Plus, 
   Minus,
@@ -14,7 +14,8 @@ import {
   Star,
   Gift,
   Sparkles,
-  TrendingUp
+  TrendingUp,
+  CircleDollarSign
 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import RiyalSymbol from "@/components/RiyalSymbol";
@@ -112,10 +113,10 @@ export default function ChildrenPiggyBank() {
       
       <div className="container mx-auto p-4 space-y-6">
       {/* Header */}
-      <Card className="bg-gradient-to-r from-pink-400 via-purple-500 to-blue-500 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white transition-all duration-500 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg">
+      <Card className="bg-gradient-to-r from-pink-400 via-purple-500 to-blue-500 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white">
         <CardContent className="p-3">
           <div className="text-center">
-            <PiggyBank className="h-12 w-12 mx-auto mb-2 animate-bounce" />
+            <CircleDollarSign className="h-12 w-12 mx-auto mb-2" />
             <h1 className="text-lg font-bold mb-1">حصالتي الذكية</h1>
             <p className="text-sm opacity-90 flex items-center justify-center gap-1">كل <RiyalSymbol size="sm" /> مهم!</p>
           </div>
@@ -123,7 +124,7 @@ export default function ChildrenPiggyBank() {
       </Card>
 
       {/* Balance Display */}
-      <Card className="bg-gradient-to-r from-yellow-300 to-orange-400 dark:from-orange-600 dark:to-yellow-700 border-0 text-white transition-all duration-500 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg">
+      <Card className="bg-gradient-to-r from-yellow-300 to-orange-400 dark:from-orange-600 dark:to-yellow-700 border-0 text-white">
         <CardContent className="p-4">
           <div className="text-center">
             <Coins className="h-10 w-10 mx-auto mb-2" />

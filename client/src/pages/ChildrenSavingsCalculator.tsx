@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Calculator, PiggyBank, Star, Gift, Heart, Sparkles, Trophy, Coins } from "lucide-react";
+import { Calculator, Wallet, Star, Gift, Heart, Sparkles, Trophy, Coins } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
 import ChildrenTopBar from "@/components/ChildrenTopBar";
 
@@ -235,7 +235,7 @@ export default function ChildrenSavingsCalculator() {
                 onClick={() => window.location.href = '/children/piggy-bank'}
                 className="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white py-2 text-sm rounded-lg font-medium"
               >
-                <Trophy className="w-4 h-4 ml-1" />
+                <Wallet className="w-4 h-4 ml-1" />
                 روح للحصالة
               </Button>
               <Button 

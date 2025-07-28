@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 
 import { 
   Home, 
-  PiggyBank, 
+  Wallet, 
   BookOpen, 
   Target, 
   Settings,
@@ -70,7 +70,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
     },
     { 
       path: "/children/piggy-bank", 
-      icon: PiggyBank, 
+      icon: Wallet, 
       label: "حصالتي", 
       color: "text-pink-500",
       bgColor: "bg-pink-100 dark:bg-pink-900/30"
@@ -94,7 +94,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
     },
     { 
       path: "/children/piggy-bank", 
-      icon: PiggyBank, 
+      icon: Wallet, 
       label: "حصالتي", 
       color: "text-pink-500",
       bgColor: "bg-pink-100 dark:bg-pink-900/30"
