@@ -125,51 +125,6 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900">
-      {/* Top Header */}
-      <div className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b">
-        <div className="flex items-center justify-between p-4">
-          {/* Child Mode Toggle */}
-          <div className="flex items-center gap-2">
-            <Baby className="h-6 w-6 text-purple-500" />
-            <Badge className="bg-purple-500 text-white">وضع الأطفال</Badge>
-          </div>
-
-          {/* Controls */}
-          <div className="flex items-center gap-2">
-            {/* Sound Toggle */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsMuted(!isMuted)}
-              className="text-gray-600 hover:text-gray-900"
-            >
-              {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-            </Button>
-
-            {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsDarkMode(!isDarkMode)}
-              className="text-gray-600 hover:text-gray-900"
-            >
-              {isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </Button>
-
-            {/* Parent Mode */}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowParentMode(true)}
-              className="border-orange-300 text-orange-600 hover:bg-orange-50"
-            >
-              <User className="h-4 w-4 ml-1" />
-              وضع الوالدين
-            </Button>
-          </div>
-        </div>
-      </div>
-
       {/* Main Content */}
       <main className="pb-20">
         {children}
