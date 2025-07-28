@@ -11,6 +11,8 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { formatCurrency } from "@/lib/utils";
 import { Target, Plus, TrendingUp, Calendar, CheckCircle } from "lucide-react";
+import { formatCurrencyWithSymbol } from "@/lib/formatCurrencyWithSymbol";
+import RiyalSymbol from "@/components/RiyalSymbol";
 
 export default function Goals() {
   const [isAddGoalOpen, setIsAddGoalOpen] = useState(false);
@@ -164,8 +166,8 @@ export default function Goals() {
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span>{formatCurrency(totalSaved)}</span>
-                  <span>{formatCurrency(totalTarget)}</span>
+                  <span>{formatCurrencyWithSymbol(totalSaved, "sm")}</span>
+                  <span>{formatCurrencyWithSymbol(totalTarget, "sm")}</span>
                 </div>
                 <Progress value={(totalSaved / totalTarget) * 100} className="bg-white/20" />
                 <p className="text-center text-sm opacity-90">
@@ -286,10 +288,10 @@ export default function Goals() {
                     <div className="flex justify-between items-center">
                       <div className="text-sm text-gray-600 dark:text-gray-400">
                         <p>
-                          {formatCurrency(parseFloat(goal.currentAmount))} من {formatCurrency(parseFloat(goal.targetAmount))}
+                          {formatCurrencyWithSymbol(parseFloat(goal.currentAmount), "sm")} من {formatCurrencyWithSymbol(parseFloat(goal.targetAmount), "sm")}
                         </p>
                         {!goal.isCompleted && (
-                          <p>متبقي {formatCurrency(remaining)}</p>
+                          <p>متبقي {formatCurrencyWithSymbol(remaining, "sm")}</p>
                         )}
                       </div>
                       

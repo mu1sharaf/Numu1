@@ -11,6 +11,8 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { formatCurrency } from "@/lib/utils";
 import { Send, Plus, History, TrendingDown, TrendingUp } from "lucide-react";
+import { formatCurrencyWithSymbol } from "@/lib/formatCurrencyWithSymbol";
+import RiyalSymbol from "@/components/RiyalSymbol";
 
 export default function Wallet() {
   const [isTransferOpen, setIsTransferOpen] = useState(false);
@@ -154,7 +156,7 @@ export default function Wallet() {
             <div className="text-center">
               <p className="text-sm opacity-90 mb-2">رصيدك الحالي</p>
               <p className="text-4xl font-bold mb-4">
-                {formatCurrency(parseFloat(user?.balance || "0"))}
+                {formatCurrencyWithSymbol(parseFloat(user?.balance || "0"), "lg")}
               </p>
               <div className="flex gap-4 justify-center">
                 <Dialog open={isTransferOpen} onOpenChange={setIsTransferOpen}>
@@ -234,7 +236,7 @@ export default function Wallet() {
                             variant="outline"
                             onClick={() => setTopUpAmount(amount)}
                           >
-                            {formatCurrency(parseInt(amount))}
+                            {formatCurrencyWithSymbol(parseInt(amount), "sm")}
                           </Button>
                         ))}
                       </div>
@@ -280,7 +282,7 @@ export default function Wallet() {
                       trend.type === 'expense' ? 'text-red-600' : 'text-emerald-600'
                     }`}>
                       {trend.type === 'expense' ? '-' : '+'}
-                      {formatCurrency(parseFloat(trend.amount))}
+                      {formatCurrencyWithSymbol(parseFloat(trend.amount), "sm")}
                     </span>
                   </div>
                 ))}

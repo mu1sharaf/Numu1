@@ -38,6 +38,8 @@ import { formatCurrency } from "@/lib/utils";
 import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 import { useLocation } from "wouter";
 import CentralChatAssistant from "@/components/CentralChatAssistant";
+import { formatCurrencyWithSymbol } from "@/lib/formatCurrencyWithSymbol";
+import RiyalSymbol from "@/components/RiyalSymbol";
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
@@ -134,7 +136,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-4xl font-bold mb-3">
-                {formatCurrency(parseFloat(user?.balance || "1500"))}
+                {formatCurrencyWithSymbol(parseFloat(user?.balance || "1500"), "lg")}
               </p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center">

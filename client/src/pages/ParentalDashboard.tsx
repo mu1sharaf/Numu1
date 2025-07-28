@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Users, Settings, FileText, Plus, Eye, Shield, Bot, ArrowUpRight, LineChart, BarChart3, TrendingUp } from "lucide-react";
 import Layout from "@/components/Layout";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import RiyalSymbol from "@/components/RiyalSymbol";
 
 interface Child {
   id: string;
@@ -136,7 +137,7 @@ export default function ParentalDashboard() {
                     <CardContent className="space-y-3">
                       <div className="flex justify-between items-center">
                         <span className="text-sm text-[hsl(25,40%,40%)]">الرصيد:</span>
-                        <span className="font-semibold text-[hsl(30,20%,25%)]">{child.balance} ر.س</span>
+                        <span className="font-semibold text-[hsl(30,20%,25%)] flex items-center gap-1">{child.balance} <RiyalSymbol size="sm" /></span>
                       </div>
                       <div className="flex justify-between items-center">
                         <span className="text-sm text-[hsl(25,40%,40%)]">النقاط:</span>
