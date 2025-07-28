@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { User, Baby, Lock, Eye, EyeOff, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
+import { useLocation } from "wouter";
 
 interface ChildrenTopBarProps {
   onModeSwitch?: () => void;
@@ -15,6 +16,7 @@ export default function ChildrenTopBar({ onModeSwitch }: ChildrenTopBarProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [passwordError, setPasswordError] = useState("");
   const { theme, toggleTheme } = useTheme();
+  const [, setLocation] = useLocation();
 
   const handleParentModeClick = () => {
     setShowParentMode(true);
@@ -25,8 +27,8 @@ export default function ChildrenTopBar({ onModeSwitch }: ChildrenTopBarProps) {
       setPasswordError("");
       setShowParentMode(false);
       setPassword("");
-      // Navigate to parent mode
-      window.location.href = "/home";
+      // Navigate to parent mode using wouter
+      setLocation('/home');
     } else {
       setPasswordError("كلمة مرور خاطئة");
     }

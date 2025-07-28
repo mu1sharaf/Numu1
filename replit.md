@@ -234,3 +234,6 @@ Preferred communication style: Simple, everyday language.
 - ✓ Added "الوعي الرقمي" card to adult Education page with Shield icon and red-orange gradient
 - ✓ Fixed TypeScript errors and Lock component conflicts in ChildrenLearn page
 - ✓ Updated Home page Quick Actions to include "الوعي الرقمي" button with Shield icon
+- ✓ Fixed "Page Not Found 404" error when switching from children's mode to parent mode
+- ✓ Replaced window.location.href with wouter's setLocation for proper client-side navigation
+- ✓ Updated both ChildrenLayout and ChildrenTopBar components to use React routing instead of page reloads
