@@ -17,6 +17,7 @@ import {
   Sparkles,
   Gift
 } from "lucide-react";
+import RiyalSymbol from "@/components/RiyalSymbol";
 
 export default function ChildrenStories() {
   const [selectedStory, setSelectedStory] = useState<string | null>(null);

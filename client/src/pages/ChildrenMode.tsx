@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useDarkMode } from "@/hooks/useDarkMode";
+import RiyalSymbol from "@/components/RiyalSymbol";
 
 
 export default function ChildrenMode() {
@@ -199,8 +200,8 @@ export default function ChildrenMode() {
           <CardContent className="p-3">
             <div className="text-center">
               <Coins className="h-8 w-8 mx-auto mb-2" />
-              <div className="text-2xl font-bold mb-1">
-                {childData.balance.toFixed(2)} ريال
+              <div className="text-2xl font-bold mb-1 flex items-center justify-center gap-2">
+                {childData.balance.toFixed(2)} <RiyalSymbol size="md" />
               </div>
               <p className="text-sm opacity-90">رصيدي الحالي</p>
             </div>
@@ -277,7 +278,7 @@ export default function ChildrenMode() {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span>باقي من المصروف الأسبوعي</span>
-                  <span>{weeklyProgress.allowanceLeft} ريال</span>
+                  <span className="flex items-center gap-1">{weeklyProgress.allowanceLeft} <RiyalSymbol size="sm" /></span>
                 </div>
                 <Progress 
                   value={(weeklyProgress.allowanceLeft / childData.weeklyAllowance) * 100} 
@@ -325,7 +326,7 @@ export default function ChildrenMode() {
                           <div>
                             <div className="font-bold text-sm">{goal.title}</div>
                             <div className="text-xs text-gray-600 dark:text-gray-400">
-                              {goal.currentAmount.toFixed(2)} / {goal.targetAmount.toFixed(2)} ريال
+                              <span className="flex items-center gap-1">{goal.currentAmount.toFixed(2)} / {goal.targetAmount.toFixed(2)} <RiyalSymbol size="sm" /></span>
                             </div>
                           </div>
                         </div>

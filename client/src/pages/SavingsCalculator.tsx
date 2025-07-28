@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Layout from "@/components/Layout";
 import { Calculator, PiggyBank, TrendingUp, Target, ArrowRight, Sparkles } from "lucide-react";
+import RiyalSymbol from "@/components/RiyalSymbol";
 
 export default function SavingsCalculator() {
   const [monthlyIncome, setMonthlyIncome] = useState("");
@@ -79,8 +80,8 @@ export default function SavingsCalculator() {
                   onChange={(e) => setMonthlyIncome(e.target.value)}
                   className="text-lg p-4 pr-12 border-2 border-[hsl(25,40%,80%)] focus:border-[hsl(25,95%,53%)] rounded-xl"
                 />
-                <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[hsl(25,40%,40%)] font-medium">
-                  ريال
+                <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[hsl(25,40%,40%)] font-medium flex items-center gap-1">
+                  <RiyalSymbol size="sm" />
                 </span>
               </div>
             </div>
@@ -100,8 +101,8 @@ export default function SavingsCalculator() {
                   onChange={(e) => setTargetAmount(e.target.value)}
                   className="text-lg p-4 pr-12 border-2 border-[hsl(25,40%,80%)] focus:border-[hsl(25,95%,53%)] rounded-xl"
                 />
-                <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[hsl(25,40%,40%)] font-medium">
-                  ريال
+                <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[hsl(25,40%,40%)] font-medium flex items-center gap-1">
+                  <RiyalSymbol size="sm" />
                 </span>
               </div>
             </div>
@@ -176,8 +177,8 @@ export default function SavingsCalculator() {
               {/* Monthly Amount */}
               <div className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-[hsl(25,40%,80%)]">
                 <div className="text-center">
-                  <div className="text-4xl font-bold text-[hsl(30,20%,25%)] dark:text-white mb-2">
-                    {result.monthlyAmount.toFixed(2)} ريال
+                  <div className="text-4xl font-bold text-[hsl(30,20%,25%)] dark:text-white mb-2 flex items-center justify-center gap-2">
+                    {result.monthlyAmount.toFixed(2)} <RiyalSymbol size="md" />
                   </div>
                   <p className="text-[hsl(25,40%,40%)] dark:text-gray-400 font-medium">
                     المبلغ المطلوب ادخاره شهرياً

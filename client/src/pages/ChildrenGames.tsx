@@ -17,6 +17,7 @@ import {
   Sparkles,
   Gift
 } from "lucide-react";
+import RiyalSymbol from "@/components/RiyalSymbol";
 
 export default function ChildrenGames() {
   const { user } = useAuth();
@@ -314,11 +315,11 @@ export default function ChildrenGames() {
                 <div className="space-y-4">
                   <div className="text-center">
                     <div className="text-2xl font-bold text-green-600 mb-2">
-                      وفرت: {currentSavings} ريال
+                      <span className="flex items-center gap-1">وفرت: {currentSavings} <RiyalSymbol size="sm" /></span>
                     </div>
                     <Progress value={(currentSavings / savingsGoal) * 100} className="h-4" />
                     <p className="text-sm text-gray-600 mt-2">
-                      الهدف: {savingsGoal} ريال
+                      <span className="flex items-center gap-1">الهدف: {savingsGoal} <RiyalSymbol size="sm" /></span>
                     </p>
                   </div>
                   

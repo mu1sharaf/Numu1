@@ -24,6 +24,7 @@ import {
   EyeOff
 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import RiyalSymbol from "@/components/RiyalSymbol";
 import { apiRequest } from "@/lib/queryClient";
 import { useDarkMode } from "@/hooks/useDarkMode";
 import { useToast } from "@/hooks/use-toast";
@@ -71,7 +72,7 @@ export default function ChildrenPiggyBank() {
       queryClient.invalidateQueries({ queryKey: ["/api/children/savings"] });
       toast({
         title: "رائع! 🎉",
-        description: `تم إضافة ${selectedAmount || amount} ريال إلى حصالتك!`,
+        description: `تم إضافة ${selectedAmount || amount} للحصالة!`,
       });
       setAmount("");
       setSelectedAmount(null);
@@ -87,7 +88,7 @@ export default function ChildrenPiggyBank() {
       queryClient.invalidateQueries({ queryKey: ["/api/children/savings"] });
       toast({
         title: "تم الصرف",
-        description: `تم صرف ${selectedAmount || amount} ريال من حصالتك`,
+        description: `تم صرف ${selectedAmount || amount} من الحصالة`,
         variant: "destructive",
       });
       setAmount("");
@@ -194,7 +195,7 @@ export default function ChildrenPiggyBank() {
           <div className="text-center">
             <PiggyBank className="h-20 w-20 mx-auto mb-4 animate-bounce" />
             <h1 className="text-3xl font-bold mb-2">حصالتي الذكية</h1>
-            <p className="text-lg opacity-90">كل ريال مهم لتحقيق أحلامك!</p>
+            <p className="text-lg opacity-90 flex items-center justify-center gap-2">كل <RiyalSymbol size="sm" /> مهم لتحقيق أحلامك!</p>
           </div>
         </CardContent>
       </Card>
@@ -207,7 +208,7 @@ export default function ChildrenPiggyBank() {
             <div className="text-5xl font-bold mb-2">
               {savingsData.balance.toFixed(2)}
             </div>
-            <div className="text-xl opacity-90 mb-4">ريال في حصالتي</div>
+            <div className="text-xl opacity-90 mb-4 flex items-center justify-center gap-2"><RiyalSymbol size="sm" /> في حصالتي</div>
             
             {savingsData.streak > 0 && (
               <div className="flex items-center justify-center gap-2">
@@ -261,7 +262,7 @@ export default function ChildrenPiggyBank() {
                     : 'border-purple-300 text-purple-600 hover:bg-purple-50'
                 }`}
               >
-                {quickAmount} ريال
+                <span className="flex items-center gap-1">{quickAmount} <RiyalSymbol size="sm" /></span>
               </Button>
             ))}
           </div>
@@ -314,13 +315,13 @@ export default function ChildrenPiggyBank() {
             أحسنت!
           </h3>
           <p className="text-purple-600 dark:text-purple-400 mb-4">
-            كل ريال تدخره يقربك خطوة من تحقيق أحلامك الكبيرة
+            <span className="flex items-center justify-center gap-2">كل <RiyalSymbol size="sm" /> تدخره يقربك خطوة من تحقيق أحلامك الكبيرة</span>
           </p>
           
           {/* Progress towards next milestone */}
           <div className="space-y-2">
             <div className="flex justify-between text-sm text-purple-600 dark:text-purple-400">
-              <span>الهدف التالي: 100 ريال</span>
+              <span className="flex items-center gap-1">الهدف التالي: 100 <RiyalSymbol size="sm" /></span>
               <span>{Math.min(100, savingsData.balance)} / 100</span>
             </div>
             <Progress 
@@ -349,13 +350,13 @@ export default function ChildrenPiggyBank() {
         <CardContent>
           <div className="space-y-3 text-sm">
             <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-              💡 لو وفرت 10 ريال كل يوم، ستجمع 3650 ريال في السنة!
+              <span className="flex items-center gap-1">💡 لو وفرت 10 <RiyalSymbol size="sm" /> كل يوم، ستجمع 3650 <RiyalSymbol size="sm" /> في السنة!</span>
             </div>
             <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
               🌱 التوفير المبكر يعلمك قيمة المال وأهمية التخطيط
             </div>
             <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-              ✨ كل ريال توفره اليوم يمكن أن يساعدك في شراء شيء مهم غداً
+              <span className="flex items-center gap-1">✨ كل <RiyalSymbol size="sm" /> توفره اليوم يمكن أن يساعدك في شراء شيء مهم غداً</span>
             </div>
           </div>
         </CardContent>

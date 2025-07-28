@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Calculator, PiggyBank, Star, Gift, Heart, Sparkles, Trophy, Coins, Baby, User, Sun, Moon, Lock, Eye, EyeOff } from "lucide-react";
 import { useDarkMode } from "@/hooks/useDarkMode";
 import { Badge } from "@/components/ui/badge";
+import RiyalSymbol from "@/components/RiyalSymbol";
 
 export default function ChildrenSavingsCalculator() {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
@@ -173,8 +174,8 @@ export default function ChildrenSavingsCalculator() {
                 onChange={(e) => setMonthlyAllowance(e.target.value)}
                 className="text-base py-2 px-3 pr-12 border-2 border-yellow-300 focus:border-yellow-500 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 text-center"
               />
-              <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-yellow-600 text-sm font-medium">
-                ريال
+              <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-600 text-sm font-medium flex items-center gap-1">
+                <RiyalSymbol size="sm" />
               </span>
             </div>
           </div>
@@ -193,8 +194,8 @@ export default function ChildrenSavingsCalculator() {
                 onChange={(e) => setToyPrice(e.target.value)}
                 className="text-base py-2 px-3 pr-12 border-2 border-red-300 focus:border-red-500 rounded-lg bg-red-50 dark:bg-red-900/20 text-center"
               />
-              <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-red-600 text-sm font-medium">
-                ريال
+              <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-600 text-sm font-medium flex items-center gap-1">
+                <RiyalSymbol size="sm" />
               </span>
             </div>
           </div>
@@ -259,8 +260,8 @@ export default function ChildrenSavingsCalculator() {
           <CardContent className="p-4 space-y-4">
             {/* Result Amount */}
             <div className="text-center bg-white dark:bg-gray-800 p-4 rounded-lg border-2 border-purple-300 shadow-sm">
-              <div className="text-2xl font-bold text-purple-800 dark:text-purple-200 mb-2">
-                {result.monthlyAmount.toFixed(0)} ريال
+              <div className="text-2xl font-bold text-purple-800 dark:text-purple-200 mb-2 flex items-center justify-center gap-2">
+                {result.monthlyAmount.toFixed(0)} <RiyalSymbol size="md" />
               </div>
               <p className="text-sm text-purple-600 dark:text-purple-300 font-medium">
                 اللي لازم تدخرها كل شهر
