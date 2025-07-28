@@ -67,7 +67,7 @@ export default function CentralChatAssistant({ isChildMode = false }: CentralCha
     : "bg-gradient-to-r from-[#8B6B47] to-[#D4AF37] hover:from-[#6B5137] hover:to-[#B8941F]";
 
   return (
-    <div className="fixed bottom-20 right-1/2 transform translate-x-1/2 z-50" style={{ position: 'absolute', bottom: '80px' }}>
+    <div className="relative mx-auto w-fit z-50 mt-4">
       <div 
         className={`${buttonStyle} text-white rounded-full px-6 py-3 cursor-pointer transition-all duration-300 shadow-lg flex items-center gap-2 ${
           isAssistantOpen ? 'opacity-90' : ''
@@ -79,7 +79,7 @@ export default function CentralChatAssistant({ isChildMode = false }: CentralCha
       </div>
       
       {isAssistantOpen && (
-        <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 w-80 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 p-4">
+        <div className="absolute top-16 left-1/2 transform -translate-x-1/2 w-80 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 p-4">
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-2">
               <Bot className="h-5 w-5 text-purple-500" />

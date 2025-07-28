@@ -28,13 +28,13 @@ export default function Layout({ children, showNavigation = true, showAI = false
     <div className="max-w-md mx-auto bg-white dark:bg-gray-900 min-h-screen shadow-lg">
       <main className={showNavigation ? "pb-16" : ""}>
         {children}
+        {shouldShowAI && (
+          <CentralChatAssistant 
+            isChildMode={aiMode === 'child'}
+          />
+        )}
       </main>
       {showNavigation && <BottomNavigation />}
-      {shouldShowAI && (
-        <CentralChatAssistant 
-          isChildMode={aiMode === 'child'}
-        />
-      )}
     </div>
   );
 }
