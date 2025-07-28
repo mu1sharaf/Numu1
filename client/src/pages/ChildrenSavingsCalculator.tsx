@@ -251,9 +251,6 @@ export default function ChildrenSavingsCalculator() {
 
       {/* Fun Decoration */}
       <div className="fixed top-4 right-4 text-2xl animate-spin">🌟</div>
-      <div className="fixed top-20 left-4 text-xl animate-bounce">🎁</div>
-      <div className="fixed bottom-20 right-8 text-xl animate-pulse">💖</div>
-      <div className="fixed bottom-32 left-8 text-2xl animate-spin">⭐</div>
       </div>
 
 
