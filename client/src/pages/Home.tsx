@@ -176,13 +176,13 @@ export default function Home() {
             </Button>
             <Button
               variant="ghost"
-              onClick={() => setLocation('/digital-awareness')}
+              onClick={() => setLocation('/calculator')}
               className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
             >
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
-                <Shield className="w-5 h-5" />
+                <Calculator className="w-5 h-5" />
               </div>
-              <span className="text-xs font-medium">الوعي الرقمي</span>
+              <span className="text-xs font-medium">حاسبة الادخار</span>
             </Button>
           </div>
           
