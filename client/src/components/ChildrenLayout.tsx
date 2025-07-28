@@ -310,8 +310,8 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
         )}
 
         {/* Main Navigation Bar */}
-        <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg border-t border-gray-200 dark:border-gray-700 mx-2 rounded-t-2xl">
-          <div className="grid grid-cols-5 gap-1 p-2">
+        <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg border-t border-gray-200 dark:border-gray-700 pb-safe">
+          <div className="grid grid-cols-5 gap-1 p-2 max-w-md mx-auto">
             {mainNavItems.map((item) => {
               const isActive = location === item.path;
               const isExpanded = expandedSection === item.expandKey;
@@ -319,20 +319,23 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
                 <button
                   key={item.path}
                   onClick={() => handleNavClick(item)}
-                  className={`flex flex-col items-center space-y-1 p-2 rounded-xl transition-all duration-200 ${
+                  className={`flex flex-col items-center space-y-1 p-2 rounded-xl transition-all duration-200 relative ${
                     isActive || isExpanded
-                      ? `${item.color} scale-105` 
+                      ? `${item.color}` 
                       : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
                   }`}
                 >
-                  <div className={`p-2 rounded-lg transition-all duration-200 ${
+                  <div className={`p-1.5 rounded-lg transition-all duration-200 ${
                     isActive || isExpanded
-                      ? `${item.bgColor} shadow-md` 
+                      ? `${item.bgColor} shadow-sm` 
                       : "hover:bg-gray-100 dark:hover:bg-gray-800"
                   }`}>
                     <item.icon className="h-5 w-5" />
                   </div>
-                  <span className="text-xs font-medium text-center leading-tight">{item.label}</span>
+                  <span className="text-xs font-medium text-center leading-tight px-1">{item.label}</span>
+                  {(isActive || isExpanded) && (
+                    <div className="absolute -bottom-0.5 w-6 h-0.5 bg-current rounded-full"></div>
+                  )}
                 </button>
               );
             })}

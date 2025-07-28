@@ -99,6 +99,12 @@ function Router() {
           <Route path="/goals" component={Goals} />
           <Route path="/calculator" component={SavingsCalculator} />
           <Route path="/digital-awareness" component={DigitalAwareness} />
+          <Route path="/child-reports">
+            {() => {
+              const ChildReports = () => import("./pages/ChildReports");
+              return null; // Temporary fix
+            }}
+          </Route>
           <Route path="/profile" component={Profile} />
           <Route path="/parental" component={ParentalDashboard} />
         </>
