@@ -45,6 +45,9 @@ import RiyalSymbol from "@/components/RiyalSymbol";
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
   const [isEmotionalTipsExpanded, setIsEmotionalTipsExpanded] = useState(false);
+  const [isTransactionsExpanded, setIsTransactionsExpanded] = useState(false);
+  const [isEducationExpanded, setIsEducationExpanded] = useState(false);
+  const [isSavingsExpanded, setIsSavingsExpanded] = useState(false);
   const [, setLocation] = useLocation();
   
   const { data: dashboardData, isLoading, refetch: refetchDashboard } = useQuery({
@@ -326,111 +329,27 @@ export default function Home() {
           </CardContent>
         </Card>
 
-        {/* Savings Goals */}
-        {savingsGoals.length > 0 && (
-          <Card className="border-0 shadow-md">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
-                <TrendingUp className="w-5 h-5 ml-2 text-black dark:text-white" />
-                أهداف الادخار
-              </h3>
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  onClick={() => setLocation('/goals')}
-                  className="text-primary"
-                >
-                  + إضافة هدف
-                </Button>
-              </div>
-              
-              <div className="space-y-4">
-                {savingsGoals.slice(0, 2).map((goal: any) => {
-                  const progress = (parseFloat(goal.currentAmount) / parseFloat(goal.targetAmount)) * 100;
-                  const remaining = parseFloat(goal.targetAmount) - parseFloat(goal.currentAmount);
-                  
-                  return (
-                    <div key={goal.id} className="border border-gray-100 dark:border-gray-700 rounded-xl p-4">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center space-x-2 space-x-reverse">
-                          <ArrowUpRight className="w-6 h-6 text-black dark:text-white" />
-                          <p className="font-medium text-gray-800 dark:text-gray-200">
-                            {goal.titleAr || goal.title}
-                          </p>
-                        </div>
-                        <p className="text-sm text-gray-500">{Math.round(progress)}٪</p>
-                      </div>
-                      <Progress value={progress} className="mb-2" />
-                      <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400">
-                        <span>
-                          {formatCurrency(parseFloat(goal.currentAmount))} من {formatCurrency(parseFloat(goal.targetAmount))}
-                        </span>
-                        <span>متبقي {formatCurrency(remaining)}</span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Achievements */}
-        <Card className="border-0 shadow-md">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
-                <Award className="w-5 h-5 ml-2 text-black dark:text-white" />
-                الإنجازات
-              </h3>
-              <div className="flex items-center space-x-1 space-x-reverse">
-                <ArrowUpRight className="w-5 h-5 text-black dark:text-white" />
-                <span className="font-bold text-gray-800 dark:text-gray-200">
-                  {user?.points || 150} نقطة
-                </span>
-              </div>
-            </div>
-            
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { Icon: ArrowUpRight, title: "موفر ماهر", unlocked: true },
-                { Icon: LineChart, title: "محلل مالي", unlocked: true },
-                { Icon: BarChart3, title: "طالب نشط", unlocked: true },
-                { Icon: TrendingUp, title: "التحدي اليومي", unlocked: false },
-                { Icon: Shield, title: "حارس الأمان", unlocked: false },
-                { Icon: Award, title: "قريباً", unlocked: false },
-              ].map((achievement, index) => (
-                <div
-                  key={index}
-                  className={`text-center p-3 rounded-xl border ${
-                    achievement.unlocked
-                      ? "bg-[hsl(45,30%,92%)] dark:bg-[hsl(30,20%,25%)] border-[hsl(30,20%,25%)] dark:border-[hsl(45,30%,92%)]"
-                      : "bg-gray-100 dark:bg-gray-800 opacity-50 border-gray-300 dark:border-gray-600"
-                  }`}
-                >
-                  <achievement.Icon className={`w-6 h-6 mx-auto mb-2 ${
-                    achievement.unlocked 
-                      ? "text-black dark:text-white" 
-                      : "text-gray-400 dark:text-gray-600"
-                  }`} />
-                  <p className="text-xs font-medium text-gray-700 dark:text-gray-300">
-                    {achievement.title}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
         {/* Recent Transactions */}
         <Card className="border-0 shadow-md">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
-                <Wallet className="w-5 h-5 ml-2 text-black dark:text-white" />
-                المعاملات الأخيرة
-              </h3>
+              <Button
+                variant="ghost"
+                onClick={() => setIsTransactionsExpanded(!isTransactionsExpanded)}
+                className="flex items-center p-0 h-auto hover:bg-transparent"
+              >
+                <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
+                  <Wallet className="w-5 h-5 ml-2 text-black dark:text-white" />
+                  المعاملات الأخيرة
+                </h3>
+                <div className="text-gray-600 dark:text-gray-400 mr-2">
+                  {isTransactionsExpanded ? (
+                    <ChevronUp className="w-5 h-5" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5" />
+                  )}
+                </div>
+              </Button>
               <Button 
                 variant="ghost" 
                 size="sm" 
@@ -441,47 +360,49 @@ export default function Home() {
               </Button>
             </div>
             
-            <div className="space-y-3">
-              {recentTransactions.length > 0 ? (
-                recentTransactions.slice(0, 5).map((transaction: any) => (
-                  <div key={transaction.id} className="flex items-center justify-between py-2">
-                    <div className="flex items-center space-x-3 space-x-reverse">
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+            {isTransactionsExpanded && (
+              <div className="space-y-3">
+                {recentTransactions.length > 0 ? (
+                  recentTransactions.slice(0, 5).map((transaction: any) => (
+                    <div key={transaction.id} className="flex items-center justify-between py-2">
+                      <div className="flex items-center space-x-3 space-x-reverse">
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                          transaction.type === 'expense' 
+                            ? 'bg-red-100 dark:bg-red-900/20' 
+                            : 'bg-emerald-100 dark:bg-emerald-900/20'
+                        }`}>
+                          {transaction.type === 'expense' ? (
+                            <Coffee className="w-5 h-5 text-red-600 dark:text-red-400" />
+                          ) : (
+                            <ArrowDown className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                          )}
+                        </div>
+                        <div>
+                          <p className="font-medium text-gray-800 dark:text-gray-200">
+                            {transaction.merchantAr || transaction.merchant || transaction.descriptionAr || transaction.description}
+                          </p>
+                          <p className="text-sm text-gray-500">
+                            {new Date(transaction.createdAt).toLocaleDateString('ar-SA')}
+                          </p>
+                        </div>
+                      </div>
+                      <p className={`font-semibold ${
                         transaction.type === 'expense' 
-                          ? 'bg-red-100 dark:bg-red-900/20' 
-                          : 'bg-emerald-100 dark:bg-emerald-900/20'
+                          ? 'text-red-600 dark:text-red-400' 
+                          : 'text-emerald-600 dark:text-emerald-400'
                       }`}>
-                        {transaction.type === 'expense' ? (
-                          <Coffee className="w-5 h-5 text-red-600 dark:text-red-400" />
-                        ) : (
-                          <ArrowDown className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                        )}
-                      </div>
-                      <div>
-                        <p className="font-medium text-gray-800 dark:text-gray-200">
-                          {transaction.merchantAr || transaction.merchant || transaction.descriptionAr || transaction.description}
-                        </p>
-                        <p className="text-sm text-gray-500">
-                          {new Date(transaction.createdAt).toLocaleDateString('ar-SA')}
-                        </p>
-                      </div>
+                        {transaction.type === 'expense' ? '-' : '+'}
+                        {formatCurrency(parseFloat(transaction.amount))}
+                      </p>
                     </div>
-                    <p className={`font-semibold ${
-                      transaction.type === 'expense' 
-                        ? 'text-red-600 dark:text-red-400' 
-                        : 'text-emerald-600 dark:text-emerald-400'
-                    }`}>
-                      {transaction.type === 'expense' ? '-' : '+'}
-                      {formatCurrency(parseFloat(transaction.amount))}
-                    </p>
+                  ))
+                ) : (
+                  <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+                    <p>لا توجد معاملات حديثة</p>
                   </div>
-                ))
-              ) : (
-                <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-                  <p>لا توجد معاملات حديثة</p>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            )}
           </CardContent>
         </Card>
 
@@ -489,10 +410,23 @@ export default function Home() {
         <Card className="border-0 shadow-md">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
-                <BookOpen className="w-5 h-5 ml-2 text-black dark:text-white" />
-                التقدم التعليمي
-              </h3>
+              <Button
+                variant="ghost"
+                onClick={() => setIsEducationExpanded(!isEducationExpanded)}
+                className="flex items-center p-0 h-auto hover:bg-transparent"
+              >
+                <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
+                  <BookOpen className="w-5 h-5 ml-2 text-black dark:text-white" />
+                  التقدم التعليمي
+                </h3>
+                <div className="text-gray-600 dark:text-gray-400 mr-2">
+                  {isEducationExpanded ? (
+                    <ChevronUp className="w-5 h-5" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5" />
+                  )}
+                </div>
+              </Button>
               <Button 
                 variant="ghost" 
                 size="sm" 
@@ -503,56 +437,122 @@ export default function Home() {
               </Button>
             </div>
             
-            <div className="space-y-4">
-              <div className="flex items-center justify-between p-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800">
-                <div className="flex items-center space-x-3 space-x-reverse">
+            {isEducationExpanded && (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800">
+                  <div className="flex items-center space-x-3 space-x-reverse">
+                    <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-800 rounded-full flex items-center justify-center">
+                      <BookOpen className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-emerald-900 dark:text-emerald-100">أساسيات الادخار</p>
+                      <p className="text-sm text-emerald-700 dark:text-emerald-300">مكتمل</p>
+                    </div>
+                  </div>
                   <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-800 rounded-full flex items-center justify-center">
-                    <BookOpen className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-emerald-900 dark:text-emerald-100">أساسيات الادخار</p>
-                    <p className="text-sm text-emerald-700 dark:text-emerald-300">مكتمل</p>
+                    <Award className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                   </div>
                 </div>
-                <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-800 rounded-full flex items-center justify-center">
-                  <Award className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                
+                <div className="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800">
+                  <div className="flex items-center space-x-3 space-x-reverse">
+                    <div className="w-10 h-10 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center">
+                      <BarChart3 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-blue-900 dark:text-blue-100">إدارة الميزانية</p>
+                      <p className="text-sm text-blue-700 dark:text-blue-300">75% مكتمل</p>
+                    </div>
+                  </div>
+                  <div className="w-12 h-2 bg-blue-200 dark:bg-blue-800 rounded-full">
+                    <div className="w-9 h-2 bg-blue-500 rounded-full"></div>
+                  </div>
+                </div>
+                
+                <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center space-x-3 space-x-reverse">
+                    <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
+                      <TrendingUp className="w-5 h-5 text-gray-500" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-gray-700 dark:text-gray-300">الاستثمار الأساسي</p>
+                      <p className="text-sm text-gray-500">غير مبدوء</p>
+                    </div>
+                  </div>
+                  <div className="w-6 h-6 border-2 border-gray-300 dark:border-gray-600 rounded-full"></div>
                 </div>
               </div>
-              
-              <div className="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800">
-                <div className="flex items-center space-x-3 space-x-reverse">
-                  <div className="w-10 h-10 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center">
-                    <BarChart3 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-blue-900 dark:text-blue-100">إدارة الميزانية</p>
-                    <p className="text-sm text-blue-700 dark:text-blue-300">75% مكتمل</p>
-                  </div>
-                </div>
-                <div className="w-12 h-2 bg-blue-200 dark:bg-blue-800 rounded-full">
-                  <div className="w-9 h-2 bg-blue-500 rounded-full"></div>
-                </div>
-              </div>
-              
-              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
-                <div className="flex items-center space-x-3 space-x-reverse">
-                  <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-gray-500" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-700 dark:text-gray-300">الاستثمار الأساسي</p>
-                    <p className="text-sm text-gray-500">غير مبدوء</p>
-                  </div>
-                </div>
-                <div className="w-6 h-6 border-2 border-gray-300 dark:border-gray-600 rounded-full"></div>
-              </div>
-            </div>
+            )}
           </CardContent>
         </Card>
+
+        {/* Savings Goals */}
+        {savingsGoals.length > 0 && (
+          <Card className="border-0 shadow-md">
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between mb-4">
+                <Button
+                  variant="ghost"
+                  onClick={() => setIsSavingsExpanded(!isSavingsExpanded)}
+                  className="flex items-center p-0 h-auto hover:bg-transparent"
+                >
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center">
+                    <TrendingUp className="w-5 h-5 ml-2 text-black dark:text-white" />
+                    أهداف الادخار
+                  </h3>
+                  <div className="text-gray-600 dark:text-gray-400 mr-2">
+                    {isSavingsExpanded ? (
+                      <ChevronUp className="w-5 h-5" />
+                    ) : (
+                      <ChevronDown className="w-5 h-5" />
+                    )}
+                  </div>
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setLocation('/goals')}
+                  className="text-primary"
+                >
+                  + إضافة هدف
+                </Button>
+              </div>
+              
+              {isSavingsExpanded && (
+                <div className="space-y-4">
+                  {savingsGoals.slice(0, 2).map((goal: any) => {
+                    const progress = (parseFloat(goal.currentAmount) / parseFloat(goal.targetAmount)) * 100;
+                    const remaining = parseFloat(goal.targetAmount) - parseFloat(goal.currentAmount);
+                    
+                    return (
+                      <div key={goal.id} className="border border-gray-100 dark:border-gray-700 rounded-xl p-4">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center space-x-2 space-x-reverse">
+                            <ArrowUpRight className="w-6 h-6 text-black dark:text-white" />
+                            <p className="font-medium text-gray-800 dark:text-gray-200">
+                              {goal.titleAr || goal.title}
+                            </p>
+                          </div>
+                          <p className="text-sm text-gray-500">{Math.round(progress)}٪</p>
+                        </div>
+                        <Progress value={progress} className="mb-2" />
+                        <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+                          <span>
+                            {formatCurrency(parseFloat(goal.currentAmount))} من {formatCurrency(parseFloat(goal.targetAmount))}
+                          </span>
+                          <span>متبقي {formatCurrency(remaining)}</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        )}
       </div>
 
-      {/* Chat Assistant */}
-      <CentralChatAssistant isChildMode={false} />
+
     </Layout>
   );
 }
