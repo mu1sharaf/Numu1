@@ -67,19 +67,19 @@ export default function CentralChatAssistant({ isChildMode = false }: CentralCha
     : "bg-gradient-to-r from-[#8B6B47] to-[#D4AF37] hover:from-[#6B5137] hover:to-[#B8941F]";
 
   return (
-    <div className="relative mx-auto w-fit z-50 mt-4">
+    <div className="relative mx-auto w-fit z-50">
       <div 
-        className={`${buttonStyle} text-white rounded-full px-6 py-3 cursor-pointer transition-all duration-300 shadow-lg flex items-center gap-2 ${
-          isAssistantOpen ? 'opacity-90' : ''
+        className={`${buttonStyle} text-white rounded-full px-6 py-3 cursor-pointer transition-all duration-300 shadow-2xl flex items-center gap-2 hover:scale-105 active:scale-95 ${
+          isAssistantOpen ? 'opacity-90 scale-105' : ''
         }`}
         onClick={() => setIsAssistantOpen(!isAssistantOpen)}
       >
         <Bot className="h-5 w-5" />
-        <span className="text-sm font-medium">{isChildMode ? 'مساعد' : 'المساعد المالي'}</span>
+        <span className="text-sm font-medium">{isChildMode ? 'مساعد 🤖' : 'المساعد المالي'}</span>
       </div>
       
       {isAssistantOpen && (
-        <div className="absolute top-16 left-1/2 transform -translate-x-1/2 w-80 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 p-4">
+        <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 w-80 max-w-[90vw] bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 p-4">
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-2">
               <Bot className="h-5 w-5 text-purple-500" />

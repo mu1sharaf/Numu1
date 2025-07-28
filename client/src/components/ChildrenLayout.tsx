@@ -126,14 +126,16 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900">
       {/* Main Content */}
-      <main className="pb-20">
+      <main className="pb-32">
         {children}
-        
-        {/* AI Assistant - Always visible in children's pages */}
-        <div className="mt-6 px-4">
+      </main>
+
+      {/* AI Assistant - Fixed position optimized for all devices */}
+      <div className="fixed bottom-24 md:bottom-32 left-1/2 transform -translate-x-1/2 z-30">
+        <div className="pb-safe">
           <CentralChatAssistant isChildMode={true} />
         </div>
-      </main>
+      </div>
 
       {/* Bottom Navigation - Child Friendly */}
       <div className="fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-gray-900 border-t shadow-lg">

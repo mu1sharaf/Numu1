@@ -2,6 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Safe area support for mobile devices */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: max(env(safe-area-inset-bottom), 8px);
+  }
+}
+
+/* Additional safety for devices without notch */
+.pb-safe {
+  padding-bottom: 8px;
+}
+
 :root {
   --background: hsl(0, 0%, 100%);
   --foreground: hsl(20, 14.3%, 4.1%);
