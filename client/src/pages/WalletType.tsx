@@ -8,11 +8,11 @@ export default function WalletType() {
   const [, setLocation] = useLocation();
 
   const handleAdultWallet = () => {
-    setLocation("/home");
+    setLocation("/registration?type=adult");
   };
 
   const handleChildWallet = () => {
-    setLocation("/children");
+    setLocation("/registration?type=child");
   };
 
   return (

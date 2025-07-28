@@ -175,23 +175,23 @@ export default function Home() {
             {/* Row 2 */}
             <Button
               variant="ghost"
-              onClick={() => setLocation('/calculator')}
+              onClick={() => setLocation('/reports')}
               className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
             >
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
-                <Calculator className="w-5 h-5" />
+                <BarChart3 className="w-5 h-5" />
               </div>
-              <span className="text-xs font-medium">حاسبة الادخار</span>
+              <span className="text-xs font-medium">التقارير</span>
             </Button>
             <Button
               variant="ghost"
-              onClick={() => setLocation('/education')}
+              onClick={() => setLocation('/child-linking')}
               className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
             >
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
-                <BookOpen className="w-5 h-5" />
+                <Baby className="w-5 h-5" />
               </div>
-              <span className="text-xs font-medium">التعلم</span>
+              <span className="text-xs font-medium">ربط طفل</span>
             </Button>
           </div>
           

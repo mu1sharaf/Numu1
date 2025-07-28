@@ -23,6 +23,9 @@ import ChildrenStories from "@/pages/ChildrenStories";
 import ChildrenSavingsCalculator from "@/pages/ChildrenSavingsCalculator";
 import ChildrenLayout from "@/components/ChildrenLayout";
 import Login from "@/pages/Login";
+import Registration from "@/pages/Registration";
+import Reports from "@/pages/Reports";
+import ChildLinking from "@/pages/ChildLinking";
 import WalletType from "@/pages/WalletType";
 import ParentalDashboard from "@/pages/ParentalDashboard";
 
@@ -68,8 +71,11 @@ function Router() {
         </ChildrenLayout>
       )} />
       
-      {/* Authentication Route */}
+      {/* Authentication Routes */}
       <Route path="/login" component={Login} />
+      <Route path="/registration" component={Registration} />
+      <Route path="/reports" component={Reports} />
+      <Route path="/child-linking" component={ChildLinking} />
       
       {/* Regular App Routes */}
       {isLoading || !isAuthenticated ? (
