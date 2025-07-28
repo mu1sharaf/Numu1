@@ -26,14 +26,21 @@ export default function Layout({ children, showNavigation = true, showAI = false
 
   return (
     <div className="max-w-md mx-auto bg-white dark:bg-gray-900 min-h-screen shadow-lg">
-      <main className={showNavigation ? "pb-16" : ""}>
+      <main className={showNavigation ? "pb-32" : ""}>
         {children}
-        {shouldShowAI && (
-          <CentralChatAssistant 
-            isChildMode={aiMode === 'child'}
-          />
-        )}
       </main>
+      
+      {/* AI Assistant - Fixed position optimized for all devices */}
+      {shouldShowAI && (
+        <div className="fixed bottom-24 md:bottom-32 left-1/2 transform -translate-x-1/2 z-30">
+          <div className="pb-safe">
+            <CentralChatAssistant 
+              isChildMode={aiMode === 'child'}
+            />
+          </div>
+        </div>
+      )}
+      
       {showNavigation && <BottomNavigation />}
     </div>
   );
