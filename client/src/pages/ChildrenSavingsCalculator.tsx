@@ -1,12 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Calculator, PiggyBank, Star, Gift, Heart, Sparkles, Trophy, Coins, Baby, User, Sun, Moon, Lock, Eye, EyeOff } from "lucide-react";
+import { useDarkMode } from "@/hooks/useDarkMode";
 import { Badge } from "@/components/ui/badge";
 
 export default function ChildrenSavingsCalculator() {
+  const { isDarkMode, toggleDarkMode } = useDarkMode();
   const [monthlyAllowance, setMonthlyAllowance] = useState("");
   const [toyPrice, setToyPrice] = useState("");
   const [savingMonths, setSavingMonths] = useState("");
@@ -16,59 +18,10 @@ export default function ChildrenSavingsCalculator() {
     emoji: string;
     message: string;
   } | null>(null);
-  const [isDarkMode, setIsDarkMode] = useState(false);
   const [showParentMode, setShowParentMode] = useState(false);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [passwordError, setPasswordError] = useState("");
-
-  // Apply theme changes with playful animation
-  useEffect(() => {
-    const html = document.documentElement;
-    
-    if (isDarkMode) {
-      html.style.transition = 'background-color 0.8s ease-in-out';
-      html.classList.add('dark');
-      document.body.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
-      
-      setTimeout(() => {
-        const sparkles = document.createElement('div');
-        sparkles.className = 'fixed inset-0 pointer-events-none z-50';
-        sparkles.innerHTML = `
-          <div class="absolute top-10 left-10 w-2 h-2 bg-purple-400 rounded-full animate-ping"></div>
-          <div class="absolute top-20 right-20 w-1 h-1 bg-blue-400 rounded-full animate-pulse"></div>
-          <div class="absolute bottom-32 left-20 w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce"></div>
-          <div class="absolute bottom-20 right-32 w-1 h-1 bg-purple-300 rounded-full animate-ping"></div>
-        `;
-        document.body.appendChild(sparkles);
-        
-        setTimeout(() => {
-          document.body.removeChild(sparkles);
-        }, 2000);
-      }, 100);
-      
-    } else {
-      html.style.transition = 'background-color 0.8s ease-in-out';
-      html.classList.remove('dark');
-      document.body.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
-      
-      setTimeout(() => {
-        const sunRays = document.createElement('div');
-        sunRays.className = 'fixed inset-0 pointer-events-none z-50';
-        sunRays.innerHTML = `
-          <div class="absolute top-16 left-16 w-1 h-1 bg-yellow-400 rounded-full animate-ping"></div>
-          <div class="absolute top-24 right-24 w-1.5 h-1.5 bg-orange-400 rounded-full animate-pulse"></div>
-          <div class="absolute bottom-40 left-24 w-1 h-1 bg-yellow-500 rounded-full animate-bounce"></div>
-          <div class="absolute bottom-24 right-40 w-1.5 h-1.5 bg-orange-300 rounded-full animate-ping"></div>
-        `;
-        document.body.appendChild(sunRays);
-        
-        setTimeout(() => {
-          document.body.removeChild(sunRays);
-        }, 2000);
-      }, 100);
-    }
-  }, [isDarkMode]);
 
   const calculateKidsSavings = () => {
     const allowance = parseFloat(monthlyAllowance);
@@ -137,7 +90,7 @@ export default function ChildrenSavingsCalculator() {
                   type="checkbox" 
                   className="sr-only peer" 
                   checked={isDarkMode}
-                  onChange={() => setIsDarkMode(!isDarkMode)}
+                  onChange={toggleDarkMode}
                 />
                 <div className="w-16 h-8 bg-gradient-to-r from-yellow-300 to-orange-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 rounded-full peer peer-checked:from-indigo-600 peer-checked:to-purple-700 transition-all duration-500 shadow-lg group-hover:scale-105 transform"></div>
                 
