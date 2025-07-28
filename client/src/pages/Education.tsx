@@ -4,10 +4,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
-import { BookOpen, Clock, CheckCircle, Star, Play, ArrowRight } from "lucide-react";
+import { BookOpen, Clock, CheckCircle, Star, Play, ArrowRight, Shield } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function Education() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [, setLocation] = useLocation();
   
   const { data: educationContent = [] } = useQuery({
     queryKey: ["/api/education/content"],
@@ -301,6 +303,26 @@ export default function Education() {
               </CardContent>
             </Card>
           ))}
+          
+          {/* Digital Awareness Card */}
+          <Card 
+            className="border-0 shadow-md cursor-pointer hover:shadow-lg transition-shadow"
+            onClick={() => setLocation('/digital-awareness')}
+          >
+            <CardContent className="p-4">
+              <div className="w-full h-20 bg-gradient-to-r from-red-500 to-orange-500 rounded-lg flex items-center justify-center mb-3">
+                <Shield className="w-8 h-8 text-white" />
+              </div>
+              <h4 className="font-semibold text-center text-gray-900 dark:text-white">
+                الوعي الرقمي
+              </h4>
+              <div className="text-center mt-2">
+                <span className="text-xs bg-red-500/10 text-red-600 px-2 py-1 rounded-full">
+                  جديد
+                </span>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Selected Category Content */}
