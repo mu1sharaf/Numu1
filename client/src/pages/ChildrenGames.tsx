@@ -179,12 +179,12 @@ export default function ChildrenGames() {
     <div className="container mx-auto p-4 space-y-6">
       {/* Header */}
       <Card className="bg-gradient-to-r from-purple-400 via-pink-500 to-yellow-500 border-0 text-white">
-        <CardContent className="p-6">
+        <CardContent className="p-3">
           <div className="text-center">
-            <Gamepad2 className="h-16 w-16 mx-auto mb-4" />
-            <h1 className="text-3xl font-bold mb-2">ألعاب الادخار المرحة!</h1>
-            <p className="text-lg opacity-90">
-              تعلم وادخر واربح النقاط بطريقة ممتعة
+            <Gamepad2 className="h-10 w-10 mx-auto mb-2" />
+            <h1 className="text-lg font-bold mb-1">ألعاب الادخار المرحة!</h1>
+            <p className="text-sm opacity-90">
+              تعلم وادخر واربح النقاط
             </p>
           </div>
         </CardContent>
@@ -199,14 +199,14 @@ export default function ChildrenGames() {
               className="cursor-pointer hover:scale-105 transition-transform border-2 hover:border-purple-300"
               onClick={() => startGame(game.id)}
             >
-              <CardContent className="p-6">
-                <div className="text-center space-y-4">
-                  <div className={`w-16 h-16 mx-auto ${game.color} rounded-full flex items-center justify-center text-3xl`}>
+              <CardContent className="p-3">
+                <div className="text-center space-y-2">
+                  <div className={`w-12 h-12 mx-auto ${game.color} rounded-full flex items-center justify-center text-lg`}>
                     {game.icon}
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold mb-2">{game.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-400 mb-3">
+                    <h3 className="text-base font-bold mb-1">{game.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-400 mb-2 text-sm">
                       {game.description}
                     </p>
                   </div>
@@ -217,8 +217,8 @@ export default function ChildrenGames() {
                       <span className="text-sm">+{game.pointsReward} نقطة</span>
                     </div>
                   </div>
-                  <Button className="w-full bg-purple-500 hover:bg-purple-600">
-                    <Play className="h-4 w-4 ml-2" />
+                  <Button size="sm" className="w-full bg-purple-500 hover:bg-purple-600">
+                    <Play className="h-3 w-3 ml-1" />
                     ابدأ اللعبة
                   </Button>
                 </div>
@@ -233,10 +233,10 @@ export default function ChildrenGames() {
         <div className="space-y-4">
           {/* Game Header */}
           <Card>
-            <CardContent className="p-4">
+            <CardContent className="p-2">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="text-2xl">
+                <div className="flex items-center gap-2">
+                  <div className="text-lg">
                     {games.find(g => g.id === selectedGame)?.icon}
                   </div>
                   <div>
@@ -294,13 +294,13 @@ export default function ChildrenGames() {
                   ))}
                   
                   <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
-                    <div className="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-2xl cursor-move">
+                    <div className="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-lg cursor-move">
                       🧺
                     </div>
                   </div>
                 </div>
                 <div className="mt-4 text-center">
-                  <p className="text-lg font-semibold">
+                  <p className="text-sm font-semibold">
                     اصطدت {caughtCoins} عملة! استمر في الاصطياد!
                   </p>
                 </div>
@@ -311,10 +311,10 @@ export default function ChildrenGames() {
           {/* Savings Challenge Game */}
           {selectedGame === 'savings-challenge' && (
             <Card>
-              <CardContent className="p-6">
-                <div className="space-y-4">
+              <CardContent className="p-3">
+                <div className="space-y-3">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-green-600 mb-2">
+                    <div className="text-base font-bold text-green-600 mb-1">
                       <span className="flex items-center gap-1">وفرت: {currentSavings} <RiyalSymbol size="sm" /></span>
                     </div>
                     <Progress value={(currentSavings / savingsGoal) * 100} className="h-4" />
@@ -350,7 +350,7 @@ export default function ChildrenGames() {
             <Card className="border-4 border-yellow-400 bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20">
               <CardContent className="p-6 text-center">
                 <Trophy className="h-16 w-16 mx-auto mb-4 text-yellow-500" />
-                <h3 className="text-2xl font-bold text-yellow-700 dark:text-yellow-300 mb-2">
+                <h3 className="text-lg font-bold text-yellow-700 dark:text-yellow-300 mb-1">
                   مبروك! 🎉
                 </h3>
                 <p className="text-lg mb-4">

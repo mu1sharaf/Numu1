@@ -190,31 +190,31 @@ export default function ChildrenPiggyBank() {
       
       <div className="container mx-auto p-4 space-y-6">
       {/* Header */}
-      <Card className="bg-gradient-to-r from-pink-400 via-purple-500 to-blue-500 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white transition-all duration-1000 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-2xl">
-        <CardContent className="p-6">
+      <Card className="bg-gradient-to-r from-pink-400 via-purple-500 to-blue-500 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white transition-all duration-500 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg">
+        <CardContent className="p-3">
           <div className="text-center">
-            <PiggyBank className="h-20 w-20 mx-auto mb-4 animate-bounce" />
-            <h1 className="text-3xl font-bold mb-2">حصالتي الذكية</h1>
-            <p className="text-lg opacity-90 flex items-center justify-center gap-2">كل <RiyalSymbol size="sm" /> مهم لتحقيق أحلامك!</p>
+            <PiggyBank className="h-12 w-12 mx-auto mb-2 animate-bounce" />
+            <h1 className="text-lg font-bold mb-1">حصالتي الذكية</h1>
+            <p className="text-sm opacity-90 flex items-center justify-center gap-1">كل <RiyalSymbol size="sm" /> مهم!</p>
           </div>
         </CardContent>
       </Card>
 
       {/* Balance Display */}
-      <Card className="bg-gradient-to-r from-yellow-300 to-orange-400 dark:from-orange-600 dark:to-yellow-700 border-0 text-white transition-all duration-1000 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-2xl">
-        <CardContent className="p-8">
+      <Card className="bg-gradient-to-r from-yellow-300 to-orange-400 dark:from-orange-600 dark:to-yellow-700 border-0 text-white transition-all duration-500 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg">
+        <CardContent className="p-4">
           <div className="text-center">
-            <Coins className="h-16 w-16 mx-auto mb-4" />
-            <div className="text-5xl font-bold mb-2">
+            <Coins className="h-10 w-10 mx-auto mb-2" />
+            <div className="text-2xl font-bold mb-1">
               {savingsData.balance.toFixed(2)}
             </div>
-            <div className="text-xl opacity-90 mb-4 flex items-center justify-center gap-2"><RiyalSymbol size="sm" /> في حصالتي</div>
+            <div className="text-sm opacity-90 mb-2 flex items-center justify-center gap-1"><RiyalSymbol size="sm" /> في حصالتي</div>
             
             {savingsData.streak > 0 && (
-              <div className="flex items-center justify-center gap-2">
-                <Star className="h-5 w-5 text-yellow-200" />
-                <span className="text-lg">{savingsData.streak} يوم توفير متتالي!</span>
-                <Star className="h-5 w-5 text-yellow-200" />
+              <div className="flex items-center justify-center gap-1">
+                <Star className="h-4 w-4 text-yellow-200" />
+                <span className="text-sm">{savingsData.streak} يوم متتالي!</span>
+                <Star className="h-4 w-4 text-yellow-200" />
               </div>
             )}
           </div>
@@ -224,18 +224,18 @@ export default function ChildrenPiggyBank() {
       {/* Stats Cards */}
       <div className="grid grid-cols-2 gap-4">
         <Card className="bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800">
-          <CardContent className="p-4 text-center">
-            <TrendingUp className="h-8 w-8 mx-auto mb-2 text-green-600" />
-            <div className="text-2xl font-bold text-green-600">{savingsData.todaySavings}</div>
-            <div className="text-sm text-green-700 dark:text-green-300">وفرت اليوم</div>
+          <CardContent className="p-2 text-center">
+            <TrendingUp className="h-6 w-6 mx-auto mb-1 text-green-600" />
+            <div className="text-base font-bold text-green-600">{savingsData.todaySavings}</div>
+            <div className="text-xs text-green-700 dark:text-green-300">اليوم</div>
           </CardContent>
         </Card>
 
         <Card className="bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800">
-          <CardContent className="p-4 text-center">
-            <Sparkles className="h-8 w-8 mx-auto mb-2 text-blue-600" />
-            <div className="text-2xl font-bold text-blue-600">{savingsData.weekSavings}</div>
-            <div className="text-sm text-blue-700 dark:text-blue-300">هذا الأسبوع</div>
+          <CardContent className="p-2 text-center">
+            <Sparkles className="h-6 w-6 mx-auto mb-1 text-blue-600" />
+            <div className="text-base font-bold text-blue-600">{savingsData.weekSavings}</div>
+            <div className="text-xs text-blue-700 dark:text-blue-300">الأسبوع</div>
           </CardContent>
         </Card>
       </div>
@@ -243,7 +243,7 @@ export default function ChildrenPiggyBank() {
       {/* Amount Input */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-center text-xl">كم تريد أن تضيف أو تصرف؟</CardTitle>
+          <CardTitle className="text-center text-base">كم تريد أن تضيف أو تصرف؟</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Quick Amount Buttons */}
@@ -256,7 +256,7 @@ export default function ChildrenPiggyBank() {
                   setSelectedAmount(quickAmount);
                   setAmount(quickAmount.toString());
                 }}
-                className={`h-12 text-lg font-bold ${
+                className={`h-8 text-sm font-bold ${
                   selectedAmount === quickAmount 
                     ? 'bg-purple-500 hover:bg-purple-600' 
                     : 'border-purple-300 text-purple-600 hover:bg-purple-50'
@@ -278,7 +278,7 @@ export default function ChildrenPiggyBank() {
                 setAmount(e.target.value);
                 setSelectedAmount(null);
               }}
-              className="text-lg h-12 text-center"
+              className="text-sm h-8 text-center"
             />
           </div>
         </CardContent>
@@ -287,31 +287,31 @@ export default function ChildrenPiggyBank() {
       {/* Action Buttons */}
       <div className="grid grid-cols-2 gap-4">
         <Button 
-          size="lg" 
+          size="sm" 
           onClick={handleAddMoney}
           disabled={(!amount && !selectedAmount) || addMoneyMutation.isPending}
-          className="h-16 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-bold text-lg"
+          className="h-10 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-bold text-sm"
         >
-          <Plus className="h-6 w-6 ml-2" />
+          <Plus className="h-4 w-4 ml-1" />
           أضف للحصالة
         </Button>
         <Button 
-          size="lg" 
+          size="sm" 
           variant="destructive"
           onClick={handleSpendMoney}
           disabled={(!amount && !selectedAmount) || spendMoneyMutation.isPending}
-          className="h-16 bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white font-bold text-lg"
+          className="h-10 bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white font-bold text-sm"
         >
-          <Minus className="h-6 w-6 ml-2" />
+          <Minus className="h-4 w-4 ml-1" />
           اصرف من الحصالة
         </Button>
       </div>
 
       {/* Motivation Section */}
       <Card className="bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 border-purple-200 dark:border-purple-800">
-        <CardContent className="p-6 text-center">
-          <Heart className="h-12 w-12 mx-auto mb-4 text-purple-500" />
-          <h3 className="text-xl font-bold text-purple-700 dark:text-purple-300 mb-2">
+        <CardContent className="p-3 text-center">
+          <Heart className="h-8 w-8 mx-auto mb-2 text-purple-500" />
+          <h3 className="text-base font-bold text-purple-700 dark:text-purple-300 mb-1">
             أحسنت!
           </h3>
           <p className="text-purple-600 dark:text-purple-400 mb-4">

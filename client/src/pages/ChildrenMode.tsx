@@ -188,7 +188,7 @@ export default function ChildrenMode() {
                 </p>
               </div>
               <div className="text-right">
-                <div className="text-xl font-bold">{childData.points} نقطة</div>
+                <div className="text-base font-bold">{childData.points} نقطة</div>
                 <div className="text-xs opacity-90">{childData.streak} يوم متتالي</div>
               </div>
             </div>
@@ -197,11 +197,11 @@ export default function ChildrenMode() {
 
         {/* Balance Card - مصغر */}
         <Card className="bg-gradient-to-r from-green-400 to-blue-500 dark:from-emerald-600 dark:to-teal-700 border-0 text-white transition-all duration-1000 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-2xl">
-          <CardContent className="p-3">
+          <CardContent className="p-2">
             <div className="text-center">
-              <Coins className="h-8 w-8 mx-auto mb-2" />
-              <div className="text-2xl font-bold mb-1 flex items-center justify-center gap-2">
-                {childData.balance.toFixed(2)} <RiyalSymbol size="md" />
+              <Coins className="h-6 w-6 mx-auto mb-2" />
+              <div className="text-lg font-bold mb-1 flex items-center justify-center gap-2">
+                {childData.balance.toFixed(2)} <RiyalSymbol size="sm" />
               </div>
               <p className="text-sm opacity-90">رصيدي الحالي</p>
             </div>
@@ -210,7 +210,7 @@ export default function ChildrenMode() {
 
         {/* Kids Bank Card */}
         <Card className="bg-gradient-to-br from-pink-400 via-purple-400 to-blue-400 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white overflow-hidden relative transition-all duration-1000 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-2xl">
-          <CardContent className="p-4">
+          <CardContent className="p-2">
             <div className="flex justify-between items-start mb-3">
               <div>
                 <p className="text-sm font-medium opacity-90">بطاقة الأطفال</p>
@@ -322,7 +322,7 @@ export default function ChildrenMode() {
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <div className="text-2xl">{goal.icon || "🎁"}</div>
+                          <div className="text-lg">{goal.icon || "🎁"}</div>
                           <div>
                             <div className="font-bold text-sm">{goal.title}</div>
                             <div className="text-xs text-gray-600 dark:text-gray-400">
@@ -403,19 +403,19 @@ export default function ChildrenMode() {
         {/* Action Buttons */}
         <div className="grid grid-cols-2 gap-3">
           <Button 
-            size="lg"
+            size="sm"
             onClick={() => window.location.href = '/children/piggy-bank'}
-            className="h-14 bg-gradient-to-r from-purple-500 to-pink-500 dark:from-purple-600 dark:to-pink-600 hover:from-purple-600 hover:to-pink-600 dark:hover:from-purple-700 dark:hover:to-pink-700 text-white font-bold text-sm transition-all duration-500 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-xl"
+            className="h-10 bg-gradient-to-r from-purple-500 to-pink-500 dark:from-purple-600 dark:to-pink-600 hover:from-purple-600 hover:to-pink-600 dark:hover:from-purple-700 dark:hover:to-pink-700 text-white font-bold text-sm transition-all duration-300 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg"
           >
-            <PiggyBank className="h-5 w-5 ml-2 transition-transform duration-300 hover:animate-bounce" />
+            <PiggyBank className="h-4 w-4 ml-2 transition-transform duration-300 hover:animate-bounce" />
             أضف لحصالتي
           </Button>
           <Button 
-            size="lg"
+            size="sm"
             onClick={() => window.location.href = '/children/calculator'}
-            className="h-14 bg-gradient-to-r from-indigo-500 to-blue-500 dark:from-indigo-600 dark:to-blue-600 hover:from-indigo-600 hover:to-blue-600 dark:hover:from-indigo-700 dark:hover:to-blue-700 text-white font-bold text-sm transition-all duration-500 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-xl"
+            className="h-10 bg-gradient-to-r from-indigo-500 to-blue-500 dark:from-indigo-600 dark:to-blue-600 hover:from-indigo-600 hover:to-blue-600 dark:hover:from-indigo-700 dark:hover:to-blue-700 text-white font-bold text-sm transition-all duration-300 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg"
           >
-            <Calculator className="h-5 w-5 ml-2 transition-transform duration-300 hover:animate-bounce" />
+            <Calculator className="h-4 w-4 ml-2 transition-transform duration-300 hover:animate-bounce" />
             حاسبة الادخار
           </Button>
         </div>
@@ -431,7 +431,7 @@ export default function ChildrenMode() {
                   <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center">
                     <Lock className="h-8 w-8 text-orange-600" />
                   </div>
-                  <h2 className="text-xl font-bold text-gray-900">وضع الوالدين</h2>
+                  <h2 className="text-lg font-bold text-gray-900">وضع الوالدين</h2>
                   <p className="text-gray-600 dark:text-gray-400 text-sm">
                     أدخل كلمة المرور للانتقال إلى وضع البالغين
                   </p>
