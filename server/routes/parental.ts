@@ -146,4 +146,44 @@ export function registerParentalRoutes(app: Express) {
       res.status(500).json({ message: "فشل في جلب تقارير الطفل" });
     }
   });
+
+  // الحصول على التقرير الأسبوعي لطفل معين
+  app.get("/api/parental/weekly-report/:childId", isAuthenticated, async (req: any, res) => {
+    try {
+      const parentId = req.user.claims.sub;
+      const { childId } = req.params;
+      
+      // التحقق من أن الطفل ينتمي للوالد
+      const child = await storage.getUser(childId);
+      if (!child || child.parentId !== parentId) {
+        return res.status(403).json({ message: "غير مصرح لك بالوصول لهذا الحساب" });
+      }
+
+      const weeklyReport = await storage.generateChildWeeklyReport(childId);
+      res.json(weeklyReport);
+    } catch (error) {
+      console.error("Error generating weekly report:", error);
+      res.status(500).json({ message: "فشل في إنشاء التقرير الأسبوعي" });
+    }
+  });
+
+  // الحصول على التقرير الشهري لطفل معين
+  app.get("/api/parental/monthly-report/:childId", isAuthenticated, async (req: any, res) => {
+    try {
+      const parentId = req.user.claims.sub;
+      const { childId } = req.params;
+      
+      // التحقق من أن الطفل ينتمي للوالد
+      const child = await storage.getUser(childId);
+      if (!child || child.parentId !== parentId) {
+        return res.status(403).json({ message: "غير مصرح لك بالوصول لهذا الحساب" });
+      }
+
+      const monthlyReport = await storage.generateChildMonthlyReport(childId);
+      res.json(monthlyReport);
+    } catch (error) {
+      console.error("Error generating monthly report:", error);
+      res.status(500).json({ message: "فشل في إنشاء التقرير الشهري" });
+    }
+  });
 }

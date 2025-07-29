@@ -76,6 +76,22 @@ export interface IStorage {
   createAiInsight(insight: InsertAiInsight): Promise<AiInsight>;
   getAiInsightsByUser(userId: string, limit?: number): Promise<AiInsight[]>;
   markInsightAsRead(id: string): Promise<AiInsight>;
+  
+  // Parental Control operations
+  createParentalControls(controls: InsertParentalControls): Promise<ParentalControls>;
+  getParentalControlsByChild(childId: string): Promise<ParentalControls | undefined>;
+  updateParentalControls(childId: string, updates: Partial<ParentalControls>): Promise<ParentalControls>;
+  
+  // Parental Report operations
+  createParentalReport(report: InsertParentalReport): Promise<ParentalReport>;
+  getParentalReportsByParent(parentId: string, limit?: number): Promise<ParentalReport[]>;
+  getParentalReportsByChild(childId: string, limit?: number): Promise<ParentalReport[]>;
+  generateChildWeeklyReport(childId: string): Promise<any>;
+  generateChildMonthlyReport(childId: string): Promise<any>;
+  
+  // Child user operations
+  getChildrenByParent(parentId: string): Promise<User[]>;
+  createChildUser(childData: any): Promise<User>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -131,6 +147,120 @@ export class DatabaseStorage implements IStorage {
       .where(eq(parentalReports.childId, childId))
       .orderBy(desc(parentalReports.createdAt))
       .limit(limit);
+  }
+
+  async generateChildWeeklyReport(childId: string): Promise<any> {
+    const startOfWeek = new Date();
+    startOfWeek.setDate(startOfWeek.getDate() - 7);
+    
+    // Get child's transactions for the week
+    const weeklyTransactions = await db
+      .select()
+      .from(transactions)
+      .where(and(
+        eq(transactions.userId, childId),
+        gte(transactions.createdAt, startOfWeek)
+      ));
+
+    const totalIncome = weeklyTransactions
+      .filter(t => t.type === 'income')
+      .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+
+    const totalExpenses = weeklyTransactions
+      .filter(t => t.type === 'expense')
+      .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+
+    const totalSavings = totalIncome - totalExpenses;
+
+    // Get goals achieved this week
+    const goalsAchieved = await db
+      .select()
+      .from(savingsGoals)
+      .where(and(
+        eq(savingsGoals.userId, childId),
+        eq(savingsGoals.isCompleted, true),
+        gte(savingsGoals.updatedAt, startOfWeek)
+      ));
+
+    // Get spending by category
+    const spendingByCategory = await this.getSpendingByCategory(childId, startOfWeek, new Date(), 'child');
+
+    return {
+      period: 'الأسبوع الماضي',
+      totalIncome,
+      totalExpenses,
+      totalSavings,
+      savingsRate: totalIncome > 0 ? (totalSavings / totalIncome) * 100 : 0,
+      goalsAchieved: goalsAchieved.length,
+      spendingByCategory,
+      transactionCount: weeklyTransactions.length
+    };
+  }
+
+  async generateChildMonthlyReport(childId: string): Promise<any> {
+    const startOfMonth = new Date();
+    startOfMonth.setDate(1);
+    startOfMonth.setMonth(startOfMonth.getMonth() - 1);
+    
+    const endOfMonth = new Date(startOfMonth);
+    endOfMonth.setMonth(endOfMonth.getMonth() + 1);
+    endOfMonth.setDate(0);
+    
+    // Get child's transactions for the month
+    const monthlyTransactions = await db
+      .select()
+      .from(transactions)
+      .where(and(
+        eq(transactions.userId, childId),
+        gte(transactions.createdAt, startOfMonth),
+        lte(transactions.createdAt, endOfMonth)
+      ));
+
+    const totalIncome = monthlyTransactions
+      .filter(t => t.type === 'income')
+      .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+
+    const totalExpenses = monthlyTransactions
+      .filter(t => t.type === 'expense')
+      .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+
+    const totalSavings = totalIncome - totalExpenses;
+
+    // Get goals completed this month
+    const goalsCompleted = await db
+      .select()
+      .from(savingsGoals)
+      .where(and(
+        eq(savingsGoals.userId, childId),
+        eq(savingsGoals.isCompleted, true),
+        gte(savingsGoals.updatedAt, startOfMonth),
+        lte(savingsGoals.updatedAt, endOfMonth)
+      ));
+
+    // Get achievements unlocked this month
+    const achievements = await db
+      .select()
+      .from(userAchievements)
+      .where(and(
+        eq(userAchievements.userId, childId),
+        gte(userAchievements.unlockedAt, startOfMonth),
+        lte(userAchievements.unlockedAt, endOfMonth)
+      ));
+
+    // Get spending by category
+    const spendingByCategory = await this.getSpendingByCategory(childId, startOfMonth, endOfMonth, 'child');
+
+    return {
+      period: startOfMonth.toLocaleDateString('ar-SA', { month: 'long', year: 'numeric' }),
+      totalIncome,
+      totalExpenses,
+      totalSavings,
+      savingsRate: totalIncome > 0 ? (totalSavings / totalIncome) * 100 : 0,
+      goalsCompleted: goalsCompleted.length,
+      achievementsUnlocked: achievements.length,
+      spendingByCategory,
+      transactionCount: monthlyTransactions.length
+    };
   }
 
   // AI Training Data operations

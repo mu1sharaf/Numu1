@@ -318,3 +318,14 @@ export type Achievement = typeof achievements.$inferSelect;
 export type UserAchievement = typeof userAchievements.$inferSelect;
 export type AiInsight = typeof aiInsights.$inferSelect;
 export type InsertAiInsight = z.infer<typeof insertAiInsightSchema>;
+
+export const insertParentalReportSchema = createInsertSchema(parentalReports).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertParentalControlsSchema = createInsertSchema(parentalControls).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});

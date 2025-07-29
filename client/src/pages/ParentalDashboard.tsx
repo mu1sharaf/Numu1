@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, Settings, FileText, Plus, Eye, Shield, Bot, ArrowUpRight, LineChart, BarChart3, TrendingUp } from "lucide-react";
+import { Users, Settings, FileText, Plus, Eye, Shield, Bot, ArrowUpRight, LineChart, BarChart3, TrendingUp, ExternalLink } from "lucide-react";
 import Layout from "@/components/Layout";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import RiyalSymbol from "@/components/RiyalSymbol";
@@ -30,12 +31,13 @@ interface ParentalReport {
 
 export default function ParentalDashboard() {
   const [selectedChild, setSelectedChild] = useState<string | null>(null);
+  const [, setLocation] = useLocation();
 
-  const { data: children = [], isLoading: childrenLoading } = useQuery({
+  const { data: children = [], isLoading: childrenLoading } = useQuery<Child[]>({
     queryKey: ["/api/parental/children"],
   });
 
-  const { data: reports = [], isLoading: reportsLoading } = useQuery({
+  const { data: reports = [], isLoading: reportsLoading } = useQuery<ParentalReport[]>({
     queryKey: ["/api/parental/reports"],
   });
 
@@ -81,13 +83,23 @@ export default function ParentalDashboard() {
             <h1 className="text-3xl font-bold text-[hsl(30,20%,25%)] mb-2">لوحة الرقابة الأبوية</h1>
             <p className="text-[hsl(25,40%,40%)]">إدارة حسابات الأطفال ومراقبة نشاطهم المالي</p>
           </div>
-          <Button
-            onClick={handleCreateChild}
-            className="bg-gradient-to-r from-[hsl(30,20%,25%)] to-[hsl(25,40%,40%)] text-[hsl(45,30%,92%)]"
-          >
-            <Plus className="w-4 h-4 ml-2" />
-            إضافة طفل جديد
-          </Button>
+          <div className="flex gap-3">
+            <Button
+              onClick={() => setLocation('/parental-reports')}
+              variant="outline"
+              className="border-[hsl(25,40%,40%)] text-[hsl(30,20%,25%)] hover:bg-[hsl(45,25%,85%)]"
+            >
+              <BarChart3 className="w-4 h-4 ml-2" />
+              التقارير المفصلة
+            </Button>
+            <Button
+              onClick={handleCreateChild}
+              className="bg-gradient-to-r from-[hsl(30,20%,25%)] to-[hsl(25,40%,40%)] text-[hsl(45,30%,92%)]"
+            >
+              <Plus className="w-4 h-4 ml-2" />
+              إضافة طفل جديد
+            </Button>
+          </div>
         </div>
 
         <Tabs defaultValue="children" className="space-y-6">

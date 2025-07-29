@@ -29,6 +29,7 @@ import Reports from "@/pages/Reports";
 import ChildLinking from "@/pages/ChildLinking";
 import WalletType from "@/pages/WalletType";
 import ParentalDashboard from "@/pages/ParentalDashboard";
+import ParentalReports from "@/pages/ParentalReports";
 import DigitalAwareness from "@/pages/DigitalAwareness";
 
 function Router() {
@@ -107,6 +108,7 @@ function Router() {
           </Route>
           <Route path="/profile" component={Profile} />
           <Route path="/parental" component={ParentalDashboard} />
+          <Route path="/parental-reports" component={ParentalReports} />
         </>
       )}
       <Route component={NotFound} />
