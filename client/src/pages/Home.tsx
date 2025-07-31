@@ -212,10 +212,10 @@ export default function Home() {
                     <Baby className="w-7 h-7 text-white" />
                   </div>
                   <div className="text-center">
-                    <div className="font-medium text-sm mb-2">{t("home.childWallet")}</div>
+                    <div className="font-medium text-sm mb-2">محفظة أحمد</div>
                     <div className="flex items-center justify-center gap-2 text-2xl font-bold opacity-95">
                       <RiyalSymbol size="lg" color="white" className="opacity-85" />
-                      <span className="tracking-tight">500</span>
+                      <span className="tracking-tight">200</span>
                     </div>
                   </div>
                 </div>

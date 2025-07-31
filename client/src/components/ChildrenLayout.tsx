@@ -62,18 +62,18 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       activeBg: "linear-gradient(135deg, #7D5A7C 0%, #8B6A8A 100%)"
     },
     { 
-      path: "/children/calculator", 
-      icon: Calculator, 
-      label: "الحاسبة", 
+      path: "/children/goals", 
+      icon: Target, 
+      label: "أهدافي", 
       color: "#3E3E3E",
       bgColor: "linear-gradient(135deg, #F9F6F2 0%, #FFFFFF 100%)",
       activeColor: "#7D5A7C",
       activeBg: "linear-gradient(135deg, #7D5A7C 0%, #8B6A8A 100%)"
     },
     { 
-      path: "/children/goals", 
-      icon: Target, 
-      label: "أهدافي", 
+      path: "/children/profile", 
+      icon: User, 
+      label: "الملف", 
       color: "#3E3E3E",
       bgColor: "linear-gradient(135deg, #F9F6F2 0%, #FFFFFF 100%)",
       activeColor: "#7D5A7C",
@@ -111,7 +111,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           <h1 className="text-lg font-bold text-gray-800 dark:text-gray-200" style={{ 
             textShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
             fontFamily: 'Tajawal, sans-serif'
-          }}>محفظة الأطفال</h1>
+          }}>محفظة أحمد</h1>
 
           {/* Right side - Parent mode button */}
           <Button

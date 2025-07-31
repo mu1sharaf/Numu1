@@ -23,6 +23,7 @@ import ChildrenGames from "@/pages/ChildrenGames";
 import ChildrenStories from "@/pages/ChildrenStories";
 import ChildrenSecurityGame from "@/pages/ChildrenSecurityGame";
 import ChildrenSavingsCalculator from "@/pages/ChildrenSavingsCalculator";
+import ChildrenProfile from "@/pages/ChildrenProfile";
 import ChildrenLayout from "@/components/ChildrenLayout";
 import Login from "@/pages/Login";
 import Registration from "@/pages/Registration";
@@ -71,9 +72,9 @@ function Router() {
           <ChildrenStories />
         </ChildrenLayout>
       )} />
-      <Route path="/children/calculator" component={() => (
+      <Route path="/children/profile" component={() => (
         <ChildrenLayout>
-          <ChildrenSavingsCalculator />
+          <ChildrenProfile />
         </ChildrenLayout>
       )} />
       <Route path="/children/security-game" component={() => (
