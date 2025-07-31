@@ -146,10 +146,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return num.toLocaleString('en-US');
   };
 
-  // Format currency - Always use English numbers with Riyal symbol
+  // Format currency - Always use English numbers with new Riyal symbol component
   const formatCurrency = (amount: number): string => {
     const formattedNumber = formatNumber(amount);
-    return `${formattedNumber} ر.س`;
+    return formattedNumber; // Just return the number, symbol will be added separately via RiyalSymbol component
   };
 
   return (

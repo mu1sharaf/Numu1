@@ -145,9 +145,12 @@ export default function Home() {
                   {t("walletType.adult")}
                 </div>
               </div>
-              <p className="text-4xl font-bold mb-3" dir="ltr" style={{ textAlign: 'left' }}>
-                {formatCurrency(parseFloat(balance || "1500"))}
-              </p>
+              <div className="flex items-center gap-2 mb-3" dir="ltr" style={{ justifyContent: 'flex-start' }}>
+                <span className="text-4xl font-bold">
+                  {formatCurrency(parseFloat(balance || "1500"))}
+                </span>
+                <RiyalSymbol size="lg" />
+              </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
                   <div className="w-2 h-2 bg-[hsl(142,76%,46%)] rounded-full ml-2"></div>
@@ -213,7 +216,7 @@ export default function Home() {
                   <div className="text-center">
                     <div className="font-medium text-sm">{t("home.childWallet")}</div>
                     <div className="text-xs opacity-80 flex items-center justify-center gap-1">
-                      {formatCurrency(150)}
+                      {formatCurrency(150)} <RiyalSymbol size="sm" />
                     </div>
                   </div>
                 </div>

@@ -5,14 +5,14 @@
  * @param size - Optional size parameter (for backward compatibility, currently unused)
  */
 export function formatCurrencyWithSymbol(amount: number, size?: string): string {
-  // Format the number with Arabic locale
-  const formattedNumber = new Intl.NumberFormat('ar-SA', {
+  // Format the number with English locale (Western numerals)
+  const formattedNumber = new Intl.NumberFormat('en-US', {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(amount);
   
-  // Return with SAR symbol
-  return `${formattedNumber} ر.س`;
+  // Return just the number - symbol will be added separately via RiyalSymbol component
+  return formattedNumber;
 }
 
 /**
@@ -20,7 +20,7 @@ export function formatCurrencyWithSymbol(amount: number, size?: string): string 
  * for use with the RiyalSymbol component
  */
 export function formatCurrencyAmount(amount: number): string {
-  return new Intl.NumberFormat('ar-SA', {
+  return new Intl.NumberFormat('en-US', {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(amount);

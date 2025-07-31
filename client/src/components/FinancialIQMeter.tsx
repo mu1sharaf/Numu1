@@ -86,7 +86,7 @@ export default function FinancialIQMeter({ data }: FinancialIQMeterProps) {
           {/* Content */}
           <div className="flex-1">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-bold text-purple-800 dark:text-purple-200">
+              <h3 className="text-sm font-bold dark:text-purple-200 text-[#22242e]">
                 ذكاءك المالي
               </h3>
               <div className="text-lg font-bold dark:text-orange-400 text-[#2a2c37]">
