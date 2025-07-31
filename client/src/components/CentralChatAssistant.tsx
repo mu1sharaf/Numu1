@@ -69,15 +69,12 @@ export default function CentralChatAssistant({ isChildMode = false }: CentralCha
   return (
     <div className="relative mx-auto w-fit z-50">
       <div 
-        className={`${buttonStyle} text-white rounded-full px-6 py-3 cursor-pointer transition-all duration-300 shadow-2xl flex items-center gap-2 hover:scale-105 active:scale-95 ${
-          isAssistantOpen ? 'opacity-90 scale-105' : ''
-        }`}
+        className="bg-gradient-to-r from-[#F5E6D3] to-[#D4AF37] hover:from-[#E5D3B3] hover:to-[#B8941F] text-white rounded-full px-6 py-3 cursor-pointer transition-all duration-300 shadow-2xl flex items-center gap-2 hover:scale-105 active:scale-95 mt-[-20px] mb-[-20px]"
         onClick={() => setIsAssistantOpen(!isAssistantOpen)}
       >
         <Bot className="h-5 w-5" />
         <span className="text-sm font-medium">{isChildMode ? 'مساعد 🤖' : 'المساعد المالي'}</span>
       </div>
-      
       {isAssistantOpen && (
         <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 w-80 max-w-[90vw] bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 p-4">
           <div className="flex items-center justify-between mb-3">
