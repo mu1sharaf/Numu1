@@ -43,28 +43,7 @@ import CentralChatAssistant from "@/components/CentralChatAssistant";
 import RiyalSymbol from "@/components/RiyalSymbol";
 import LanguageToggle from "@/components/LanguageToggle";
 
-// Language Toggle Button Component matching notification button style
-function LanguageToggleButton() {
-  const [isArabic, setIsArabic] = useState(true);
 
-  const toggleLanguage = () => {
-    setIsArabic(!isArabic);
-    document.documentElement.dir = !isArabic ? 'rtl' : 'ltr';
-    document.documentElement.lang = !isArabic ? 'ar' : 'en';
-    localStorage.setItem('language', !isArabic ? 'ar' : 'en');
-  };
-
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={toggleLanguage}
-      className="w-11 h-11 bg-white/15 backdrop-blur-sm rounded-xl text-white hover:bg-white/25 transition-all duration-200"
-    >
-      <Languages className="w-5 h-5" />
-    </Button>
-  );
-}
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
@@ -107,10 +86,10 @@ export default function Home() {
     <Layout>
       <LanguageToggle />
       <div style={{ background: '#FFFFFF', minHeight: '100vh' }}>
-      {/* Header - Dark Cyan Theme */}
+      {/* Header - Clean Professional Dark Cyan */}
       <header className="text-white p-6 rounded-b-3xl relative overflow-hidden" style={{
-        background: 'linear-gradient(135deg, #00B5A5 0%, #008B80 50%, #1B263B 100%)',
-        boxShadow: '0 8px 32px rgba(0, 181, 165, 0.3)'
+        background: '#00B5A5',
+        boxShadow: '0 4px 20px rgba(0, 181, 165, 0.2)'
       }}>
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-5 bg-[#CBBD93] text-[#FFF5B8]">
@@ -139,7 +118,6 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center space-x-2 space-x-reverse">
-              <LanguageToggleButton />
               <Button
                 variant="ghost"
                 size="icon"
@@ -163,7 +141,7 @@ export default function Home() {
                   محفظة البالغين
                 </div>
               </div>
-              <p className="text-4xl font-bold mb-3">
+              <p className="text-4xl font-bold mb-3" dir="ltr" style={{ textAlign: 'left' }}>
                 {formatCurrencyWithSymbol(parseFloat(balance || "1500"), "lg")}
               </p>
               <div className="flex items-center justify-between">
@@ -214,7 +192,7 @@ export default function Home() {
           <div className="mt-6">
             <div className="text-center mb-4">
               <h3 className="text-white text-lg font-semibold mb-2">محافظ الأطفال</h3>
-              <p className="text-white/80 text-sm">إدارة محافظ أطفالك بسهولة</p>
+              <p className="text-white/80 text-sm">إدارة محفظة الأطفال المشتركة</p>
             </div>
             
             <div className="grid grid-cols-2 gap-3 mb-4">
@@ -270,8 +248,8 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Main Content with Enhanced Design */}
-      <div className="p-6 space-y-6">
+      {/* Main Content with Clean White Background */}
+      <div className="p-6 space-y-6" style={{ background: '#FFFFFF' }}>
         {/* AI Insights with Modern Card Design */}
         {aiInsights.length > 0 && (
           <Card className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/30 dark:to-purple-900/30 border-0 shadow-2xl rounded-3xl overflow-hidden">

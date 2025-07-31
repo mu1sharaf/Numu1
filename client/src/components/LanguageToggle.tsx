@@ -12,9 +12,15 @@ export default function LanguageToggle() {
   }, [isArabic]);
 
   const toggleLanguage = () => {
-    setIsArabic(!isArabic);
+    const newLang = !isArabic;
+    setIsArabic(newLang);
     // Store preference in localStorage
-    localStorage.setItem('language', !isArabic ? 'ar' : 'en');
+    localStorage.setItem('language', newLang ? 'ar' : 'en');
+    // Apply immediately
+    document.documentElement.dir = newLang ? 'rtl' : 'ltr';
+    document.documentElement.lang = newLang ? 'ar' : 'en';
+    // Force page refresh for complete language change
+    window.location.reload();
   };
 
   return (
@@ -22,14 +28,13 @@ export default function LanguageToggle() {
       variant="ghost"
       size="sm"
       onClick={toggleLanguage}
-      className="fixed top-4 left-4 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg border border-green-200 dark:border-green-700 hover:bg-green-50 dark:hover:bg-green-900/50 transition-all duration-200"
+      className="fixed top-4 right-4 z-50 bg-white/90 backdrop-blur-lg border-0 hover:bg-white transition-all duration-200 shadow-lg"
       style={{ 
-        background: 'linear-gradient(135deg, #FFFFFF 0%, #F7FAF5 100%)',
-        borderColor: '#D9E6CE',
-        color: '#4F6441'
+        background: '#FFFFFF',
+        color: '#00B5A5'
       }}
     >
-      <Languages className="h-4 w-4 mr-2" style={{ color: '#6E8A5F' }} />
+      <Languages className="h-4 w-4 mr-2" style={{ color: '#00B5A5' }} />
       <span className="text-sm font-medium">
         {isArabic ? 'EN' : 'عربي'}
       </span>
