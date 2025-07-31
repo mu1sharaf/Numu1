@@ -49,7 +49,7 @@ export default function SavingsCalculator() {
       <div className="p-6 space-y-6">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-r from-[hsl(48,35%,90%)] to-[hsl(30,45%,85%)] rounded-2xl flex items-center justify-center">
+          <div className="w-20 h-20 mx-auto mb-4 from-[hsl(48,35%,90%)] to-[hsl(30,45%,85%)] rounded-2xl flex items-center justify-center bg-[#fcffff00]">
             <Calculator className="w-10 h-10 text-[hsl(30,20%,25%)]" />
           </div>
           <h1 className="text-3xl font-bold text-[hsl(30,20%,25%)] mb-2">حاسبة الادخار الذكية</h1>
