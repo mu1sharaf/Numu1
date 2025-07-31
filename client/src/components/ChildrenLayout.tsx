@@ -1,17 +1,11 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
+
 
 import { 
-  User,
   Sun,
   Moon,
-  Lock,
-  Eye,
-  EyeOff,
   Home,
   Wallet,
   BookOpen,
@@ -27,10 +21,7 @@ interface ChildrenLayoutProps {
 export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
   const [location, setLocation] = useLocation();
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [showParentMode, setShowParentMode] = useState(false);
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [passwordError, setPasswordError] = useState("");
+
   useEffect(() => {
     // Apply theme
     if (isDarkMode) {
@@ -100,15 +91,8 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           {/* Center - App Title */}
           <h1 className="text-lg font-bold text-gray-800 dark:text-gray-200">محفظة الأطفال </h1>
 
-          {/* Right side - Parent mode button */}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setShowParentMode(true)}
-            className="p-2 rounded-full hover:bg-orange-100 dark:hover:bg-orange-900/30"
-          >
-            <User className="h-5 w-5 text-orange-600" />
-          </Button>
+          {/* Empty space for balance */}
+          <div className="w-10"></div>
         </div>
       </div>
       {/* Main Content */}
@@ -154,95 +138,6 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           })}
         </div>
       </div>
-      {/* Parent Mode Modal */}
-      {showParentMode && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <Card className="w-full max-w-md">
-            <CardContent className="p-6">
-              <div className="text-center space-y-6">
-                <div className="flex flex-col items-center space-y-3">
-                  <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center">
-                    <Lock className="h-8 w-8 text-orange-600" />
-                  </div>
-                  <h2 className="text-xl font-bold text-gray-900">وضع الوالدين</h2>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
-                    أدخل كلمة المرور للانتقال إلى وضع البالغين
-                  </p>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="relative">
-                    <Input
-                      type={showPassword ? "text" : "password"}
-                      placeholder="كلمة المرور"
-                      value={password}
-                      onChange={(e) => {
-                        setPassword(e.target.value);
-                        setPasswordError("");
-                      }}
-                      className="w-full pr-12 text-center"
-                      dir="ltr"
-                    />
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8 p-0"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      {showPassword ? (
-                        <EyeOff className="h-4 w-4" />
-                      ) : (
-                        <Eye className="h-4 w-4" />
-                      )}
-                    </Button>
-                  </div>
-
-                  {passwordError && (
-                    <p className="text-red-500 text-sm">{passwordError}</p>
-                  )}
-
-                  <div className="space-y-2">
-                    <Button 
-                      onClick={() => {
-                        if (password === "1234") { // كلمة المرور الافتراضية
-                          setLocation('/home');
-                          setShowParentMode(false);
-                          setPassword("");
-                          setPasswordError("");
-                        } else {
-                          setPasswordError("كلمة المرور غير صحيحة");
-                        }
-                      }}
-                      className="w-full bg-orange-500 hover:bg-orange-600 text-white"
-                      disabled={!password}
-                    >
-                      الانتقال للوضع العادي
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      onClick={() => {
-                        setShowParentMode(false);
-                        setPassword("");
-                        setPasswordError("");
-                        setShowPassword(false);
-                      }}
-                      className="w-full"
-                    >
-                      إلغاء
-                    </Button>
-                  </div>
-                </div>
-
-                <div className="text-xs text-gray-500 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg">
-                  <p>كلمة المرور الافتراضية: 1234</p>
-                  <p>يمكن تغييرها من إعدادات الحساب</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
     </div>
   );
 }
