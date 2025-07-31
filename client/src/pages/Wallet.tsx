@@ -156,7 +156,7 @@ export default function Wallet() {
             {/* Bank Logo & Name */}
             <div className="flex justify-between items-start mb-8">
               <div>
-                <h3 className="text-xl font-bold text-white">بنك الإنماء</h3>
+                <h3 className="text-xl font-bold text-white">بنك نمو</h3>
                 <p className="text-sm text-white/80">NMO BANK</p>
               </div>
               <div className="w-12 h-8 bg-white/20 rounded backdrop-blur-sm flex items-center justify-center">
