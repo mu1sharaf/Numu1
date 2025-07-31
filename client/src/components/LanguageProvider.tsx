@@ -49,11 +49,11 @@ const translations = {
     // Wallet Type
     "walletType.title": "اختر نوع المحفظة",
     "walletType.subtitle": "اختر النوع المناسب لبدء رحلة النمو المالي",
-    "walletType.adult": "محفظة البالغين",
+    "walletType.adult": "محفظة نمو",
     "walletType.adultDesc": "إدارة شاملة للأموال مع إمكانية إنشاء محافظ للأطفال وتقارير مالية ذكية",
-    "walletType.child": "محفظة الأطفال",
+    "walletType.child": "محفظة نمو للأطفال",
     "walletType.childDesc": "بيئة آمنة ومرحة لتعلم إدارة المال مع ألعاب تفاعلية ورقابة أبوية",
-    "walletType.selectAdult": "اختيار محفظة البالغين",
+    "walletType.selectAdult": "اختيار محفظة نمو",
     "walletType.selectChild": "اختيار محفظة الأطفال",
     
     // Common
