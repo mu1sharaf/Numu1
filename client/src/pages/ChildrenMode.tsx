@@ -22,6 +22,7 @@ import {
   Gamepad2
 } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
+import FinancialIQMeter from "@/components/FinancialIQMeter";
 import { useLocation } from "wouter";
 
 export default function ChildrenMode() {
@@ -60,21 +61,35 @@ export default function ChildrenMode() {
     );
   }
 
-  const childData = dashboardData || {
+  const childData: any = dashboardData || {
     balance: 200,
     weeklyAllowance: 50,
     savingsGoals: [],
     achievements: [],
     points: 170,
     streak: 5,
-    completedLessons: 0
+    completedLessons: 0,
+    completedChallenges: 2
   };
 
-  const weeklyProgress = weeklyProgressData || {
+  const weeklyProgress: any = weeklyProgressData || {
     spent: 15,
     saved: 25,
     earned: 40,
     allowanceLeft: 35
+  };
+
+  // Prepare data for Financial IQ Meter
+  const financialIQData = {
+    balance: childData.balance || 200,
+    weeklyAllowance: childData.weeklyAllowance || 50,
+    savingsGoals: childData.savingsGoals || [],
+    weeklyProgress: {
+      spent: weeklyProgress.spent || 15,
+      saved: weeklyProgress.saved || 25,
+      allowanceLeft: weeklyProgress.allowanceLeft || 35
+    },
+    completedChallenges: childData.completedChallenges || 2
   };
 
   const badges = [
@@ -114,6 +129,9 @@ export default function ChildrenMode() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Financial IQ Meter - Near Top of Dashboard */}
+        <FinancialIQMeter data={financialIQData} />
 
         {/* Balance Card - Compact Size */}
         <Card className="bg-gradient-to-r from-green-400 to-blue-500 dark:from-emerald-600 dark:to-teal-700 border-0 text-white transition-all duration-500 ease-in-out shadow-md">
