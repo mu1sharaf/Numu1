@@ -242,7 +242,7 @@ export default function SavingsCalculator() {
 
         {/* Tips Card */}
         <Card className="border border-[hsl(25,40%,80%)] bg-gradient-to-r from-[hsl(48,35%,98%)] to-[hsl(30,45%,95%)]">
-          <CardContent className="p-6">
+          <CardContent className="p-6 bg-[#e6f7e663]">
             <h3 className="font-bold text-lg text-[hsl(30,20%,25%)] mb-4 flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-[hsl(25,95%,53%)]" />
               نصائح للادخار الذكي

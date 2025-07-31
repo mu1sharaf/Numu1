@@ -79,7 +79,7 @@ export default function ChildrenSavingsCalculator() {
         <CardContent className="p-4">
           <div className="text-center">
             <Calculator className="h-12 w-12 mx-auto mb-3" style={{ color: '#00B5A5' }} />
-            <h1 className="text-lg font-bold mb-2">حاسبة الادخار الذكية ✨</h1>
+            <h1 className="text-lg font-bold mb-2">حاسبة الادخار الذكية</h1>
             <p className="text-sm opacity-90">احسب كم تحتاج لتوفير كل شهر لتحقيق هدفك</p>
           </div>
         </CardContent>
