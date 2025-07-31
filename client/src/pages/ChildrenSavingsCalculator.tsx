@@ -227,15 +227,15 @@ export default function ChildrenSavingsCalculator() {
               </h3>
               <div className="space-y-2 text-purple-700 dark:text-purple-300">
                 <div className="flex items-start gap-2">
-                  <span className="text-sm">⭐</span>
+                  <div className="w-2 h-2 bg-purple-500 rounded-full mt-1"></div>
                   <p className="text-xs">ضع فلوسك في حصالة جميلة كل يوم!</p>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="text-sm">🎯</span>
+                  <div className="w-2 h-2 bg-purple-500 rounded-full mt-1"></div>
                   <p className="text-xs">ارسم صورة اللعبة وعلقها عند الحصالة!</p>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="text-sm">🏆</span>
+                  <div className="w-2 h-2 bg-purple-500 rounded-full mt-1"></div>
                   <p className="text-xs">امدح نفسك كل ما تدخر مبلغ!</p>
                 </div>
               </div>

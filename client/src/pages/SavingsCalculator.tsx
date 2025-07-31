@@ -59,8 +59,7 @@ export default function SavingsCalculator() {
         {/* Calculator Form */}
         <Card className="border-2 border-[hsl(25,40%,80%)] shadow-xl">
           <CardHeader className="flex flex-col space-y-1.5 p-6 from-[hsl(48,35%,95%)] to-[hsl(30,45%,90%)] rounded-t-lg bg-[#f5e9e903] text-[#ffffff]">
-            <CardTitle className="text-2xl leading-none tracking-tight flex items-center gap-3 text-[#000000] font-bold pl-[33px] pr-[33px]">
-              <PiggyBank className="w-6 h-6" />
+            <CardTitle className="text-2xl leading-none tracking-tight text-[#000000] font-bold text-center">
               احسب خطة الادخار
             </CardTitle>
           </CardHeader>
