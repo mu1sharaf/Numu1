@@ -282,3 +282,9 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Parental Oversight System**: Created dedicated parental oversight page for monitoring children's financial activities without direct intervention
 - ✓ **Independent Financial Management**: Each wallet type (adult/child) maintains completely separate financial data using walletType filtering
 - ✓ **Educational Content Reorganization**: Moved savings education videos from Digital Awareness to Education/Savings section for better content organization
+- ✓ **Financial IQ Meter Widget**: Added smart scoring system (0-100) to children's dashboard based on savings vs spending behavior
+- ✓ **Dynamic IQ Scoring**: Implemented scoring logic with +30 points for savings > spending, +20 per completed goal, +10 per challenge, -15 for overspending
+- ✓ **Arabic IQ Interface**: Created "ذكاءك المالي" progress indicator with color-coded feedback and motivational messages
+- ✓ **Smart Recommendations System**: Built context-aware parental guidance on parent dashboard based on child spending patterns
+- ✓ **Behavioral Analysis**: Added recommendation logic for high spending alerts, savings achievements, and balanced financial habits
+- ✓ **Parental Insights**: Integrated weekly spending analysis with category breakdown and actionable Arabic recommendations

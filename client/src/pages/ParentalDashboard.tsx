@@ -5,10 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, Settings, FileText, Plus, Eye, Shield, Bot, ArrowUpRight, LineChart, BarChart3, TrendingUp, ExternalLink } from "lucide-react";
+import { Users, Settings, FileText, Plus, Eye, Shield, Bot, ArrowUpRight, LineChart, BarChart3, TrendingUp, ExternalLink, Lightbulb } from "lucide-react";
 import Layout from "@/components/Layout";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import RiyalSymbol from "@/components/RiyalSymbol";
+import SmartRecommendations from "@/components/SmartRecommendations";
 
 interface Child {
   id: string;
@@ -39,6 +40,17 @@ export default function ParentalDashboard() {
 
   const { data: reports = [], isLoading: reportsLoading } = useQuery<ParentalReport[]>({
     queryKey: ["/api/parental/reports"],
+  });
+
+  // Fetch children's spending data for recommendations
+  const { data: childrenSpendingData } = useQuery({
+    queryKey: ["/api/children/dashboard"],
+    enabled: children.length > 0,
+  });
+
+  const { data: weeklyProgressData } = useQuery({
+    queryKey: ["/api/children/weekly-progress"], 
+    enabled: children.length > 0,
   });
 
   const createChildMutation = useMutation({
@@ -101,6 +113,32 @@ export default function ParentalDashboard() {
             </Button>
           </div>
         </div>
+
+        {/* Smart Recommendations Section - Show for demo purposes with sample data */}
+        {children.length > 0 ? (
+          <div className="space-y-4">
+            <h2 className="text-xl font-semibold text-[hsl(30,20%,25%)] flex items-center gap-2">
+              <Lightbulb className="w-5 h-5 text-[hsl(30,20%,25%)]" />
+              توصيات ذكية لطفلك
+            </h2>
+            <SmartRecommendations 
+              childData={{
+                weeklyAllowance: (childrenSpendingData as any)?.weeklyAllowance || 50,
+                weeklySpent: (weeklyProgressData as any)?.spent || 45, // Demo: High spending (90% of allowance)
+                weeklySaved: (weeklyProgressData as any)?.saved || 5, // Demo: Low savings
+                completedGoals: (childrenSpendingData as any)?.savingsGoals?.filter((goal: any) => goal.completed || goal.currentAmount >= goal.targetAmount).length || 1,
+                totalGoals: (childrenSpendingData as any)?.savingsGoals?.length || 2,
+                spendingCategories: {
+                  entertainment: ((weeklyProgressData as any)?.spent || 45) * 0.7, // Demo: High entertainment spending
+                  food: ((weeklyProgressData as any)?.spent || 45) * 0.15,
+                  toys: ((weeklyProgressData as any)?.spent || 45) * 0.1,
+                  other: ((weeklyProgressData as any)?.spent || 45) * 0.05
+                }
+              }}
+              childName={children[0]?.firstName || "طفلك"}
+            />
+          </div>
+        ) : null}
 
         <Tabs defaultValue="children" className="space-y-6">
           <TabsList className="grid w-full grid-cols-3 bg-[hsl(45,25%,85%)]">
