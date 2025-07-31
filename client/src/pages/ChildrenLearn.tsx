@@ -141,7 +141,7 @@ export default function ChildrenLearn() {
       icon: Coins,
       color: 'from-yellow-400 to-orange-500',
       totalLessons: 6,
-      completedLessons: learningData.categoryProgress['money-basics']?.completed || 0,
+      completedLessons: learningData.categoryProgress?.['money-basics']?.completed || 0,
       lessons: [
         {
           id: 1,
@@ -285,7 +285,7 @@ export default function ChildrenLearn() {
       icon: PiggyBank,
       color: 'from-green-400 to-blue-500',
       totalLessons: 5,
-      completedLessons: learningData.categoryProgress['savings-planning']?.completed || 0,
+      completedLessons: learningData.categoryProgress?.['savings-planning']?.completed || 0,
       lessons: [
         {
           id: 7,
@@ -408,7 +408,7 @@ export default function ChildrenLearn() {
       icon: TrendingUp,
       color: 'from-purple-400 to-pink-500',
       totalLessons: 4,
-      completedLessons: learningData.categoryProgress['investment-kids']?.completed || 0,
+      completedLessons: learningData.categoryProgress?.['investment-kids']?.completed || 0,
       lessons: [
         {
           id: 12,
@@ -510,7 +510,7 @@ export default function ChildrenLearn() {
       icon: Shield,
       color: 'from-red-400 to-orange-500',
       totalLessons: 4,
-      completedLessons: learningData.categoryProgress['digital-security']?.completed || 0,
+      completedLessons: learningData.categoryProgress?.['digital-security']?.completed || 0,
       lessons: [
         {
           id: 16,
@@ -612,7 +612,7 @@ export default function ChildrenLearn() {
       icon: Calculator,
       color: 'from-blue-400 to-cyan-500',
       totalLessons: 5,
-      completedLessons: learningData.categoryProgress['budgeting-skills']?.completed || 0,
+      completedLessons: learningData.categoryProgress?.['budgeting-skills']?.completed || 0,
       lessons: [
         {
           id: 20,
