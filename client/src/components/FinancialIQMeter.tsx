@@ -69,12 +69,17 @@ export default function FinancialIQMeter({ data }: FinancialIQMeterProps) {
   };
 
   return (
-    <Card className="bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 border-purple-200 dark:border-purple-700">
+    <Card className="border-0 transition-all duration-500 ease-in-out" style={{
+      background: '#FFFFFF',
+      boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)',
+      border: '1px solid #E8F4F8',
+      color: '#1B263B'
+    }}>
       <CardContent className="p-4">
         <div className="flex items-center gap-3">
           {/* Icon */}
-          <div className="w-12 h-12 bg-purple-100 dark:bg-purple-800/30 rounded-full flex items-center justify-center">
-            <Brain className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+          <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#E8F4F8' }}>
+            <Brain className="h-6 w-6" style={{ color: '#00B5A5' }} />
           </div>
           
           {/* Content */}

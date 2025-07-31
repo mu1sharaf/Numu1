@@ -161,10 +161,15 @@ export default function ChildrenPiggyBank() {
       
       <div className="container mx-auto p-4 space-y-6">
       {/* Header */}
-      <Card className="bg-gradient-to-r from-pink-400 via-purple-500 to-blue-500 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white">
+      <Card className="border-0 transition-all duration-500 ease-in-out" style={{
+        background: '#FFFFFF',
+        boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)',
+        border: '1px solid #E8F4F8',
+        color: '#1B263B'
+      }}>
         <CardContent className="p-3">
           <div className="text-center">
-            <CircleDollarSign className="h-12 w-12 mx-auto mb-2" />
+            <CircleDollarSign className="h-12 w-12 mx-auto mb-2" style={{ color: '#00B5A5' }} />
             <h1 className="text-lg font-bold mb-1">حصالتي الذكية</h1>
             <p className="text-sm opacity-90 flex items-center justify-center gap-1">كل <RiyalSymbol size="sm" /> مهم!</p>
           </div>
@@ -172,10 +177,15 @@ export default function ChildrenPiggyBank() {
       </Card>
 
       {/* Balance Display */}
-      <Card className="bg-gradient-to-r from-yellow-300 to-orange-400 dark:from-orange-600 dark:to-yellow-700 border-0 text-white">
+      <Card className="border-0 transition-all duration-500 ease-in-out" style={{
+        background: '#FFFFFF',
+        boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)',
+        border: '1px solid #E8F4F8',
+        color: '#1B263B'
+      }}>
         <CardContent className="p-4">
           <div className="text-center">
-            <Coins className="h-10 w-10 mx-auto mb-2" />
+            <Coins className="h-10 w-10 mx-auto mb-2" style={{ color: '#00B5A5' }} />
             <div className="text-2xl font-bold mb-1">
               {savingsData.balance.toFixed(2)}
             </div>
@@ -183,9 +193,9 @@ export default function ChildrenPiggyBank() {
             
             {savingsData.streak > 0 && (
               <div className="flex items-center justify-center gap-1">
-                <Star className="h-4 w-4 text-yellow-200" />
+                <Star className="h-4 w-4" style={{ color: '#00B5A5' }} />
                 <span className="text-sm">{savingsData.streak} يوم متتالي!</span>
-                <Star className="h-4 w-4 text-yellow-200" />
+                <Star className="h-4 w-4" style={{ color: '#00B5A5' }} />
               </div>
             )}
           </div>

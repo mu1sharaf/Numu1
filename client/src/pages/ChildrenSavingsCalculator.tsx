@@ -68,21 +68,29 @@ export default function ChildrenSavingsCalculator() {
       position: 'relative'
     }}>
       <LanguageToggle />
-      {/* Simple Header */}
-      <div className="text-center mb-4">
-        <div className="w-12 h-12 mx-auto mb-3 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center transition-all duration-300 shadow-md">
-          <Calculator className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-        </div>
-        <h1 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-1">
-          حاسبة الادخار الذكية
-        </h1>
-        <p className="text-gray-600 dark:text-gray-300 text-sm">
-          احسب كم تحتاج لتوفير كل شهر لتحقيق هدفك
-        </p>
-      </div>
+      {/* Header Card */}
+      <Card className="border-0 transition-all duration-500 ease-in-out" style={{
+        background: '#FFFFFF',
+        boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)',
+        border: '1px solid #E8F4F8',
+        color: '#1B263B'
+      }}>
+        <CardContent className="p-4">
+          <div className="text-center">
+            <Calculator className="h-12 w-12 mx-auto mb-3" style={{ color: '#00B5A5' }} />
+            <h1 className="text-lg font-bold mb-2">حاسبة الادخار الذكية ✨</h1>
+            <p className="text-sm opacity-90">احسب كم تحتاج لتوفير كل شهر لتحقيق هدفك</p>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Calculator Form */}
-      <Card className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-md rounded-lg">
+      <Card className="border-0 transition-all duration-500 ease-in-out" style={{
+        background: '#FFFFFF',
+        boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)',
+        border: '1px solid #E8F4F8',
+        color: '#1B263B'
+      }}>
         <CardHeader className="bg-blue-50 dark:bg-blue-900/20 border-b border-gray-200 dark:border-gray-700 py-3">
           <CardTitle className="flex items-center gap-2 text-base text-gray-800 dark:text-gray-100">
             <Calculator className="w-4 h-4 text-blue-600 dark:text-blue-400" />
