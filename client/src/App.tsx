@@ -9,7 +9,6 @@ import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/Landing";
 import Home from "@/pages/Home";
-import MobileStatusBar from "@/components/MobileStatusBar";
 import Wallet from "@/pages/Wallet";
 import Education from "@/pages/Education";
 import Goals from "@/pages/Goals";
@@ -122,13 +121,8 @@ function App() {
       <ThemeProvider>
         <TooltipProvider>
           <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors">
-            <div className="iphone-16-container bg-gray-50 dark:bg-gray-900">
-              <MobileStatusBar />
-              <div className="flex-1 overflow-hidden">
-                <Toaster />
-                <AppWithAI />
-              </div>
-            </div>
+            <Toaster />
+            <AppWithAI />
           </div>
         </TooltipProvider>
       </ThemeProvider>
