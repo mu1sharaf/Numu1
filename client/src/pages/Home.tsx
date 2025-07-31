@@ -19,6 +19,7 @@ import {
   ArrowDown,
   Gamepad2,
   TrendingUp,
+  TrendingDown,
   Baby,
   Wallet,
   Target,
@@ -127,117 +128,76 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Quick Actions */}
-            <div className="grid grid-cols-3 gap-3 mt-6">
-              <Button
-                variant="ghost"
-                onClick={() => setLocation('/wallet')}
-                className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
-              >
-                <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
-                  <Plus className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-medium">شحن</span>
-              </Button>
-              <Button
-                variant="ghost"
-                onClick={() => setLocation('/transfer')}
-                className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
-              >
-                <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
-                  <Send className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-medium">تحويل</span>
-              </Button>
-              <Button
-                variant="ghost"
-                onClick={() => setLocation('/calculator')}
-                className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
-              >
-                <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
-                  <Calculator className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-medium">حاسبة الادخار</span>
-              </Button>
-            </div>
-            
-            {/* Children's Wallets Section */}
-            <div className="mt-6">
-              <div className="text-center mb-4">
-                <h3 className="text-white text-lg font-semibold mb-2">محافظ الأطفال</h3>
-                <p className="text-white/80 text-sm">إدارة محفظة الأطفال المشتركة</p>
-              </div>
-              
-              <div className="grid grid-cols-2 gap-3 mb-4">
-                {/* Child Wallet 1 */}
-                <Button
-                  variant="ghost"
-                  onClick={() => setLocation('/children')}
-                  className="bg-gradient-to-br from-blue-500/20 to-purple-500/20 backdrop-blur-sm rounded-2xl p-4 h-auto text-white hover:from-blue-500/30 hover:to-purple-500/30 shadow-lg transition-all duration-200 border border-white/10"
-                >
-                  <div className="flex flex-col items-center space-y-2">
-                    <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-500 rounded-xl flex items-center justify-center shadow-lg">
-                      <Baby className="w-6 h-6 text-white" />
-                    </div>
-                    <div className="text-center">
-                      <div className="font-medium text-sm">محفظة سارة</div>
-                      <div className="text-xs opacity-80 flex items-center justify-center gap-1">
-                        150 <RiyalSymbol size="sm" />
-                      </div>
-                    </div>
-                  </div>
-                </Button>
 
-                {/* Add New Child Wallet */}
-                <Button
-                  variant="ghost"
-                  onClick={() => setLocation('/child-linking')}
-                  className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 h-auto text-white hover:bg-white/20 shadow-lg transition-all duration-200 border-2 border-dashed border-white/30"
-                >
-                  <div className="flex flex-col items-center space-y-2">
-                    <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                      <Plus className="w-6 h-6 text-white" />
-                    </div>
-                    <div className="text-center">
-                      <div className="font-medium text-sm">إضافة طفل</div>
-                      <div className="text-xs opacity-80">محفظة جديدة</div>
-                    </div>
-                  </div>
-                </Button>
-              </div>
-              
-              {/* Parental Oversight Button */}
-              <Button
-                variant="ghost"
-                onClick={() => setLocation('/parental-oversight')}
-                className="w-full bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-white hover:bg-white/20 shadow-lg transition-all duration-200 border border-white/20"
-              >
-                <div className="flex items-center justify-center space-x-2 space-x-reverse">
-                  <Shield className="w-5 h-5" />
-                  <span className="font-medium text-sm">الإشراف الأبوي والتقارير</span>
-                </div>
-              </Button>
-            </div>
+
           </div>
         </div>
 
-        {/* Quick Stats */}
+        {/* Financial Stats - Matching the design */}
         <div className="px-6 py-6 -mt-6 relative z-10">
           <div className="grid grid-cols-3 gap-4">
-            {quickStats.map((stat, index) => (
-              <Card key={index} className="bg-white/60 backdrop-blur-lg border-0 shadow-lg">
-                <CardContent className="p-4 text-center">
-                  <div className={`w-8 h-8 bg-gradient-to-r ${stat.color} rounded-lg flex items-center justify-center mx-auto mb-2`}>
-                    <stat.icon className="w-4 h-4 text-white" />
-                  </div>
-                  <div className="text-lg font-bold text-gray-800 flex items-center justify-center gap-1">
-                    {stat.value} <RiyalSymbol size="sm" />
-                  </div>
-                  <div className="text-xs text-gray-600">{stat.title}</div>
-                  <div className="text-xs text-green-600 font-medium">{stat.change}</div>
-                </CardContent>
-              </Card>
-            ))}
+            {/* الدخل */}
+            <Card className="bg-white border-0 shadow-lg">
+              <CardContent className="p-4 text-center">
+                <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mx-auto mb-3">
+                  <ArrowUpRight className="w-6 h-6 text-white" />
+                </div>
+                <div className="text-lg font-bold text-gray-800 flex items-center justify-center gap-1 mb-1">
+                  2,800 <RiyalSymbol size="sm" />
+                </div>
+                <div className="text-xs text-gray-600 mb-1">الدخل</div>
+                <div className="text-xs text-green-600 font-medium">12%+</div>
+              </CardContent>
+            </Card>
+
+            {/* الادخار */}
+            <Card className="bg-white border-0 shadow-lg">
+              <CardContent className="p-4 text-center">
+                <div className="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mx-auto mb-3">
+                  <Wallet className="w-6 h-6 text-white" />
+                </div>
+                <div className="text-lg font-bold text-gray-800 flex items-center justify-center gap-1 mb-1">
+                  250 <RiyalSymbol size="sm" />
+                </div>
+                <div className="text-xs text-gray-600 mb-1">الادخار</div>
+                <div className="text-xs text-green-600 font-medium">15%+</div>
+              </CardContent>
+            </Card>
+
+            {/* المصروفات */}
+            <Card className="bg-white border-0 shadow-lg">
+              <CardContent className="p-4 text-center">
+                <div className="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center mx-auto mb-3">
+                  <TrendingDown className="w-6 h-6 text-white" />
+                </div>
+                <div className="text-lg font-bold text-gray-800 flex items-center justify-center gap-1 mb-1">
+                  1,250 <RiyalSymbol size="sm" />
+                </div>
+                <div className="text-xs text-gray-600 mb-1">المصروفات</div>
+                <div className="text-xs text-gray-600 mb-1">الشهرية</div>
+                <div className="text-xs text-red-600 font-medium">5%+</div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* AI Assistant Buttons - Golden Design */}
+        <div className="px-6 pb-6">
+          <div className="space-y-3">
+            <Button 
+              onClick={() => setLocation('/ai-assistant')}
+              className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black font-bold py-4 rounded-2xl shadow-lg transition-all duration-200"
+            >
+              <Bot className="w-5 h-5 mr-2" />
+              المساعد المالي
+            </Button>
+            <Button 
+              onClick={() => setLocation('/smart-assistant')}
+              className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black font-bold py-4 rounded-2xl shadow-lg transition-all duration-200"
+            >
+              <Users className="w-5 h-5 mr-2" />
+              المساعد الذكي
+            </Button>
           </div>
         </div>
 
