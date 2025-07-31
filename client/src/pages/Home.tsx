@@ -145,8 +145,9 @@ export default function Home() {
                   {t("walletType.adult")}
                 </div>
               </div>
-              <div className="flex items-center justify-center text-4xl font-bold">
-                {formatCurrency(parseFloat(balance || "1500"))}
+              <div className="flex items-center justify-center gap-3 text-5xl font-bold">
+                <span className="text-4xl opacity-90">﷼</span>
+                <span className="tracking-tight">{parseFloat(balance || "1500").toLocaleString('en-US')}</span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
@@ -204,16 +205,17 @@ export default function Home() {
               <Button
                 variant="ghost"
                 onClick={() => setLocation('/children')}
-                className="bg-gradient-to-br from-green-400/20 to-emerald-500/20 backdrop-blur-sm rounded-2xl p-4 h-auto text-white hover:from-green-400/30 hover:to-emerald-500/30 shadow-lg transition-all duration-200 border border-white/10"
+                className="bg-gradient-to-br from-green-400/20 to-emerald-500/20 backdrop-blur-sm rounded-2xl p-5 h-auto text-white hover:from-green-400/30 hover:to-emerald-500/30 shadow-lg transition-all duration-200 border border-white/10"
               >
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center shadow-lg">
-                    <Baby className="w-6 h-6 text-white" />
+                <div className="flex flex-col items-center space-y-3">
+                  <div className="w-14 h-14 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center shadow-xl">
+                    <Baby className="w-7 h-7 text-white" />
                   </div>
                   <div className="text-center">
-                    <div className="font-medium text-sm">{t("home.childWallet")}</div>
-                    <div className="text-base opacity-90">
-                      {formatCurrency(200)}
+                    <div className="font-medium text-sm mb-2">{t("home.childWallet")}</div>
+                    <div className="flex items-center justify-center gap-2 text-2xl font-bold opacity-95">
+                      <span className="text-xl opacity-85">﷼</span>
+                      <span className="tracking-tight">500</span>
                     </div>
                   </div>
                 </div>

@@ -1,15 +1,10 @@
-import { createElement } from "react";
-import RiyalSymbol from "@/components/RiyalSymbol";
-
+// Simple function to format currency with riyal symbol positioned on the left
 export function formatCurrencyWithSymbol(amount: number, size: "sm" | "md" | "lg" = "sm") {
-  const formattedAmount = new Intl.NumberFormat('ar-SA', {
+  const formattedAmount = new Intl.NumberFormat('en-US', {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(amount);
 
-  return createElement("span", { className: "flex items-center gap-1" }, 
-    createElement(RiyalSymbol, { size }),
-    " ",
-    formattedAmount
-  );
+  // Return formatted string with riyal symbol on the left
+  return `﷼ ${formattedAmount}`;
 }
