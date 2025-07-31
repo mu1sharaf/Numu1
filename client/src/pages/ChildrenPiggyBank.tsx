@@ -296,7 +296,7 @@ export default function ChildrenPiggyBank() {
           <h3 className="text-base font-bold text-purple-700 dark:text-purple-300 mb-1">
             أحسنت!
           </h3>
-          <p className="text-purple-600 dark:text-purple-400 mb-4">
+          <p className="dark:text-purple-400 mb-4 text-[#000000]">
             كل ريال تدخره يقربك خطوة من تحقيق أحلامك الكبيرة
           </p>
           
