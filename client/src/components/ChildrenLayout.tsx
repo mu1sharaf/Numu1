@@ -81,14 +81,11 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
   ];
 
   return (
-    <div className="min-h-screen" style={{ 
-      background: '#F9F6F2',
+    <div className="min-h-screen bg-beige-50 dark:bg-slate-900 transition-all duration-300" style={{ 
       position: 'relative'
     }}>
-      {/* Top Taskbar - Transparent White */}
-      <div className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b" style={{ 
-        background: 'rgba(255, 255, 255, 0.3)',
-        borderBottomColor: 'rgba(255, 255, 255, 0.1)',
+      {/* Top Taskbar - Dark Mode Support */}
+      <div className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b bg-white/30 dark:bg-slate-900/30 border-white/10 dark:border-slate-700/30" style={{ 
         boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)'
       }}>
         <div className="flex items-center justify-between px-4 py-3">
@@ -107,8 +104,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           </Button>
 
           {/* Center - App Title */}
-          <h1 className="text-lg font-bold" style={{ 
-            color: '#3E3E3E',
+          <h1 className="text-lg font-bold text-gray-800 dark:text-gray-200" style={{ 
             textShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
             fontFamily: 'Tajawal, sans-serif'
           }}>محفظة الأطفال</h1>
@@ -134,12 +130,11 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           <CentralChatAssistant isChildMode={true} />
         </div>
       </div>
-      {/* Bottom Tab Bar for Children - White Theme */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t" style={{ 
-        background: 'rgba(255, 255, 255, 0.3)',
-        borderTopColor: 'rgba(255, 255, 255, 0.1)',
-        boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.1)'
-      }}>
+      {/* Bottom Tab Bar for Children - Dark Mode Support */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t bg-white/30 dark:bg-slate-900/30 border-white/10 dark:border-slate-700/30 shadow-lg"
+        style={{ 
+          boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.1)'
+        }}>
         <div className="grid grid-cols-5 gap-1 p-2 max-w-md mx-auto">
           {childTabItems.map((item) => {
             const isActive = location === item.path;
@@ -149,17 +144,17 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
                 onClick={() => setLocation(item.path)}
                 className="flex flex-col items-center space-y-1 p-2 rounded-xl transition-all duration-300 relative transform hover:scale-105"
               >
-                <div className="p-1.5 rounded-lg transition-all duration-300" style={{
-                  background: isActive ? 'rgba(0, 181, 165, 0.9)' : 'rgba(255, 255, 255, 0.9)',
-                  boxShadow: isActive ? '0 4px 15px rgba(0, 181, 165, 0.3)' : '0 2px 8px rgba(0, 0, 0, 0.1)',
-                  border: isActive ? '2px solid #FFFFFF' : '1px solid rgba(255, 255, 255, 0.2)',
-                  backdropFilter: 'blur(16px)'
-                }}>
-                  <item.icon className="h-5 w-5" style={{ color: isActive ? '#FFFFFF' : '#6B7280' }} />
+                <div className={`p-1.5 rounded-lg transition-all duration-300 backdrop-blur-lg ${
+                  isActive 
+                    ? 'bg-teal-500 shadow-lg border-2 border-white' 
+                    : 'bg-white/90 dark:bg-slate-800/90 shadow-md border border-white/20 dark:border-slate-600/30'
+                }`}>
+                  <item.icon className={`h-5 w-5 ${isActive ? 'text-white' : 'text-gray-600 dark:text-gray-300'}`} />
                 </div>
-                <span className="text-xs font-medium text-center leading-tight px-1" style={{ 
+                <span className={`text-xs font-medium text-center leading-tight px-1 ${
+                  isActive ? 'text-white' : 'text-gray-600 dark:text-gray-300'
+                }`} style={{ 
                   fontFamily: 'Tajawal, sans-serif',
-                  color: isActive ? '#FFFFFF' : '#6B7280',
                   textShadow: isActive ? '0 1px 2px rgba(0,0,0,0.3)' : 'none'
                 }}>{item.label}</span>
                 {isActive && (

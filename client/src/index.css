@@ -4,15 +4,18 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Professional Minimalist Color Palette - White, Dark Cyan, Very Dark Blue */
+/* Professional Minimalist Color Palette with Dark Mode Support */
 body {
-  background: #FFFFFF !important;
+  background: var(--background);
+  color: var(--foreground);
   min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 html, body, #root {
-  background: #FFFFFF !important;
+  background: var(--background);
   min-height: 100vh;
+  transition: background-color 0.3s ease;
 }
 
 /* Dark Cyan Primary Button Styling */
@@ -31,9 +34,9 @@ html, body, #root {
 
 /* Text and Heading Colors with Unified Font */
 h1, h2, h3, h4, h5, h6, .text-foreground {
-  color: #1B263B !important;
-  text-shadow: 0 1px 2px rgba(27, 38, 59, 0.1) !important;
-  font-family: 'Tajawal', sans-serif !important;
+  color: var(--foreground);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  font-family: 'Tajawal', sans-serif;
 }
 
 /* Unified Font for All Text */
@@ -41,28 +44,34 @@ body, * {
   font-family: 'Tajawal', sans-serif !important;
 }
 
-/* Form Field Styling with Purple Accents */
+/* Form Field Styling with Dark Mode Support */
 input[type="text"], input[type="email"], input[type="password"], input[type="tel"], 
 input[type="date"], input[type="number"], textarea, select {
-  background: #FFFFFF !important;
-  border: 2px solid #E8F4F8 !important;
-  border-radius: 12px !important;
-  color: #1B263B !important;
-  box-shadow: 0 2px 8px rgba(0, 181, 165, 0.1) !important;
+  background: var(--background);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--foreground);
+  box-shadow: 0 2px 8px rgba(0, 181, 165, 0.1);
+  transition: all 0.3s ease;
 }
 
 input:focus, textarea:focus, select:focus {
-  border-color: #00B5A5 !important;
-  outline: none !important;
-  box-shadow: 0 0 0 3px rgba(0, 181, 165, 0.2), 0 4px 12px rgba(0, 181, 165, 0.15) !important;
-  background: #F8FDFC !important;
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 181, 165, 0.2), 0 4px 12px rgba(0, 181, 165, 0.15);
+  background: var(--muted);
 }
 
-/* Card Styling */
+/* Card Styling with Dark Mode Support */
 .card {
-  background: #FFFFFF !important;
-  border: 1px solid #E8F4F8 !important;
-  box-shadow: 0 8px 32px rgba(27, 38, 59, 0.1) !important;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.dark .card {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 /* Success/Achievement Styling */
@@ -113,9 +122,9 @@ input:focus, textarea:focus, select:focus {
 }
 
 :root {
-  /* Professional Minimalist Color Palette */
-  --background: #FFFFFF; /* White Background */
-  --foreground: #1B263B; /* Very Dark Blue Text */
+  /* Light Mode - Professional Minimalist Color Palette */
+  --background: #FFFFFF;
+  --foreground: #1B263B;
   --muted: #F8FDFC;
   --muted-foreground: #1B263B;
   --popover: #FFFFFF;
@@ -123,6 +132,40 @@ input:focus, textarea:focus, select:focus {
   --card: #FFFFFF;
   --card-foreground: #1B263B;
   --border: #E8F4F8;
+  --primary: #00B5A5;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F8FDFC;
+  --secondary-foreground: #1B263B;
+  --accent: #E8F4F8;
+  --accent-foreground: #1B263B;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --ring: #00B5A5;
+  --input: #E8F4F8;
+  --radius: 0.5rem;
+}
+
+.dark {
+  /* Dark Mode Color Palette */
+  --background: #0F172A;
+  --foreground: #F8FAFC;
+  --muted: #1E293B;
+  --muted-foreground: #CBD5E1;
+  --popover: #1E293B;
+  --popover-foreground: #F8FAFC;
+  --card: #1E293B;
+  --card-foreground: #F8FAFC;
+  --border: #334155;
+  --primary: #00B5A5;
+  --primary-foreground: #FFFFFF;
+  --secondary: #334155;
+  --secondary-foreground: #F8FAFC;
+  --accent: #475569;
+  --accent-foreground: #F8FAFC;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --ring: #00B5A5;
+  --input: #334155;
   --input: #F8FDFC;
   --primary: #00B5A5; /* Dark Cyan Primary Color */
   --primary-foreground: #FFFFFF;
