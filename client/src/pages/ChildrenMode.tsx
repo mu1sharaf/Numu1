@@ -4,81 +4,99 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Input } from "@/components/ui/input";
+import Layout from "@/components/Layout";
+import { useTheme } from "@/components/ThemeProvider";
+import { useBalance } from "@/hooks/useBalance";
 import { 
-  Coins, 
-  Target, 
-  Trophy, 
-  Gift, 
-  Star,
-  Wallet,
+  Bell, 
+  Moon, 
+  Sun, 
+  Send, 
+  HandCoins, 
+  QrCode, 
+  Plus,
+  Bot,
+  Coffee,
+  ArrowDown,
   Gamepad2,
-  Calculator,
+  TrendingUp,
+  Baby,
+  Wallet,
+  Target,
+  BookOpen,
+  Star,
+  ArrowUpRight,
+  BarChart3,
+  PieChart,
+  LineChart,
+  Award,
+  Shield,
+  Heart,
   ChevronDown,
   ChevronUp,
-  Volume2,
-  VolumeX
+  Calculator,
+  Users,
+  Coins,
+  Trophy,
+  Gift
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import RiyalSymbol from "@/components/RiyalSymbol";
-import ChildrenTopBar from "@/components/ChildrenTopBar";
+import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
+import { useLocation } from "wouter";
+import CentralChatAssistant from "@/components/CentralChatAssistant";
 
 
 export default function ChildrenMode() {
-  const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const [isEmotionalTipsExpanded, setIsEmotionalTipsExpanded] = useState(false);
+  const [isTransactionsExpanded, setIsTransactionsExpanded] = useState(false);
+  const [isEducationExpanded, setIsEducationExpanded] = useState(false);
+  const [isSavingsExpanded, setIsSavingsExpanded] = useState(false);
+  const [, setLocation] = useLocation();
+  const { user, balance, isLoading: isBalanceLoading } = useBalance();
   const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
-  const [expandedSections, setExpandedSections] = useState({
-    weeklyProgress: false,
-    savingsGoals: false,
-    achievements: false
-  });
-  const [isMuted, setIsMuted] = useState(false);
 
 
 
-  const toggleSection = (section: keyof typeof expandedSections) => {
-    setExpandedSections(prev => ({
-      ...prev,
-      [section]: !prev[section]
-    }));
-  };
-
-  // Fetch child-safe data
-  const { data: childData = {
-    balance: 0,
-    weeklyAllowance: 0,
-    savingsGoals: [],
-    achievements: [],
-    points: 0,
-    streak: 0,
-    completedLessons: 0
-  } } = useQuery({
+  const { data: dashboardData, isLoading } = useQuery({
     queryKey: ["/api/children/dashboard"],
-    enabled: !!user,
-  }) as { data: {
-    balance: number;
-    weeklyAllowance: number;
-    savingsGoals: any[];
-    achievements: any[];
-    points: number;
-    streak: number;
-    completedLessons: number;
-  }};
+    refetchInterval: 5000,
+  });
 
-  const { data: weeklyProgress = {
-    spent: 0,
-    saved: 0,
-    earned: 0,
-    allowanceLeft: 0
-  } } = useQuery({
+  const { data: weeklyProgressData } = useQuery({
     queryKey: ["/api/children/weekly-progress"],
     enabled: !!user,
-  }) as { data: {
-    spent: number;
-    saved: number;
-    earned: number;
-    allowanceLeft: number;
-  }};
+  });
+
+  if (isLoading || isBalanceLoading) {
+    return (
+      <Layout>
+        <div className="p-6 space-y-4">
+          <div className="h-48 bg-gray-200 dark:bg-gray-700 rounded-3xl animate-pulse" />
+          <div className="h-32 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse" />
+          <div className="h-32 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse" />
+        </div>
+      </Layout>
+    );
+  }
+
+  const childData = dashboardData || {
+    balance: 200,
+    weeklyAllowance: 50,
+    savingsGoals: [],
+    achievements: [],
+    points: 170,
+    streak: 5,
+    completedLessons: 0
+  };
+
+  const weeklyProgress = weeklyProgressData || {
+    spent: 15,
+    saved: 25,
+    earned: 40,
+    allowanceLeft: 35
+  };
 
   const badges = [
     { name: "مدخر مميز", icon: Wallet, color: "bg-blue-500", earned: true },
@@ -88,263 +106,230 @@ export default function ChildrenMode() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900 transition-all duration-1000 ease-in-out">
-      <ChildrenTopBar />
-      
-      <div className="container mx-auto px-2 py-3 space-y-2 max-w-md">
-        {/* Welcome Header - iPhone 16 optimized */}
-        <Card className="bg-gradient-to-r from-yellow-400 to-orange-500 dark:from-purple-600 dark:to-indigo-700 border-0 text-white transition-all duration-500 ease-in-out shadow-md">
-          <CardContent className="p-2">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-sm font-bold mb-0.5">
-                  أهلاً {(user as any)?.firstName || "صغيري"}! 👋
-                </h1>
-                <p className="text-xs opacity-90">
-                  محفظتي الذكية للأطفال
-                </p>
-              </div>
-              <div className="text-right">
-                <div className="text-sm font-bold">{childData.points} نقطة</div>
-                <div className="text-xs opacity-90">{childData.streak} يوم متتالي</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Balance Card - iPhone 16 optimized */}
-        <Card className="bg-gradient-to-r from-green-400 to-blue-500 dark:from-emerald-600 dark:to-teal-700 border-0 text-white transition-all duration-500 ease-in-out shadow-md">
-          <CardContent className="p-2">
-            <div className="text-center">
-              <Coins className="h-4 w-4 mx-auto mb-1" />
-              <div className="text-base font-bold mb-0.5 flex items-center justify-center gap-1">
-                {childData.balance.toFixed(2)} <RiyalSymbol size="sm" />
-              </div>
-              <p className="text-xs opacity-90">رصيدي الحالي</p>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Kids Bank Card - iPhone 16 optimized */}
-        <Card className="bg-gradient-to-br from-pink-400 via-purple-400 to-blue-400 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white overflow-hidden relative transition-all duration-500 ease-in-out shadow-md">
-          <CardContent className="p-2">
-            <div className="flex justify-between items-start mb-2">
-              <div>
-                <p className="text-xs font-medium opacity-90">بطاقة الأطفال</p>
-                <p className="text-xs opacity-75">بنك الإنماء</p>
-              </div>
-              <div className="text-right">
-                <div className="w-6 h-4 bg-white/20 rounded flex items-center justify-center">
-                  <div className="w-3 h-2 bg-white/40 rounded-sm"></div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="mb-2">
-              <div className="text-sm font-bold tracking-wider">
-                •••• •••• •••• 1234
-              </div>
-            </div>
-            
-            <div className="flex justify-between items-end">
-              <div>
-                <p className="text-xs opacity-75">اسم الطفل</p>
-                <p className="text-xs font-semibold">{(user as any)?.firstName || "طفلي العزيز"}</p>
-              </div>
-              <div className="text-right">
-                <p className="text-xs opacity-75">تاريخ الانتهاء</p>
-                <p className="text-xs font-semibold">12/28</p>
-              </div>
-            </div>
-            
-            {/* Decorative elements */}
-            <div className="absolute -top-4 -right-4 w-16 h-16 bg-white/10 rounded-full"></div>
-            <div className="absolute -bottom-3 -left-3 w-12 h-12 bg-white/10 rounded-full"></div>
-          </CardContent>
-        </Card>
-
-        {/* Weekly Progress - iPhone 16 optimized */}
-        <Card>
-          <CardHeader 
-            className="pb-1 cursor-pointer"
-            onClick={() => toggleSection('weeklyProgress')}
-          >
-            <CardTitle className="flex items-center justify-between text-sm">
-              <div className="flex items-center gap-1">
-                <Gamepad2 className="h-4 w-4 text-purple-500" />
-                تقدمي هذا الأسبوع
-              </div>
-              <div className="flex items-center">
-                {expandedSections.weeklyProgress ? 
-                  <ChevronUp className="h-3 w-3" /> : 
-                  <ChevronDown className="h-3 w-3" />
-                }
-              </div>
-            </CardTitle>
-          </CardHeader>
-          {expandedSections.weeklyProgress && (
-            <CardContent className="space-y-2 pt-0">
-              <div className="grid grid-cols-2 gap-2">
-                <div className="text-center p-2 bg-red-50 dark:bg-red-900/20 rounded-lg">
-                  <div className="text-sm font-bold text-red-600">{weeklyProgress.spent}</div>
-                  <div className="text-xs">صرفت</div>
-                </div>
-                <div className="text-center p-2 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                  <div className="text-sm font-bold text-green-600">{weeklyProgress.saved}</div>
-                  <div className="text-xs">وفرت</div>
-                </div>
-              </div>
-              <div className="space-y-1">
-                <div className="flex justify-between text-xs">
-                  <span>باقي من المصروف الأسبوعي</span>
-                  <span className="flex items-center gap-1">{weeklyProgress.allowanceLeft} <RiyalSymbol size="sm" /></span>
-                </div>
-                <Progress 
-                  value={(weeklyProgress.allowanceLeft / childData.weeklyAllowance) * 100} 
-                  className="h-1"
+    <Layout>
+      {/* Header - نفس تصميم البالغين */}
+      <header className="gradient-alinma text-white p-6 rounded-b-3xl relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-4 right-4 w-24 h-24 border border-white/20 rounded-full"></div>
+          <div className="absolute bottom-8 left-8 w-16 h-16 border border-white/20 rounded-full"></div>
+        </div>
+        
+        <div className="relative z-10">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4 space-x-reverse">
+              <div className="w-12 h-12 bg-white rounded-xl p-1.5 shadow-lg">
+                <img 
+                  src={alinmaLogo} 
+                  alt="بنك الانماء" 
+                  className="w-full h-full object-contain"
                 />
               </div>
-            </CardContent>
-          )}
+              <div>
+                <p className="text-sm opacity-90">أهلاً وسهلاً،</p>
+                <p className="font-bold text-lg">
+                  {(user as any)?.firstName || "صغيري العزيز"} 👋
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-2 space-x-reverse">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="w-11 h-11 bg-white/15 backdrop-blur-sm rounded-xl text-white hover:bg-white/25 transition-all duration-200"
+              >
+                <Bell className="w-5 h-5" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggleTheme}
+                className="w-11 h-11 bg-white/15 backdrop-blur-sm rounded-xl text-white hover:bg-white/25 transition-all duration-200"
+              >
+                {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+              </Button>
+            </div>
+          </div>
+
+          {/* Balance Display */}
+          <div className="grid grid-cols-1 gap-4 mb-4">
+            <Card className="bg-white/10 backdrop-blur-sm border-0 text-white">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm opacity-75 mb-1">رصيد حصالتي</p>
+                    <div className="flex items-center gap-2">
+                      <span className="text-3xl font-bold">{childData.balance.toFixed(2)}</span>
+                      <RiyalSymbol size="lg" />
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Star className="w-5 h-5 text-yellow-300" />
+                      <span className="text-lg font-bold">{childData.points}</span>
+                    </div>
+                    <p className="text-xs opacity-75">{childData.streak} يوم متتالي</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </header>
+
+      {/* Content */}
+      <div className="px-6 py-4 space-y-6">
+        {/* Quick Actions - نفس تصميم البالغين */}
+        <Card className="p-6">
+          <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+            <Gamepad2 className="w-5 h-5 text-purple-500" />
+            الإجراءات السريعة
+          </h3>
+          <div className="grid grid-cols-3 gap-4">
+            <Button
+              onClick={() => setLocation('/children/piggy-bank')}
+              variant="outline"
+              className="h-20 flex flex-col items-center justify-center gap-2 border-2 hover:border-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20"
+            >
+              <Plus className="w-6 h-6 text-purple-600" />
+              <span className="text-sm">شحن</span>
+            </Button>
+            <Button
+              onClick={() => setLocation('/children/goals')}
+              variant="outline"
+              className="h-20 flex flex-col items-center justify-center gap-2 border-2 hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+            >
+              <Send className="w-6 h-6 text-blue-600" />
+              <span className="text-sm">تحويل</span>
+            </Button>
+            <Button
+              onClick={() => setLocation('/children/calculator')}
+              variant="outline"
+              className="h-20 flex flex-col items-center justify-center gap-2 border-2 hover:border-green-500 hover:bg-green-50 dark:hover:bg-green-900/20"
+            >
+              <Calculator className="w-6 h-6 text-green-600" />
+              <span className="text-sm">حاسبة الادخار</span>
+            </Button>
+          </div>
         </Card>
 
-        {/* Savings Goals - iPhone 16 optimized */}
-        <Card>
-          <CardHeader 
-            className="pb-1 cursor-pointer"
-            onClick={() => toggleSection('savingsGoals')}
-          >
-            <CardTitle className="flex items-center justify-between text-sm">
-              <div className="flex items-center gap-1">
-                <Target className="h-4 w-4 text-blue-500" />
-                أهدافي للادخار
-              </div>
-              <div className="flex items-center">
-                {expandedSections.savingsGoals ? 
-                  <ChevronUp className="h-3 w-3" /> : 
-                  <ChevronDown className="h-3 w-3" />
-                }
-              </div>
-            </CardTitle>
-          </CardHeader>
-          {expandedSections.savingsGoals && (
-            <CardContent className="pt-0">
-              <div className="grid gap-2">
-                {childData.savingsGoals?.length > 0 ? (
-                  childData.savingsGoals.map((goal: any) => (
-                    <div 
-                      key={goal.id}
-                      className={`p-2 rounded-lg border cursor-pointer transition-all ${
-                        selectedGoal === goal.id 
-                          ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/20' 
-                          : 'border-gray-200 hover:border-purple-300'
-                      }`}
-                      onClick={() => setSelectedGoal(selectedGoal === goal.id ? null : goal.id)}
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1">
-                          <div className="text-sm">{goal.icon || "🎁"}</div>
-                          <div>
-                            <div className="font-bold text-xs">{goal.title}</div>
-                            <div className="text-xs text-gray-600 dark:text-gray-400">
-                              <span className="flex items-center gap-1">{goal.currentAmount.toFixed(2)} / {goal.targetAmount.toFixed(2)} <RiyalSymbol size="sm" /></span>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-xs font-bold text-purple-600">
-                            {Math.round((goal.currentAmount / goal.targetAmount) * 100)}%
-                          </div>
+        {/* Progress This Week */}
+        <Card className="p-6">
+          <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+            <TrendingUp className="w-5 h-5 text-green-500" />
+            تقدمي هذا الأسبوع
+            <Badge className="ml-2 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+              +{weeklyProgress.earned} نقطة
+            </Badge>
+          </h3>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="text-center p-4 bg-red-50 dark:bg-red-900/20 rounded-xl">
+              <div className="text-2xl font-bold text-red-600 mb-1">{weeklyProgress.spent}</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">صرفت</div>
+            </div>
+            <div className="text-center p-4 bg-green-50 dark:bg-green-900/20 rounded-xl">
+              <div className="text-2xl font-bold text-green-600 mb-1">{weeklyProgress.saved}</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">وفرت</div>
+            </div>
+          </div>
+          <div className="mt-4">
+            <div className="flex justify-between text-sm mb-2">
+              <span>باقي من المصروف الأسبوعي</span>
+              <span className="flex items-center gap-1">{weeklyProgress.allowanceLeft} <RiyalSymbol size="sm" /></span>
+            </div>
+            <Progress 
+              value={(weeklyProgress.allowanceLeft / childData.weeklyAllowance) * 100} 
+              className="h-3"
+            />
+          </div>
+        </Card>
+
+        {/* Savings Goals */}
+        <Card className="p-6">
+          <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+            <Target className="w-5 h-5 text-blue-500" />
+            أهدافي للادخار
+          </h3>
+          <div className="space-y-4">
+            {childData.savingsGoals?.length > 0 ? (
+              childData.savingsGoals.map((goal: any) => (
+                <div 
+                  key={goal.id}
+                  className="p-4 rounded-xl border-2 border-gray-200 hover:border-blue-300 transition-all"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="text-2xl">{goal.icon || "🎁"}</div>
+                      <div>
+                        <div className="font-bold">{goal.title}</div>
+                        <div className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-1">
+                          {goal.currentAmount.toFixed(2)} / {goal.targetAmount.toFixed(2)} <RiyalSymbol size="sm" />
                         </div>
                       </div>
-                      <Progress 
-                        value={(goal.currentAmount / goal.targetAmount) * 100} 
-                        className="mt-1 h-1"
-                      />
                     </div>
-                  ))
-                ) : (
-                  <div className="text-center py-3">
-                    <Gift className="h-8 w-8 mx-auto mb-2 text-gray-400" />
-                    <p className="text-xs text-gray-500">ابدأ في وضع أهداف للادخار!</p>
+                    <div className="text-right">
+                      <div className="text-xl font-bold text-blue-600">
+                        {Math.round((goal.currentAmount / goal.targetAmount) * 100)}%
+                      </div>
+                    </div>
                   </div>
+                  <Progress 
+                    value={(goal.currentAmount / goal.targetAmount) * 100} 
+                    className="h-3"
+                  />
+                </div>
+              ))
+            ) : (
+              <div className="text-center py-8">
+                <Gift className="h-16 w-16 mx-auto mb-4 text-gray-400" />
+                <p className="text-lg text-gray-500">ابدأ في وضع أهداف للادخار!</p>
+                <Button 
+                  onClick={() => setLocation('/children/goals')}
+                  className="mt-4 bg-blue-500 hover:bg-blue-600"
+                >
+                  إضافة هدف جديد
+                </Button>
+              </div>
+            )}
+          </div>
+        </Card>
+
+        {/* Achievement Badges */}
+        <Card className="p-6">
+          <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+            <Trophy className="w-5 h-5 text-yellow-500" />
+            شاراتي المكتسبة
+          </h3>
+          <div className="grid grid-cols-2 gap-4">
+            {badges.map((badge, index) => (
+              <div
+                key={index}
+                className={`p-4 rounded-xl text-center transition-all ${
+                  badge.earned 
+                    ? 'bg-gradient-to-r from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/30' 
+                    : 'bg-gray-100 dark:bg-gray-800 opacity-50'
+                }`}
+              >
+                <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${badge.color} ${badge.earned ? '' : 'grayscale'} mb-3`}>
+                  <badge.icon className="h-6 w-6 text-white" />
+                </div>
+                <div className={`text-sm font-medium ${badge.earned ? 'text-gray-900 dark:text-gray-100' : 'text-gray-500'}`}>
+                  {badge.name}
+                </div>
+                {badge.earned && (
+                  <Badge className="mt-2 bg-green-500 text-white text-xs">
+                    مكتسبة!
+                  </Badge>
                 )}
               </div>
-            </CardContent>
-          )}
+            ))}
+          </div>
         </Card>
-
-        {/* Achievement Badges - iPhone 16 optimized */}
-        <Card>
-          <CardHeader 
-            className="pb-1 cursor-pointer"
-            onClick={() => toggleSection('achievements')}
-          >
-            <CardTitle className="flex items-center justify-between text-sm">
-              <div className="flex items-center gap-1">
-                <Trophy className="h-4 w-4 text-yellow-500" />
-                شاراتي المكتسبة
-              </div>
-              <div className="flex items-center">
-                {expandedSections.achievements ? 
-                  <ChevronUp className="h-3 w-3" /> : 
-                  <ChevronDown className="h-3 w-3" />
-                }
-              </div>
-            </CardTitle>
-          </CardHeader>
-          {expandedSections.achievements && (
-            <CardContent className="pt-0">
-              <div className="grid grid-cols-2 gap-2">
-                {badges.map((badge, index) => (
-                  <div
-                    key={index}
-                    className={`p-2 rounded-lg text-center transition-all ${
-                      badge.earned 
-                        ? 'bg-gradient-to-r from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/30' 
-                        : 'bg-gray-100 dark:bg-gray-800 opacity-50'
-                    }`}
-                  >
-                    <div className={`inline-flex items-center justify-center w-6 h-6 rounded-full ${badge.color} ${badge.earned ? '' : 'grayscale'} mb-1`}>
-                      <badge.icon className="h-3 w-3 text-white" />
-                    </div>
-                    <div className={`text-xs font-medium ${badge.earned ? 'text-gray-900 dark:text-gray-100' : 'text-gray-500'}`}>
-                      {badge.name}
-                    </div>
-                    {badge.earned && (
-                      <Badge className="mt-0.5 bg-green-500 text-white text-xs py-0 px-1 h-4">
-                        مكتسبة!
-                      </Badge>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          )}
-        </Card>
-
-        {/* Action Buttons - iPhone 16 optimized */}
-        <div className="grid grid-cols-2 gap-2">
-          <Button 
-            size="sm"
-            onClick={() => window.location.href = '/children/piggy-bank'}
-            className="h-8 bg-gradient-to-r from-purple-500 to-pink-500 dark:from-purple-600 dark:to-pink-600 hover:from-purple-600 hover:to-pink-600 dark:hover:from-purple-700 dark:hover:to-pink-700 text-white font-bold text-xs"
-          >
-            <Wallet className="h-3 w-3 ml-1" />
-            أضف لحصالتي
-          </Button>
-          <Button 
-            size="sm"
-            onClick={() => window.location.href = '/children/calculator'}
-            className="h-8 bg-gradient-to-r from-indigo-500 to-blue-500 dark:from-indigo-600 dark:to-blue-600 hover:from-indigo-600 hover:to-blue-600 dark:hover:from-indigo-700 dark:hover:to-blue-700 text-white font-bold text-xs"
-          >
-            <Calculator className="h-3 w-3 ml-1" />
-            حاسبة الادخار
-          </Button>
-        </div>
       </div>
 
-
-    </div>
+      {/* Chat Assistant - نفس تصميم البالغين */}
+      <CentralChatAssistant />
+    </Layout>
   );
 }
+
