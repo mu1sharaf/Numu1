@@ -155,7 +155,7 @@ export default function Wallet() {
       <div className="p-6 space-y-6">
         {/* Balance Card */}
         <Card className="bg-gradient-to-r from-primary to-purple-600 text-white border-0">
-          <CardContent className="p-6">
+          <CardContent className="p-6 bg-[#71c44182]">
             <div className="text-center">
               <p className="text-sm opacity-90 mb-2">رصيدك الحالي</p>
               <p className="text-4xl font-bold mb-4">
