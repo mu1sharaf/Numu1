@@ -81,7 +81,7 @@ export default function ChildrenMode() {
   }};
 
   const badges = [
-    { name: "محدخر مميز", icon: Wallet, color: "bg-blue-500", earned: true },
+    { name: "مدخر مميز", icon: Wallet, color: "bg-blue-500", earned: true },
     { name: "قارئ نشيط", icon: Target, color: "bg-green-500", earned: true },
     { name: "هدف محقق", icon: Target, color: "bg-yellow-500", earned: false },
     { name: "نجمة ذهبية", icon: Star, color: "bg-purple-500", earned: false },
