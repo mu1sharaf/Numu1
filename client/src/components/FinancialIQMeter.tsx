@@ -108,7 +108,7 @@ export default function FinancialIQMeter({ data }: FinancialIQMeterProps) {
               {/* Score interpretation */}
               <div className="flex items-center gap-1">
                 <TrendingUp className="h-3 w-3 text-purple-500" />
-                <span className="text-xs text-purple-600 dark:text-purple-400">
+                <span className="text-xs dark:text-purple-400 text-[#23252f]">
                   {iqScore >= 80 && "عبقري مالي! 🌟"}
                   {iqScore >= 60 && iqScore < 80 && "ممتاز جداً! 👏"}
                   {iqScore >= 40 && iqScore < 60 && "جيد، واصل! 💪"}
