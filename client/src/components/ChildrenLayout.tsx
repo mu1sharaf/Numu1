@@ -134,13 +134,13 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           <CentralChatAssistant isChildMode={true} />
         </div>
       </div>
-      {/* Bottom Tab Bar for Children - Purple & Beige Theme */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t-4" style={{ 
-        background: isDarkMode ? 'linear-gradient(135deg, #5D435C 0%, #6D4A6C 100%)' : 'linear-gradient(135deg, #D6C4A9 0%, #F9F6F2 50%, #FFFFFF 100%)',
-        borderTopColor: isDarkMode ? '#8B6A8A' : '#7D5A7C',
-        boxShadow: '0 -4px 20px rgba(125, 90, 124, 0.15)'
+      {/* Bottom Tab Bar for Children - White Theme */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t" style={{ 
+        background: 'rgba(255, 255, 255, 0.3)',
+        borderTopColor: 'rgba(255, 255, 255, 0.1)',
+        boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.1)'
       }}>
-        <div className="grid grid-cols-5 gap-1 p-2 max-w-md mx-auto bg-[#f5f0f0fa]">
+        <div className="grid grid-cols-5 gap-1 p-2 max-w-md mx-auto">
           {childTabItems.map((item) => {
             const isActive = location === item.path;
             return (
@@ -153,14 +153,16 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
                 }}
               >
                 <div className="p-1.5 rounded-lg transition-all duration-300" style={{
-                  background: isActive ? item.activeBg : item.bgColor,
-                  boxShadow: isActive ? '0 4px 15px rgba(125, 90, 124, 0.3)' : '0 2px 8px rgba(125, 90, 124, 0.1)',
-                  border: isActive ? '2px solid #FFFFFF' : '1px solid #D6C4A9'
+                  background: isActive ? 'rgba(0, 181, 165, 0.9)' : 'rgba(255, 255, 255, 0.9)',
+                  boxShadow: isActive ? '0 4px 15px rgba(0, 181, 165, 0.3)' : '0 2px 8px rgba(0, 0, 0, 0.1)',
+                  border: isActive ? '2px solid #FFFFFF' : '1px solid rgba(255, 255, 255, 0.2)',
+                  backdropFilter: 'blur(16px)'
                 }}>
-                  <item.icon className="h-5 w-5" style={{ color: isActive ? '#FFFFFF' : '#7D5A7C' }} />
+                  <item.icon className="h-5 w-5" style={{ color: isActive ? '#FFFFFF' : '#6B7280' }} />
                 </div>
                 <span className="text-xs font-medium text-center leading-tight px-1" style={{ 
                   fontFamily: 'Tajawal, sans-serif',
+                  color: isActive ? '#FFFFFF' : '#6B7280',
                   textShadow: isActive ? '0 1px 2px rgba(0,0,0,0.3)' : 'none'
                 }}>{item.label}</span>
                 {isActive && (

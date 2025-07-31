@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>المساعد المالي</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f8f8f8;
+      display: flex;
+      justify-content: center;
+      padding-top: 40px;
+    }
+    .chat-container {
+      width: 350px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 0 10px #ccc;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-header {
+      background: #5e60ce;
+      color: white;
+      padding: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .chat-body {
+      padding: 10px;
+      height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .message {
+      padding: 10px 15px;
+      border-radius: 10px;
+      max-width: 80%;
+      display: flex;
+      align-items: center;
+    }
+    .user {
+      background: #e0f7fa;
+      align-self: flex-end;
+    }
+    .bot {
+      background: #f1f1f1;
+      align-self: flex-start;
+    }
+    .chat-footer {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+    input {
+      flex: 1;
+      border: none;
+      padding: 12px;
+      font-size: 14px;
+    }
+    button {
+      background: #5e60ce;
+      color: white;
+      border: none;
+      padding: 12px 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4b4dc0;
+    }
+    .avatar {
+      width: 25px;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat-container">
+    <div class="chat-header">المساعد المالي</div>
+    <div class="chat-body" id="chatBody">
+      <div class="message bot">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712037.png" class="avatar" />
+        مرحبًا! أنا هنا لمساعدتك في إدارة أموالك بذكاء 💡
+      </div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="userInput" placeholder="اكتب رسالتك..." />
+      <button onclick="sendMessage()">إرسال</button>
+    </div>
+  </div>
+
+  <script>
+    function financialAssistantResponse(message) {
+      message = message.trim().toLowerCase();
+
+      if (message.includes("احسب") || message.includes("كم صرفت") || message.includes("كم باقي")) {
+        return "🧠 <b>أكيد!</b> كم مصروفك الكلي وكم صرفت منه؟ بساعدك أطلع المتبقي بدقة.";
+      }
+      if (message.includes("ساعدني") || message.includes("نصيحة")) {
+        return "💡 لا تصرف أكثر من 70٪ من مصروفك، وخلي 30٪ للادخار أو للطوارئ.";
+      }
+      if (message.includes("وفر") || message.includes("ادخار")) {
+        return "🐷 وفر جزء صغير من كل مصروف، حتى لو 1 ريال يوميًا، بتتفاجأ بالنتيجة بعد فترة!";
+      }
+      if (message.includes("ذكاء") || message.includes("مالي")) {
+        return "📈 كل مرة توفر أو تختار قرار ذكي، يرتفع مؤشر ذكائك المالي! تابع تقدمك داخل التطبيق.";
+      }
+      if (message.includes("وش اسوي")) {
+        return "🧾 قسم مصروفك إلى: احتياجات – ادخار – ترفيه. لا تخلي الكل يروح على الألعاب 😉";
+      }
+      return "🤖 أنا هنا لمساعدتك ماليًا. اسألني عن المصروف، الادخار أو التوفير 💬";
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const chatBody = document.getElementById("chatBody");
+      const userMsg = input.value.trim();
+      if (userMsg === "") return;
+
+      const userDiv = document.createElement("div");
+      userDiv.className = "message user";
+      userDiv.innerText = userMsg;
+      chatBody.appendChild(userDiv);
+
+      const botDiv = document.createElement("div");
+      botDiv.className = "message bot";
+      botDiv.innerHTML = `<img src="https://cdn-icons-png.flaticon.com/512/4712/4712037.png" class="avatar" />` + financialAssistantResponse(userMsg);
+      chatBody.appendChild(botDiv);
+
+      chatBody.scrollTop = chatBody.scrollHeight;
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>

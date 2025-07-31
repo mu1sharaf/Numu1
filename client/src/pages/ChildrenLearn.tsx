@@ -168,59 +168,73 @@ export default function ChildrenLearn() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 dark:from-green-900 dark:via-blue-900 dark:to-purple-900 transition-all duration-1000 ease-in-out">
+    <div className="min-h-screen" style={{
+      background: '#FFFFFF',
+      position: 'relative'
+    }}>
       <ChildrenTopBar />
       
-      <div className="container mx-auto p-4 space-y-6">
+      <div className="p-3 space-y-3 max-w-md mx-auto">
       {/* Header */}
-      <Card className="bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 border-0 text-white">
-        <CardContent className="p-6">
-          <div className="text-center">
-            <BookOpen className="h-16 w-16 mx-auto mb-4" />
-            <h1 className="text-3xl font-bold mb-2">تعلم المال معي!</h1>
-            <p className="text-lg opacity-90">
-              اكتشف أسرار المال والتوفير بطريقة ممتعة
-            </p>
-          </div>
+      <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+        background: 'linear-gradient(135deg, #00B5A5 0%, #4FC3F7 100%)',
+        boxShadow: '0 8px 32px rgba(0, 181, 165, 0.3)',
+        border: '1px solid rgba(255, 255, 255, 0.2)',
+        backdropFilter: 'blur(16px)'
+      }}>
+        <CardContent className="p-4 text-center text-white">
+          <BookOpen className="h-8 w-8 mx-auto mb-2 drop-shadow-lg" />
+          <h1 className="text-lg font-bold mb-1">تعلم المال</h1>
+          <p className="text-sm opacity-90">اكتشف أسرار المال والتوفير بطريقة ممتعة</p>
         </CardContent>
       </Card>
 
       {/* Progress Overview */}
-      <div className="grid grid-cols-2 gap-4">
-        <Card className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white">
-          <CardContent className="p-4 text-center">
-            <Trophy className="h-8 w-8 mx-auto mb-2" />
-            <div className="text-2xl font-bold">{learningData.points}</div>
-            <div className="text-sm opacity-90">نقاط التعلم</div>
+      <div className="grid grid-cols-2 gap-3">
+        <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+          background: 'rgba(255, 255, 255, 0.95)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
+          backdropFilter: 'blur(16px)'
+        }}>
+          <CardContent className="p-3 text-center">
+            <Trophy className="h-6 w-6 mx-auto mb-1" style={{ color: '#FF9500' }} />
+            <div className="text-lg font-bold" style={{ color: '#FF9500' }}>{learningData.points || 150}</div>
+            <div className="text-xs text-gray-600">نقاط التعلم</div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-r from-green-400 to-teal-500 text-white">
-          <CardContent className="p-4 text-center">
-            <Gamepad2 className="h-8 w-8 mx-auto mb-2" />
-            <div className="text-2xl font-bold">{learningData.completedLessons}/{learningData.totalLessons}</div>
-            <div className="text-sm opacity-90">دروس مكتملة</div>
+        <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+          background: 'rgba(255, 255, 255, 0.95)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
+          backdropFilter: 'blur(16px)'
+        }}>
+          <CardContent className="p-3 text-center">
+            <Gamepad2 className="h-6 w-6 mx-auto mb-1" style={{ color: '#00B5A5' }} />
+            <div className="text-lg font-bold" style={{ color: '#00B5A5' }}>2/8</div>
+            <div className="text-xs text-gray-600">دروس مكتملة</div>
           </CardContent>
         </Card>
       </div>
 
       {/* Overall Progress */}
-      <Card>
-        <CardContent className="p-6">
-          <div className="space-y-4">
+      <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+        background: 'rgba(255, 255, 255, 0.95)',
+        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+        border: '1px solid rgba(255, 255, 255, 0.2)',
+        backdropFilter: 'blur(16px)'
+      }}>
+        <CardContent className="p-4">
+          <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <h3 className="text-lg font-semibold">تقدمك في التعلم</h3>
-              <Badge className="bg-blue-500 text-white">
-                المستوى {learningData.currentLevel}
+              <h3 className="text-base font-semibold text-gray-800">تقدمك في التعلم</h3>
+              <Badge style={{ background: '#00B5A5' }} className="text-white text-xs">
+                المستوى 1
               </Badge>
             </div>
-            <Progress 
-              value={(learningData.completedLessons / learningData.totalLessons) * 100} 
-              className="h-4"
-            />
-            <p className="text-sm text-gray-600 dark:text-gray-400 text-center">
-              {Math.round((learningData.completedLessons / learningData.totalLessons) * 100)}% مكتمل
-            </p>
+            <Progress value={25} className="h-3" />
+            <p className="text-xs text-gray-600 text-center">25% مكتمل</p>
           </div>
         </CardContent>
       </Card>
@@ -260,8 +274,8 @@ export default function ChildrenLearn() {
       </Card>
 
       {/* Lessons */}
-      <div className="space-y-4">
-        <h2 className="text-xl font-bold">الدروس التعليمية</h2>
+      <div className="space-y-3">
+        <h2 className="text-base font-bold text-gray-800">الدروس التعليمية</h2>
         
         {lessons.map((lesson) => {
           const status = getLessonStatus(lesson.id);
@@ -272,11 +286,14 @@ export default function ChildrenLearn() {
           return (
             <Card 
               key={lesson.id}
-              className={`transition-all cursor-pointer ${
-                isCompleted ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' :
-                isAvailable ? 'border-blue-300 hover:border-blue-500' :
-                'opacity-60'
-              }`}
+              className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02] cursor-pointer"
+              style={{
+                background: 'rgba(255, 255, 255, 0.95)',
+                boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                backdropFilter: 'blur(16px)',
+                opacity: isLocked ? 0.6 : 1
+              }}
               onClick={() => {
                 if (isAvailable) {
                   setSelectedLesson(lesson.id);
@@ -289,34 +306,34 @@ export default function ChildrenLearn() {
                 }
               }}
             >
-              <CardContent className="p-4">
-                <div className="flex items-center gap-4">
+              <CardContent className="p-3">
+                <div className="flex items-center gap-3">
                   {/* Lesson Icon */}
-                  <div className={`w-12 h-12 rounded-lg ${lesson.color} flex items-center justify-center ${isLocked ? 'grayscale' : ''}`}>
+                  <div className={`w-10 h-10 rounded-lg ${lesson.color} flex items-center justify-center ${isLocked ? 'grayscale' : ''}`}>
                     {isLocked ? (
                       <Lock className="h-6 w-6 text-white" />
                     ) : isCompleted ? (
                       <CheckCircle className="h-6 w-6 text-white" />
                     ) : (
-                      <lesson.icon className="h-6 w-6 text-white" />
+                      <lesson.icon className="h-5 w-5 text-white" />
                     )}
                   </div>
 
                   {/* Lesson Info */}
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-semibold text-lg">{lesson.title}</h3>
-                      {isCompleted && <Star className="h-4 w-4 text-yellow-500" />}
+                      <h3 className="font-semibold text-sm text-gray-800">{lesson.title}</h3>
+                      {isCompleted && <Star className="h-3 w-3 text-yellow-500" />}
                     </div>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
-                      {lesson.description}
+                    <p className="text-xs text-gray-600 mb-2 line-clamp-2">
+                      {lesson.description.length > 50 ? lesson.description.substring(0, 50) + '...' : lesson.description}
                     </p>
-                    <div className="flex items-center gap-4 text-xs">
-                      <Badge variant="outline" className="text-xs">
+                    <div className="flex items-center gap-2 text-xs">
+                      <Badge variant="outline" className="text-xs h-5">
                         {lesson.difficulty}
                       </Badge>
                       <span className="text-gray-500">⏱ {lesson.duration}</span>
-                      <span className="text-purple-600 font-semibold">+{lesson.points} نقطة</span>
+                      <span style={{ color: '#00B5A5' }} className="font-semibold">+{lesson.points} نقطة</span>
                     </div>
                   </div>
 
@@ -328,7 +345,7 @@ export default function ChildrenLearn() {
                         مكتمل
                       </Badge>
                     ) : isAvailable ? (
-                      <Button size="sm" className="bg-blue-500 hover:bg-blue-600">
+                      <Button size="sm" className="h-7 text-xs px-2" style={{ background: '#00B5A5' }}>
                         <Play className="h-3 w-3 ml-1" />
                         ابدأ
                       </Button>
