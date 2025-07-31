@@ -14,6 +14,7 @@ import {
   User
 } from "lucide-react";
 import CentralChatAssistant from "@/components/CentralChatAssistant";
+import LanguageToggle from "@/components/LanguageToggle";
 
 interface ChildrenLayoutProps {
   children: React.ReactNode;
@@ -89,19 +90,22 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
         boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)'
       }}>
         <div className="flex items-center justify-between px-4 py-3">
-          {/* Left side - Theme toggle */}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setIsDarkMode(!isDarkMode)}
-            className="p-2 rounded-full transition-colors bg-white/90 hover:bg-white shadow-md"
-          >
-            {isDarkMode ? (
-              <Sun className="h-5 w-5 text-yellow-500" />
-            ) : (
-              <Moon className="h-5 w-5" style={{ color: '#7D5A7C' }} />
-            )}
-          </Button>
+          {/* Left side - Theme toggle and Language toggle */}
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setIsDarkMode(!isDarkMode)}
+              className="p-2 rounded-full transition-colors bg-white/90 hover:bg-white shadow-md"
+            >
+              {isDarkMode ? (
+                <Sun className="h-5 w-5 text-yellow-500" />
+              ) : (
+                <Moon className="h-5 w-5" style={{ color: '#7D5A7C' }} />
+              )}
+            </Button>
+            <LanguageToggle variant="default" size="sm" />
+          </div>
 
           {/* Center - App Title */}
           <h1 className="text-lg font-bold text-gray-800 dark:text-gray-200" style={{ 

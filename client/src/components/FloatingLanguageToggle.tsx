@@ -5,13 +5,13 @@ import { useLanguage } from "@/components/LanguageProvider";
 export default function FloatingLanguageToggle() {
   const { isArabic, toggleLanguage, language } = useLanguage();
   
-  // Hide on wallet type page to avoid covering text
-  if (window.location.pathname === '/wallet-type') {
+  // Only show on wallet type page in top-left corner
+  if (window.location.pathname !== '/wallet-type') {
     return null;
   }
 
   return (
-    <div className="fixed top-4 right-4 z-50">
+    <div className="fixed top-4 left-4 z-50">
       <Button
         variant="ghost"
         size="icon"
