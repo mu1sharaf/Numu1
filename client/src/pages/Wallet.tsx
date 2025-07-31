@@ -47,7 +47,6 @@ export default function Wallet() {
       });
       setIsTransferOpen(false);
       setTransferAmount("");
-      // Refresh all balance-related data immediately
       refreshBalance();
     },
     onError: (error) => {
@@ -61,7 +60,6 @@ export default function Wallet() {
 
   const topUpMutation = useMutation({
     mutationFn: async (amount: string) => {
-      // Create income transaction - this will automatically update the balance in the backend
       await apiRequest("POST", "/api/transactions", {
         amount,
         type: "income",
@@ -78,7 +76,6 @@ export default function Wallet() {
       });
       setIsTopUpOpen(false);
       setTopUpAmount("");
-      // Refresh all balance-related data immediately
       refreshBalance();
     },
     onError: (error) => {
@@ -110,7 +107,6 @@ export default function Wallet() {
       return;
     }
 
-    // Update balance optimistically for immediate UI feedback
     updateBalanceOptimistically(amount, false);
 
     transferMutation.mutate({
@@ -144,116 +140,148 @@ export default function Wallet() {
       return;
     }
 
-    // Update balance optimistically for immediate UI feedback
     updateBalanceOptimistically(amount, true);
-    
     topUpMutation.mutate(topUpAmount);
   };
 
   return (
     <Layout>
       <div className="p-6 space-y-6">
-        {/* Balance Card */}
-        <Card className="bg-gradient-to-r from-primary to-purple-600 text-white border-0">
-          <CardContent className="p-6 bg-[#71c44182]">
-            <div className="text-center">
-              <p className="text-sm opacity-90 mb-2">رصيدك الحالي</p>
-              <p className="text-4xl font-bold mb-4">
+        {/* Premium Bank Card */}
+        <Card className="relative overflow-hidden border-0 shadow-2xl">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#8B4513] via-[#A0522D] to-[#D2691E] opacity-95"></div>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-16 translate-x-16"></div>
+          <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-12 -translate-x-12"></div>
+          <CardContent className="relative p-8 text-white">
+            {/* Bank Logo & Name */}
+            <div className="flex justify-between items-start mb-8">
+              <div>
+                <h3 className="text-xl font-bold text-white">بنك الإنماء</h3>
+                <p className="text-sm text-white/80">ALINMA BANK</p>
+              </div>
+              <div className="w-12 h-8 bg-white/20 rounded backdrop-blur-sm flex items-center justify-center">
+                <div className="w-8 h-6 bg-gradient-to-r from-yellow-400 to-orange-500 rounded"></div>
+              </div>
+            </div>
+            
+            {/* Balance */}
+            <div className="mb-8">
+              <p className="text-sm text-white/80 mb-2">الرصيد المتاح</p>
+              <p className="text-4xl font-bold tracking-wider">
                 {formatCurrencyWithSymbol(parseFloat(balance || "0"), "lg")}
               </p>
-              <div className="flex gap-4 justify-center">
-                <Dialog open={isTransferOpen} onOpenChange={setIsTransferOpen}>
-                  <DialogTrigger asChild>
-                    <Button variant="secondary" className="flex-1 max-w-32">
-                      <Send className="w-4 h-4 ml-2" />
-                      تحويل
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent>
-                    <DialogHeader>
-                      <DialogTitle>إجراء تحويل</DialogTitle>
-                    </DialogHeader>
-                    <div className="space-y-4">
-                      <div>
-                        <Label htmlFor="amount">المبلغ</Label>
-                        <Input
-                          id="amount"
-                          type="number"
-                          placeholder="0.00"
-                          value={transferAmount}
-                          onChange={(e) => setTransferAmount(e.target.value)}
-                        />
-                      </div>
-                      <div>
-                        <Label htmlFor="category">الفئة</Label>
-                        <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                          <SelectTrigger>
-                            <SelectValue placeholder="اختر الفئة" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {categories.map((category) => (
-                              <SelectItem key={category.id} value={category.id}>
-                                {category.nameAr || category.name}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <Button 
-                        onClick={handleTransfer} 
-                        className="w-full"
-                        disabled={transferMutation.isPending}
-                      >
-                        {transferMutation.isPending ? "جاري التحويل..." : "تأكيد التحويل"}
-                      </Button>
-                    </div>
-                  </DialogContent>
-                </Dialog>
-
-                <Dialog open={isTopUpOpen} onOpenChange={setIsTopUpOpen}>
-                  <DialogTrigger asChild>
-                    <Button variant="secondary" className="flex-1 max-w-32">
-                      <Plus className="w-4 h-4 ml-2" />
-                      شحن
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent>
-                    <DialogHeader>
-                      <DialogTitle>شحن الرصيد</DialogTitle>
-                    </DialogHeader>
-                    <div className="space-y-4">
-                      <div>
-                        <Label htmlFor="topup-amount">المبلغ</Label>
-                        <Input
-                          id="topup-amount"
-                          type="number"
-                          placeholder="0.00"
-                          value={topUpAmount}
-                          onChange={(e) => setTopUpAmount(e.target.value)}
-                        />
-                      </div>
-                      <div className="grid grid-cols-3 gap-2">
-                        {["100", "200", "500"].map((amount) => (
-                          <Button
-                            key={amount}
-                            variant="outline"
-                            onClick={() => setTopUpAmount(amount)}
-                          >
-                            {formatCurrencyWithSymbol(parseInt(amount), "sm")}
-                          </Button>
-                        ))}
-                      </div>
-                      <Button 
-                        onClick={handleTopUp} 
-                        className="w-full"
-                        disabled={topUpMutation.isPending}
-                      >
-                        {topUpMutation.isPending ? "جاري الشحن..." : "تأكيد الشحن"}
-                      </Button>
-                    </div>
-                  </DialogContent>
-                </Dialog>
+            </div>
+            
+            {/* Card Details */}
+            <div className="flex justify-between items-end mb-6">
+              <div>
+                <p className="text-xs text-white/60 mb-1">حامل البطاقة</p>
+                <p className="text-lg font-medium">{user?.name || 'مستخدم نمو'}</p>
               </div>
+              <div className="text-right">
+                <p className="text-xs text-white/60 mb-1">تاريخ الانتهاء</p>
+                <p className="text-lg font-mono">12/28</p>
+              </div>
+            </div>
+            
+            {/* Card Number (Masked) */}
+            <div className="mb-8">
+              <p className="text-lg font-mono tracking-widest">•••• •••• •••• 1234</p>
+            </div>
+            
+            {/* Action Buttons */}
+            <div className="flex gap-4">
+              <Dialog open={isTransferOpen} onOpenChange={setIsTransferOpen}>
+                <DialogTrigger asChild>
+                  <Button variant="secondary" className="flex-1 max-w-32 bg-white/20 hover:bg-white/30 border-0 text-white">
+                    <Send className="w-4 h-4 ml-2" />
+                    تحويل
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>إجراء تحويل</DialogTitle>
+                  </DialogHeader>
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="amount">المبلغ</Label>
+                      <Input
+                        id="amount"
+                        type="number"
+                        placeholder="0.00"
+                        value={transferAmount}
+                        onChange={(e) => setTransferAmount(e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="category">الفئة</Label>
+                      <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="اختر الفئة" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {categories.map((category) => (
+                            <SelectItem key={category.id} value={category.id}>
+                              {category.nameAr || category.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <Button 
+                      onClick={handleTransfer} 
+                      className="w-full"
+                      disabled={transferMutation.isPending}
+                    >
+                      {transferMutation.isPending ? "جاري التحويل..." : "تأكيد التحويل"}
+                    </Button>
+                  </div>
+                </DialogContent>
+              </Dialog>
+
+              <Dialog open={isTopUpOpen} onOpenChange={setIsTopUpOpen}>
+                <DialogTrigger asChild>
+                  <Button variant="secondary" className="flex-1 max-w-32 bg-white/20 hover:bg-white/30 border-0 text-white">
+                    <Plus className="w-4 h-4 ml-2" />
+                    شحن
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>شحن الرصيد</DialogTitle>
+                  </DialogHeader>
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="topup-amount">المبلغ</Label>
+                      <Input
+                        id="topup-amount"
+                        type="number"
+                        placeholder="0.00"
+                        value={topUpAmount}
+                        onChange={(e) => setTopUpAmount(e.target.value)}
+                      />
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {["100", "200", "500"].map((amount) => (
+                        <Button
+                          key={amount}
+                          variant="outline"
+                          onClick={() => setTopUpAmount(amount)}
+                        >
+                          {formatCurrencyWithSymbol(parseInt(amount), "sm")}
+                        </Button>
+                      ))}
+                    </div>
+                    <Button 
+                      onClick={handleTopUp} 
+                      className="w-full"
+                      disabled={topUpMutation.isPending}
+                    >
+                      {topUpMutation.isPending ? "جاري الشحن..." : "تأكيد الشحن"}
+                    </Button>
+                  </div>
+                </DialogContent>
+              </Dialog>
             </div>
           </CardContent>
         </Card>
