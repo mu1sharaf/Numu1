@@ -50,15 +50,15 @@ export default function WalletType() {
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <TrendingUp className="w-4 h-4" />
-                      <span>إدارة كاملة للحسابات</span>
+                      <span>{t("walletType.adultFeature1")}</span>
                     </div>
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <Users className="w-4 h-4" />
-                      <span>إنشاء محافظ للأطفال</span>
+                      <span>{t("walletType.adultFeature2")}</span>
                     </div>
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <BarChart3 className="w-4 h-4" />
-                      <span>تقارير مالية ذكية</span>
+                      <span>{t("walletType.adultFeature3")}</span>
                     </div>
                   </div>
 
@@ -90,15 +90,15 @@ export default function WalletType() {
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <Shield className="w-4 h-4" />
-                      <span>ألعاب تعليمية ممتعة</span>
+                      <span>{t("walletType.childFeature1")}</span>
                     </div>
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <Settings className="w-4 h-4" />
-                      <span>حصالة رقمية آمنة</span>
+                      <span>{t("walletType.childFeature2")}</span>
                     </div>
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <Users className="w-4 h-4" />
-                      <span>رقابة أبوية كاملة</span>
+                      <span>{t("walletType.childFeature3")}</span>
                     </div>
                   </div>
 
