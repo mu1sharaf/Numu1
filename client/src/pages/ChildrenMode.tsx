@@ -91,57 +91,57 @@ export default function ChildrenMode() {
     <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900 transition-all duration-1000 ease-in-out">
       <ChildrenTopBar />
       
-      <div className="container mx-auto p-4 space-y-3">
-        {/* Welcome Header - مصغر */}
-        <Card className="bg-gradient-to-r from-yellow-400 to-orange-500 dark:from-purple-600 dark:to-indigo-700 border-0 text-white transition-all duration-1000 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-2xl">
-          <CardContent className="p-3">
+      <div className="container mx-auto px-2 py-3 space-y-2 max-w-md">
+        {/* Welcome Header - iPhone 16 optimized */}
+        <Card className="bg-gradient-to-r from-yellow-400 to-orange-500 dark:from-purple-600 dark:to-indigo-700 border-0 text-white transition-all duration-500 ease-in-out shadow-md">
+          <CardContent className="p-2">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-lg font-bold mb-1">
+                <h1 className="text-sm font-bold mb-0.5">
                   أهلاً {(user as any)?.firstName || "صغيري"}! 👋
                 </h1>
-                <p className="text-sm opacity-90">
+                <p className="text-xs opacity-90">
                   محفظتي الذكية للأطفال
                 </p>
               </div>
               <div className="text-right">
-                <div className="text-base font-bold">{childData.points} نقطة</div>
+                <div className="text-sm font-bold">{childData.points} نقطة</div>
                 <div className="text-xs opacity-90">{childData.streak} يوم متتالي</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Balance Card - مصغر */}
-        <Card className="bg-gradient-to-r from-green-400 to-blue-500 dark:from-emerald-600 dark:to-teal-700 border-0 text-white transition-all duration-1000 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-2xl">
+        {/* Balance Card - iPhone 16 optimized */}
+        <Card className="bg-gradient-to-r from-green-400 to-blue-500 dark:from-emerald-600 dark:to-teal-700 border-0 text-white transition-all duration-500 ease-in-out shadow-md">
           <CardContent className="p-2">
             <div className="text-center">
-              <Coins className="h-6 w-6 mx-auto mb-2" />
-              <div className="text-lg font-bold mb-1 flex items-center justify-center gap-2">
+              <Coins className="h-4 w-4 mx-auto mb-1" />
+              <div className="text-base font-bold mb-0.5 flex items-center justify-center gap-1">
                 {childData.balance.toFixed(2)} <RiyalSymbol size="sm" />
               </div>
-              <p className="text-sm opacity-90">رصيدي الحالي</p>
+              <p className="text-xs opacity-90">رصيدي الحالي</p>
             </div>
           </CardContent>
         </Card>
 
-        {/* Kids Bank Card */}
-        <Card className="bg-gradient-to-br from-pink-400 via-purple-400 to-blue-400 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white overflow-hidden relative transition-all duration-1000 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-2xl">
+        {/* Kids Bank Card - iPhone 16 optimized */}
+        <Card className="bg-gradient-to-br from-pink-400 via-purple-400 to-blue-400 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white overflow-hidden relative transition-all duration-500 ease-in-out shadow-md">
           <CardContent className="p-2">
-            <div className="flex justify-between items-start mb-3">
+            <div className="flex justify-between items-start mb-2">
               <div>
-                <p className="text-sm font-medium opacity-90">بطاقة الأطفال</p>
+                <p className="text-xs font-medium opacity-90">بطاقة الأطفال</p>
                 <p className="text-xs opacity-75">بنك الإنماء</p>
               </div>
               <div className="text-right">
-                <div className="w-8 h-6 bg-white/20 rounded flex items-center justify-center">
-                  <div className="w-4 h-3 bg-white/40 rounded-sm"></div>
+                <div className="w-6 h-4 bg-white/20 rounded flex items-center justify-center">
+                  <div className="w-3 h-2 bg-white/40 rounded-sm"></div>
                 </div>
               </div>
             </div>
             
-            <div className="mb-3">
-              <div className="text-lg font-bold tracking-wider">
+            <div className="mb-2">
+              <div className="text-sm font-bold tracking-wider">
                 •••• •••• •••• 1234
               </div>
             </div>
@@ -149,92 +149,92 @@ export default function ChildrenMode() {
             <div className="flex justify-between items-end">
               <div>
                 <p className="text-xs opacity-75">اسم الطفل</p>
-                <p className="text-sm font-semibold">{(user as any)?.firstName || "طفلي العزيز"}</p>
+                <p className="text-xs font-semibold">{(user as any)?.firstName || "طفلي العزيز"}</p>
               </div>
               <div className="text-right">
                 <p className="text-xs opacity-75">تاريخ الانتهاء</p>
-                <p className="text-sm font-semibold">12/28</p>
+                <p className="text-xs font-semibold">12/28</p>
               </div>
             </div>
             
             {/* Decorative elements */}
-            <div className="absolute -top-6 -right-6 w-24 h-24 bg-white/10 rounded-full"></div>
-            <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-white/10 rounded-full"></div>
+            <div className="absolute -top-4 -right-4 w-16 h-16 bg-white/10 rounded-full"></div>
+            <div className="absolute -bottom-3 -left-3 w-12 h-12 bg-white/10 rounded-full"></div>
           </CardContent>
         </Card>
 
-        {/* Weekly Progress - قابل للطي */}
+        {/* Weekly Progress - iPhone 16 optimized */}
         <Card>
           <CardHeader 
-            className="pb-2 cursor-pointer"
+            className="pb-1 cursor-pointer"
             onClick={() => toggleSection('weeklyProgress')}
           >
-            <CardTitle className="flex items-center justify-between text-lg">
-              <div className="flex items-center gap-2">
-                <Gamepad2 className="h-5 w-5 text-purple-500" />
+            <CardTitle className="flex items-center justify-between text-sm">
+              <div className="flex items-center gap-1">
+                <Gamepad2 className="h-4 w-4 text-purple-500" />
                 تقدمي هذا الأسبوع
               </div>
               <div className="flex items-center">
                 {expandedSections.weeklyProgress ? 
-                  <ChevronUp className="h-4 w-4" /> : 
-                  <ChevronDown className="h-4 w-4" />
+                  <ChevronUp className="h-3 w-3" /> : 
+                  <ChevronDown className="h-3 w-3" />
                 }
               </div>
             </CardTitle>
           </CardHeader>
           {expandedSections.weeklyProgress && (
-            <CardContent className="space-y-3 pt-0">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="text-center p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
-                  <div className="text-lg font-bold text-red-600">{weeklyProgress.spent}</div>
+            <CardContent className="space-y-2 pt-0">
+              <div className="grid grid-cols-2 gap-2">
+                <div className="text-center p-2 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                  <div className="text-sm font-bold text-red-600">{weeklyProgress.spent}</div>
                   <div className="text-xs">صرفت</div>
                 </div>
-                <div className="text-center p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                  <div className="text-lg font-bold text-green-600">{weeklyProgress.saved}</div>
+                <div className="text-center p-2 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                  <div className="text-sm font-bold text-green-600">{weeklyProgress.saved}</div>
                   <div className="text-xs">وفرت</div>
                 </div>
               </div>
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
+              <div className="space-y-1">
+                <div className="flex justify-between text-xs">
                   <span>باقي من المصروف الأسبوعي</span>
                   <span className="flex items-center gap-1">{weeklyProgress.allowanceLeft} <RiyalSymbol size="sm" /></span>
                 </div>
                 <Progress 
                   value={(weeklyProgress.allowanceLeft / childData.weeklyAllowance) * 100} 
-                  className="h-2"
+                  className="h-1"
                 />
               </div>
             </CardContent>
           )}
         </Card>
 
-        {/* Savings Goals - قابل للطي */}
+        {/* Savings Goals - iPhone 16 optimized */}
         <Card>
           <CardHeader 
-            className="pb-2 cursor-pointer"
+            className="pb-1 cursor-pointer"
             onClick={() => toggleSection('savingsGoals')}
           >
-            <CardTitle className="flex items-center justify-between text-lg">
-              <div className="flex items-center gap-2">
-                <Target className="h-5 w-5 text-blue-500" />
+            <CardTitle className="flex items-center justify-between text-sm">
+              <div className="flex items-center gap-1">
+                <Target className="h-4 w-4 text-blue-500" />
                 أهدافي للادخار
               </div>
               <div className="flex items-center">
                 {expandedSections.savingsGoals ? 
-                  <ChevronUp className="h-4 w-4" /> : 
-                  <ChevronDown className="h-4 w-4" />
+                  <ChevronUp className="h-3 w-3" /> : 
+                  <ChevronDown className="h-3 w-3" />
                 }
               </div>
             </CardTitle>
           </CardHeader>
           {expandedSections.savingsGoals && (
             <CardContent className="pt-0">
-              <div className="grid gap-3">
+              <div className="grid gap-2">
                 {childData.savingsGoals?.length > 0 ? (
                   childData.savingsGoals.map((goal: any) => (
                     <div 
                       key={goal.id}
-                      className={`p-3 rounded-lg border-2 cursor-pointer transition-all ${
+                      className={`p-2 rounded-lg border cursor-pointer transition-all ${
                         selectedGoal === goal.id 
                           ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/20' 
                           : 'border-gray-200 hover:border-purple-300'
@@ -242,31 +242,31 @@ export default function ChildrenMode() {
                       onClick={() => setSelectedGoal(selectedGoal === goal.id ? null : goal.id)}
                     >
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <div className="text-lg">{goal.icon || "🎁"}</div>
+                        <div className="flex items-center gap-1">
+                          <div className="text-sm">{goal.icon || "🎁"}</div>
                           <div>
-                            <div className="font-bold text-sm">{goal.title}</div>
+                            <div className="font-bold text-xs">{goal.title}</div>
                             <div className="text-xs text-gray-600 dark:text-gray-400">
                               <span className="flex items-center gap-1">{goal.currentAmount.toFixed(2)} / {goal.targetAmount.toFixed(2)} <RiyalSymbol size="sm" /></span>
                             </div>
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="text-sm font-bold text-purple-600">
+                          <div className="text-xs font-bold text-purple-600">
                             {Math.round((goal.currentAmount / goal.targetAmount) * 100)}%
                           </div>
                         </div>
                       </div>
                       <Progress 
                         value={(goal.currentAmount / goal.targetAmount) * 100} 
-                        className="mt-2 h-2"
+                        className="mt-1 h-1"
                       />
                     </div>
                   ))
                 ) : (
-                  <div className="text-center py-6">
-                    <Gift className="h-12 w-12 mx-auto mb-3 text-gray-400" />
-                    <p className="text-sm text-gray-500">ابدأ في وضع أهداف للادخار!</p>
+                  <div className="text-center py-3">
+                    <Gift className="h-8 w-8 mx-auto mb-2 text-gray-400" />
+                    <p className="text-xs text-gray-500">ابدأ في وضع أهداف للادخار!</p>
                   </div>
                 )}
               </div>
@@ -274,45 +274,45 @@ export default function ChildrenMode() {
           )}
         </Card>
 
-        {/* Achievement Badges - قابل للطي */}
+        {/* Achievement Badges - iPhone 16 optimized */}
         <Card>
           <CardHeader 
-            className="pb-2 cursor-pointer"
+            className="pb-1 cursor-pointer"
             onClick={() => toggleSection('achievements')}
           >
-            <CardTitle className="flex items-center justify-between text-lg">
-              <div className="flex items-center gap-2">
-                <Trophy className="h-5 w-5 text-yellow-500" />
+            <CardTitle className="flex items-center justify-between text-sm">
+              <div className="flex items-center gap-1">
+                <Trophy className="h-4 w-4 text-yellow-500" />
                 شاراتي المكتسبة
               </div>
               <div className="flex items-center">
                 {expandedSections.achievements ? 
-                  <ChevronUp className="h-4 w-4" /> : 
-                  <ChevronDown className="h-4 w-4" />
+                  <ChevronUp className="h-3 w-3" /> : 
+                  <ChevronDown className="h-3 w-3" />
                 }
               </div>
             </CardTitle>
           </CardHeader>
           {expandedSections.achievements && (
             <CardContent className="pt-0">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 {badges.map((badge, index) => (
                   <div
                     key={index}
-                    className={`p-3 rounded-lg text-center transition-all ${
+                    className={`p-2 rounded-lg text-center transition-all ${
                       badge.earned 
-                        ? 'bg-gradient-to-r from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/30 scale-105' 
+                        ? 'bg-gradient-to-r from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/30' 
                         : 'bg-gray-100 dark:bg-gray-800 opacity-50'
                     }`}
                   >
-                    <div className={`inline-flex items-center justify-center w-10 h-10 rounded-full ${badge.color} ${badge.earned ? '' : 'grayscale'} mb-2`}>
-                      <badge.icon className="h-5 w-5 text-white" />
+                    <div className={`inline-flex items-center justify-center w-6 h-6 rounded-full ${badge.color} ${badge.earned ? '' : 'grayscale'} mb-1`}>
+                      <badge.icon className="h-3 w-3 text-white" />
                     </div>
                     <div className={`text-xs font-medium ${badge.earned ? 'text-gray-900 dark:text-gray-100' : 'text-gray-500'}`}>
                       {badge.name}
                     </div>
                     {badge.earned && (
-                      <Badge className="mt-1 bg-green-500 text-white text-xs">
+                      <Badge className="mt-0.5 bg-green-500 text-white text-xs py-0 px-1 h-4">
                         مكتسبة!
                       </Badge>
                     )}
@@ -323,22 +323,22 @@ export default function ChildrenMode() {
           )}
         </Card>
 
-        {/* Action Buttons */}
-        <div className="grid grid-cols-2 gap-3">
+        {/* Action Buttons - iPhone 16 optimized */}
+        <div className="grid grid-cols-2 gap-2">
           <Button 
             size="sm"
             onClick={() => window.location.href = '/children/piggy-bank'}
-            className="h-10 bg-gradient-to-r from-purple-500 to-pink-500 dark:from-purple-600 dark:to-pink-600 hover:from-purple-600 hover:to-pink-600 dark:hover:from-purple-700 dark:hover:to-pink-700 text-white font-bold text-sm"
+            className="h-8 bg-gradient-to-r from-purple-500 to-pink-500 dark:from-purple-600 dark:to-pink-600 hover:from-purple-600 hover:to-pink-600 dark:hover:from-purple-700 dark:hover:to-pink-700 text-white font-bold text-xs"
           >
-            <Wallet className="h-4 w-4 ml-2" />
+            <Wallet className="h-3 w-3 ml-1" />
             أضف لحصالتي
           </Button>
           <Button 
             size="sm"
             onClick={() => window.location.href = '/children/calculator'}
-            className="h-10 bg-gradient-to-r from-indigo-500 to-blue-500 dark:from-indigo-600 dark:to-blue-600 hover:from-indigo-600 hover:to-blue-600 dark:hover:from-indigo-700 dark:hover:to-blue-700 text-white font-bold text-sm"
+            className="h-8 bg-gradient-to-r from-indigo-500 to-blue-500 dark:from-indigo-600 dark:to-blue-600 hover:from-indigo-600 hover:to-blue-600 dark:hover:from-indigo-700 dark:hover:to-blue-700 text-white font-bold text-xs"
           >
-            <Calculator className="h-4 w-4 ml-2" />
+            <Calculator className="h-3 w-3 ml-1" />
             حاسبة الادخار
           </Button>
         </div>
