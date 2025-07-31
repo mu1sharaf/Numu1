@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Layout from "@/components/Layout";
 import { useToast } from "@/hooks/use-toast";
+import { useBalance } from "@/hooks/useBalance";
 import { apiRequest } from "@/lib/queryClient";
 import { formatCurrency, formatCurrencyWithSymbol } from "@/lib/utils";
 import { Send, Plus, History, TrendingDown, TrendingUp } from "lucide-react";
@@ -21,10 +22,7 @@ export default function Wallet() {
   const [selectedCategory, setSelectedCategory] = useState("");
   const { toast } = useToast();
   const queryClient = useQueryClient();
-
-  const { data: user } = useQuery<any>({
-    queryKey: ["/api/auth/user"],
-  });
+  const { user, balance, refreshBalance, updateBalanceOptimistically } = useBalance();
 
   const { data: transactions = [] } = useQuery<any[]>({
     queryKey: ["/api/transactions"],
@@ -49,8 +47,8 @@ export default function Wallet() {
       });
       setIsTransferOpen(false);
       setTransferAmount("");
-      queryClient.invalidateQueries({ queryKey: ["/api/transactions"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      // Refresh all balance-related data immediately
+      refreshBalance();
     },
     onError: (error) => {
       toast({
@@ -80,8 +78,8 @@ export default function Wallet() {
       });
       setIsTopUpOpen(false);
       setTopUpAmount("");
-      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/transactions"] });
+      // Refresh all balance-related data immediately
+      refreshBalance();
     },
     onError: (error) => {
       toast({
@@ -103,7 +101,7 @@ export default function Wallet() {
     }
 
     const amount = parseFloat(transferAmount);
-    if (amount <= 0 || amount > parseFloat(user?.balance || "0")) {
+    if (amount <= 0 || amount > parseFloat(balance || "0")) {
       toast({
         title: "مبلغ غير صحيح",
         description: "يرجى إدخال مبلغ صحيح ومتاح في الرصيد",
@@ -111,6 +109,9 @@ export default function Wallet() {
       });
       return;
     }
+
+    // Update balance optimistically for immediate UI feedback
+    updateBalanceOptimistically(amount, false);
 
     transferMutation.mutate({
       amount: transferAmount,
@@ -143,6 +144,9 @@ export default function Wallet() {
       return;
     }
 
+    // Update balance optimistically for immediate UI feedback
+    updateBalanceOptimistically(amount, true);
+    
     topUpMutation.mutate(topUpAmount);
   };
 
@@ -155,7 +159,7 @@ export default function Wallet() {
             <div className="text-center">
               <p className="text-sm opacity-90 mb-2">رصيدك الحالي</p>
               <p className="text-4xl font-bold mb-4">
-                {formatCurrencyWithSymbol(parseFloat(user?.balance || "0"), "lg")}
+                {formatCurrencyWithSymbol(parseFloat(balance || "0"), "lg")}
               </p>
               <div className="flex gap-4 justify-center">
                 <Dialog open={isTransferOpen} onOpenChange={setIsTransferOpen}>

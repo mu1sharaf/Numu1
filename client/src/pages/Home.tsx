@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import Layout from "@/components/Layout";
 import { useTheme } from "@/components/ThemeProvider";
+import { useBalance } from "@/hooks/useBalance";
 import { 
   Bell, 
   Moon, 
@@ -48,8 +49,9 @@ export default function Home() {
   const [isEducationExpanded, setIsEducationExpanded] = useState(false);
   const [isSavingsExpanded, setIsSavingsExpanded] = useState(false);
   const [, setLocation] = useLocation();
+  const { user, balance, isLoading: isBalanceLoading, rawDashboardData } = useBalance();
   
-  const { data: dashboardData, isLoading, refetch: refetchDashboard } = useQuery({
+  const { data: dashboardData, isLoading } = useQuery({
     queryKey: ["/api/dashboard"],
     refetchInterval: 5000, // Refetch every 5 seconds to keep balance updated
   });
@@ -58,7 +60,7 @@ export default function Home() {
     queryKey: ["/api/insights"],
   });
 
-  if (isLoading) {
+  if (isLoading || isBalanceLoading) {
     return (
       <Layout>
         <div className="p-6 space-y-4">
@@ -70,7 +72,7 @@ export default function Home() {
     );
   }
 
-  const user = (dashboardData as any)?.user;
+  const dashboardUser = (dashboardData as any)?.user || user;
   const recentTransactions = (dashboardData as any)?.recentTransactions || [];
   const savingsGoals = (dashboardData as any)?.savingsGoals || [];
   const categorySpending = (dashboardData as any)?.categorySpending || [];
@@ -100,8 +102,8 @@ export default function Home() {
               <div>
                 <p className="text-sm opacity-90">مرحباً في نمو،</p>
                 <p className="font-bold text-lg">
-                  {user?.firstName && user?.lastName 
-                    ? `${user.firstName} ${user.lastName}` 
+                  {dashboardUser?.firstName && dashboardUser?.lastName 
+                    ? `${dashboardUser.firstName} ${dashboardUser.lastName}` 
                     : "العضو المميز"
                   }
                 </p>
@@ -139,7 +141,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-4xl font-bold mb-3">
-                {formatCurrencyWithSymbol(parseFloat(user?.balance || "1500"), "lg")}
+                {formatCurrencyWithSymbol(parseFloat(balance || "1500"), "lg")}
               </p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
