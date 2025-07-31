@@ -14,6 +14,9 @@ export function formatCurrency(amount: number, currency: string = "SAR"): string
   }).format(amount);
 }
 
+// Re-export formatCurrencyWithSymbol for backward compatibility
+export { formatCurrencyWithSymbol, formatCurrencyAmount } from './formatCurrencyWithSymbol';
+
 export function formatNumber(number: number): string {
   return new Intl.NumberFormat('ar-SA').format(number);
 }

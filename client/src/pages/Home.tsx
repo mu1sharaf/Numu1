@@ -35,11 +35,10 @@ import {
   Calculator,
   Users
 } from "lucide-react";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, formatCurrencyWithSymbol } from "@/lib/utils";
 import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 import { useLocation } from "wouter";
 import CentralChatAssistant from "@/components/CentralChatAssistant";
-import { formatCurrencyWithSymbol } from "@/lib/formatCurrencyWithSymbol";
 import RiyalSymbol from "@/components/RiyalSymbol";
 
 export default function Home() {

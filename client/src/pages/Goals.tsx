@@ -9,9 +9,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import Layout from "@/components/Layout";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, formatCurrencyWithSymbol } from "@/lib/utils";
 import { Target, Plus, TrendingUp, Calendar, CheckCircle } from "lucide-react";
-import { formatCurrencyWithSymbol } from "@/lib/formatCurrencyWithSymbol";
 import RiyalSymbol from "@/components/RiyalSymbol";
 
 export default function Goals() {
@@ -113,9 +112,9 @@ export default function Goals() {
   };
 
   const totalGoals = savingsGoals.length;
-  const completedGoals = savingsGoals.filter(goal => goal.isCompleted).length;
-  const totalSaved = savingsGoals.reduce((sum, goal) => sum + parseFloat(goal.currentAmount), 0);
-  const totalTarget = savingsGoals.reduce((sum, goal) => sum + parseFloat(goal.targetAmount), 0);
+  const completedGoals = savingsGoals.filter((goal: any) => goal.isCompleted).length;
+  const totalSaved = savingsGoals.reduce((sum: number, goal: any) => sum + parseFloat(goal.currentAmount), 0);
+  const totalTarget = savingsGoals.reduce((sum: number, goal: any) => sum + parseFloat(goal.targetAmount), 0);
 
   return (
     <Layout>
@@ -248,7 +247,7 @@ export default function Goals() {
         {/* Enhanced Goals List with Modern Design */}
         <div className="space-y-6">
           {savingsGoals.length > 0 ? (
-            savingsGoals.map((goal) => {
+            savingsGoals.map((goal: any) => {
               const progress = (parseFloat(goal.currentAmount) / parseFloat(goal.targetAmount)) * 100;
               const remaining = parseFloat(goal.targetAmount) - parseFloat(goal.currentAmount);
               
@@ -354,7 +353,7 @@ export default function Goals() {
                 <p className="text-gray-600 dark:text-gray-400 mb-4">
                   ابدأ بإنشاء هدف ادخار لتتبع تقدمك المالي
                 </p>
-                <Button onClick={() => setIsCreateGoalDialogOpen(true)}>
+                <Button onClick={() => setIsAddGoalOpen(true)}>
                   <Plus className="w-4 h-4 ml-2" />
                   إنشاء هدف أول
                 </Button>

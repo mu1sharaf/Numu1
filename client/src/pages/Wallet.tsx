@@ -9,9 +9,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import Layout from "@/components/Layout";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, formatCurrencyWithSymbol } from "@/lib/utils";
 import { Send, Plus, History, TrendingDown, TrendingUp } from "lucide-react";
-import { formatCurrencyWithSymbol } from "@/lib/formatCurrencyWithSymbol";
 import RiyalSymbol from "@/components/RiyalSymbol";
 
 export default function Wallet() {
