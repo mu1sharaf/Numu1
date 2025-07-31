@@ -152,7 +152,7 @@ export default function Wallet() {
           <div className="absolute inset-0 bg-gradient-to-br from-[#8B4513] via-[#A0522D] to-[#D2691E] opacity-95"></div>
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-16 translate-x-16"></div>
           <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-12 -translate-x-12"></div>
-          <CardContent className="relative p-8 text-white">
+          <CardContent className="relative p-8 text-white bg-[#009286fa]">
             {/* Bank Logo & Name */}
             <div className="flex justify-between items-start mb-8">
               <div>
