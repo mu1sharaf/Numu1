@@ -283,6 +283,15 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Adult Digital Awareness Center**: Enhanced with navigation controls, YouTube video integration, and tabbed interface for videos and interactive quiz
 - ✓ **Educational Video Content**: Integrated 6 fraud prevention videos in Digital Awareness section and moved 2 savings education videos to Education/Savings section with thumbnail previews and external link functionality
 - ✓ **Interactive Security Quiz**: Added 5-question digital security quiz with scoring system and educational feedback for adult users
+
+### Latest Updates (July 31, 2025) - Zapier AI Integration
+- ✓ **Zapier Webhook Integration**: Replaced local AI responses with external Zapier webhook chatbot system
+- ✓ **Smart Assistant Upgrade**: AI assistant now powered by https://hooks.zapier.com/hooks/catch/24031910/u4h5o4b/ webhook
+- ✓ **Contextual Data Sharing**: Enhanced payload includes user details, balance, mode (adult/child), and transaction context
+- ✓ **Bilingual Support**: Maintains Arabic language preference and culturally appropriate responses 
+- ✓ **Error Resilience**: Added fallback responses for webhook failures with graceful error handling
+- ✓ **Real-time Processing**: User messages sent instantly to external AI service for advanced financial guidance
+- ✓ **Comprehensive Context**: Webhook receives user balance, wallet type, timestamp, and app identification for personalized responses
 - ✓ **Navigation Consistency**: Both children's and adult digital awareness sections now have consistent navigation controls preventing users from getting stuck
 - ✓ **Complete Wallet Separation**: Implemented full independence between adult and children's wallets with separate balances, goals, and transactions
 - ✓ **Parental Oversight System**: Created dedicated parental oversight page for monitoring children's financial activities without direct intervention

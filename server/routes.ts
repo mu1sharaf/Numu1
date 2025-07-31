@@ -730,52 +730,73 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // AI Assistant endpoints
+  // AI Assistant endpoints - Zapier Integration
   app.post('/api/ai-chat', demoMiddleware, async (req: any, res) => {
     try {
       const { message, mode, context } = req.body;
       const userId = req.user.claims.sub;
 
-      // Simulate AI response based on mode and context
+      // Get user info for context
+      const user = await storage.getUser(userId);
+      
+      // Prepare payload for Zapier webhook
+      const zapierPayload = {
+        message: message,
+        mode: mode || 'adult', // 'child' or 'adult'
+        context: context || {},
+        userId: userId,
+        userName: user?.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : 'مستخدم',
+        userBalance: mode === 'child' ? user?.childBalance : user?.balance,
+        timestamp: new Date().toISOString(),
+        language: 'ar', // Arabic language
+        app: 'نمو - Alinma Bank'
+      };
+
+      console.log('Sending to Zapier webhook:', zapierPayload);
+
+      // Send to Zapier webhook
+      const zapierResponse = await fetch('https://hooks.zapier.com/hooks/catch/24031910/u4h5o4b/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(zapierPayload)
+      });
+
+      if (!zapierResponse.ok) {
+        throw new Error(`Zapier webhook failed: ${zapierResponse.status}`);
+      }
+
+      const zapierResult = await zapierResponse.json();
+      console.log('Zapier response:', zapierResult);
+
+      // Extract AI response from Zapier result
       let aiResponse = "";
       let category = "general";
 
-      if (mode === 'child') {
-        // Child-safe responses
-        if (message.includes('ادخر') || message.includes('أوفر')) {
-          aiResponse = "الادخار رائع! 🌟 ابدأ بوضع نقودك في حصالة جميلة. كل ريال تدخره يقربك من هدفك!";
-          category = "recommendation";
-        } else if (message.includes('اشتري') || message.includes('أريد شراء')) {
-          aiResponse = "فكر أولاً: هل تحتاج هذا الشيء فعلاً؟ إذا كان الجواب نعم، وإذا كان لديك مال كافٍ، يمكنك شراؤه! 🤔💭";
-          category = "recommendation";
-        } else if (message.includes('نقود') || message.includes('مال')) {
-          aiResponse = "النقود مهمة لشراء ما نحتاجه! تعلم كيف تدخر وتنفق بحكمة. هل تريد أن أعلمك لعبة ادخار؟ 🎮💰";
-          category = "general";
-        } else {
-          aiResponse = "سؤال رائع! المال مثل البذرة - إذا اعتنيت به ووفرته، سينمو ويساعدك في المستقبل! 🌱✨";
-          category = "general";
-        }
+      if (zapierResult && zapierResult.response) {
+        aiResponse = zapierResult.response;
+        category = zapierResult.category || "general";
       } else {
-        // Adult responses
-        if (message.includes('توصية') || message.includes('نصيحة')) {
-          aiResponse = "بناءً على تحليل إنفاقك، أنصحك بتوفير 20% من دخلك الشهري، وتقليل الإنفاق على الترفيه بنسبة 15%. هذا سيحسن وضعك المالي خلال 3 أشهر.";
-          category = "recommendation";
-        } else if (message.includes('تحذير') || message.includes('أمان')) {
-          aiResponse = "تم رصد 3 معاملات غير اعتيادية في حسابك الأسبوع الماضي. يرجى مراجعة كشف حسابك والتأكد من جميع العمليات.";
-          category = "warning";
-        } else if (message.includes('تحلل') || message.includes('إنفاق')) {
-          aiResponse = "تحليل الإنفاق: 40% طعام، 25% مواصلات، 20% ترفيه، 15% أخرى. الترفيه مرتفع قليلاً - يمكن تقليله إلى 15% لتحسين الادخار.";
-          category = "recommendation";
-        } else {
-          aiResponse = "مرحباً! أنا هنا لمساعدتك في إدارة أموالك بذكاء. يمكنني تقديم توصيات مالية وتنبيهات أمنية. كيف يمكنني مساعدتك اليوم؟";
-          category = "general";
-        }
+        // Fallback response if Zapier doesn't return proper format
+        aiResponse = mode === 'child' 
+          ? "مرحباً! أنا مساعدك المالي الذكي 🤖 كيف يمكنني مساعدتك اليوم؟"
+          : "أهلاً بك! أنا المساعد المالي الذكي من بنك الإنماء. كيف يمكنني مساعدتك في إدارة أموالك؟";
       }
 
       res.json({ message: aiResponse, category });
     } catch (error) {
-      console.error("Error in AI chat:", error);
-      res.status(500).json({ message: "Failed to get AI response" });
+      console.error("Error in Zapier AI chat:", error);
+      
+      // Fallback response in case of error
+      const fallbackMessage = req.body.mode === 'child'
+        ? "عذراً، المساعد غير متاح حالياً. حاول مرة أخرى لاحقاً! 🤖"
+        : "عذراً، حدث خطأ في الاتصال بالمساعد الذكي. يرجى المحاولة لاحقاً.";
+      
+      res.json({ 
+        message: fallbackMessage, 
+        category: "error" 
+      });
     }
   });
 
