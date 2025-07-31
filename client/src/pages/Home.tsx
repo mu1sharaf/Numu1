@@ -41,6 +41,7 @@ import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 import { useLocation } from "wouter";
 import CentralChatAssistant from "@/components/CentralChatAssistant";
 import RiyalSymbol from "@/components/RiyalSymbol";
+import LanguageToggle from "@/components/LanguageToggle";
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
@@ -81,8 +82,12 @@ export default function Home() {
 
   return (
     <Layout>
-      {/* Header */}
-      <header className="gradient-alinma text-white p-6 rounded-b-3xl relative overflow-hidden">
+      <LanguageToggle />
+      {/* Header - Green & Beige Theme */}
+      <header className="text-white p-6 rounded-b-3xl relative overflow-hidden" style={{
+        background: 'linear-gradient(135deg, #6E8A5F 0%, #7D9A6E 50%, #94AD81 100%)',
+        boxShadow: '0 8px 32px rgba(110, 138, 95, 0.3)'
+      }}>
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-4 right-4 w-24 h-24 border border-white/20 rounded-full"></div>

@@ -22,6 +22,7 @@ import RiyalSymbol from "@/components/RiyalSymbol";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import ChildrenTopBar from "@/components/ChildrenTopBar";
+import LanguageToggle from "@/components/LanguageToggle";
 
 export default function ChildrenPiggyBank() {
   const { user } = useAuth();

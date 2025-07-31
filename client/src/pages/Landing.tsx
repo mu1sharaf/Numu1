@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { TrendingUp, ArrowUpRight, BookOpen, BarChart3 } from "lucide-react";
 import Layout from "@/components/Layout";
+import LanguageToggle from "@/components/LanguageToggle";
 import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 
 export default function Landing() {
@@ -12,7 +13,10 @@ export default function Landing() {
 
   return (
     <Layout showNavigation={false}>
-      <div className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden" style={{ backgroundColor: '#FDF9F6' }}>
+      <LanguageToggle />
+      <div className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden" style={{ 
+        background: 'linear-gradient(135deg, #F7FAF5 0%, #FDF9F6 50%, #E8F0E3 100%)'
+      }}>
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-10 w-32 h-32 border border-white/20 rounded-full"></div>

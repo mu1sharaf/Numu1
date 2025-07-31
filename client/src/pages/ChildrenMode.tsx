@@ -107,11 +107,18 @@ export default function ChildrenMode() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900 transition-all duration-1000 ease-in-out">
+    <div className="min-h-screen childish-card transition-all duration-1000 ease-in-out" style={{
+      background: 'linear-gradient(135deg, #F7FAF5 0%, #E8F0E3 20%, #D9E6CE 40%, #F7FAF5 60%, #FDF9F6 80%, #E8F0E3 100%)',
+      position: 'relative'
+    }}>
       <div className="container mx-auto px-3 py-2 space-y-3 max-w-md">
         
-        {/* Welcome Header - Compact Size */}
-        <Card className="bg-gradient-to-r from-yellow-400 to-orange-500 dark:from-purple-600 dark:to-indigo-700 border-0 text-white transition-all duration-500 ease-in-out shadow-md">
+        {/* Welcome Header - Green & Beige Childish */}
+        <Card className="border-0 text-white transition-all duration-500 ease-in-out childish-card" style={{
+          background: 'linear-gradient(135deg, #6E8A5F 0%, #7D9A6E 50%, #94AD81 100%)',
+          boxShadow: '0 8px 25px rgba(110, 138, 95, 0.3)',
+          border: '3px solid #FFFFFF'
+        }}>
           <CardContent className="p-3">
             <div className="flex items-center justify-between">
               <div>
@@ -133,8 +140,12 @@ export default function ChildrenMode() {
         {/* Financial IQ Meter - Near Top of Dashboard */}
         <FinancialIQMeter data={financialIQData} />
 
-        {/* Balance Card - Compact Size */}
-        <Card className="bg-gradient-to-r from-green-400 to-blue-500 dark:from-emerald-600 dark:to-teal-700 border-0 text-white transition-all duration-500 ease-in-out shadow-md">
+        {/* Balance Card - Green & Beige Childish */}
+        <Card className="border-0 text-white transition-all duration-500 ease-in-out childish-card" style={{
+          background: 'linear-gradient(135deg, #7D9A6E 0%, #94AD81 50%, #B8C7A7 100%)',
+          boxShadow: '0 8px 25px rgba(110, 138, 95, 0.3)',
+          border: '3px solid #FFFFFF'
+        }}>
           <CardContent className="p-3">
             <div className="text-center">
               <Coins className="h-6 w-6 mx-auto mb-2" />

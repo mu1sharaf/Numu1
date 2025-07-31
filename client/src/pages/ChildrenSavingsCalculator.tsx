@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Calculator, Wallet, Star, Gift, Heart, Sparkles, Trophy, Coins } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
+import LanguageToggle from "@/components/LanguageToggle";
 
 
 export default function ChildrenSavingsCalculator() {
@@ -62,7 +63,11 @@ export default function ChildrenSavingsCalculator() {
   };
 
   return (
-    <div className="p-4 space-y-6">
+    <div className="p-4 space-y-6 min-h-screen childish-card" style={{
+      background: 'linear-gradient(135deg, #F7FAF5 0%, #E8F0E3 20%, #D9E6CE 40%, #F7FAF5 60%, #FDF9F6 80%, #E8F0E3 100%)',
+      position: 'relative'
+    }}>
+      <LanguageToggle />
       {/* Simple Header */}
       <div className="text-center mb-4">
         <div className="w-12 h-12 mx-auto mb-3 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center transition-all duration-300 shadow-md">

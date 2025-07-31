@@ -2,46 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global Exact Color Enforcement */
+/* Global Green & Beige Color Enforcement */
 body {
-  background-color: #FDF9F6 !important;
-}
-
-html, body, #root {
-  background-color: #FDF9F6 !important;
+  background: linear-gradient(135deg, #F7FAF5 0%, #FDF9F6 50%, #E8F0E3 100%) !important;
   min-height: 100vh;
 }
 
-/* Primary Button Styling */
+html, body, #root {
+  background: linear-gradient(135deg, #F7FAF5 0%, #FDF9F6 50%, #E8F0E3 100%) !important;
+  min-height: 100vh;
+}
+
+/* Green Primary Button Styling */
 .btn-primary, button[data-primary="true"], .bg-primary {
-  background-color: #6E8A5F !important;
+  background: linear-gradient(135deg, #6E8A5F 0%, #7D9A6E 100%) !important;
   color: #FFFFFF !important;
-  border-color: #6E8A5F !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(110, 138, 95, 0.3) !important;
 }
 
 .btn-primary:hover, button[data-primary="true"]:hover, .bg-primary:hover {
-  background-color: #5F7A50 !important;
-  border-color: #5F7A50 !important;
+  background: linear-gradient(135deg, #5F7A50 0%, #6E8A5F 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(110, 138, 95, 0.4) !important;
 }
 
-/* Text and Heading Colors */
+/* Green Text and Heading Colors */
 h1, h2, h3, h4, h5, h6, .text-foreground {
-  color: #4B3F2F !important;
+  color: #4F6441 !important;
+  text-shadow: 0 1px 2px rgba(79, 100, 65, 0.1) !important;
 }
 
-/* Form Field Styling */
+/* Beige Form Field Styling with Green Accents */
 input[type="text"], input[type="email"], input[type="password"], input[type="tel"], 
 input[type="date"], input[type="number"], textarea, select {
-  background-color: #FFFFFF !important;
-  border: 2px solid #E5E0D8 !important;
-  border-radius: 8px !important;
-  color: #4B3F2F !important;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FDF9F6 100%) !important;
+  border: 2px solid #D9E6CE !important;
+  border-radius: 12px !important;
+  color: #4F6441 !important;
+  box-shadow: 0 2px 8px rgba(110, 138, 95, 0.1) !important;
 }
 
 input:focus, textarea:focus, select:focus {
   border-color: #6E8A5F !important;
   outline: none !important;
-  box-shadow: 0 0 0 2px rgba(110, 138, 95, 0.1) !important;
+  box-shadow: 0 0 0 3px rgba(110, 138, 95, 0.2), 0 4px 12px rgba(110, 138, 95, 0.15) !important;
+  background: linear-gradient(135deg, #F7FAF5 0%, #FFFFFF 100%) !important;
+}
+
+/* Green Card Styling */
+.card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7FAF5 100%) !important;
+  border: 1px solid #D9E6CE !important;
+  box-shadow: 0 8px 32px rgba(110, 138, 95, 0.15) !important;
+}
+
+/* Childish Elements for Kids Mode */
+.childish-card {
+  background: linear-gradient(135deg, #F7FAF5 0%, #E8F0E3 50%, #D9E6CE 100%) !important;
+  border: 3px solid #6E8A5F !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 25px rgba(110, 138, 95, 0.2) !important;
+  position: relative;
+}
+
+.childish-card::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #6E8A5F, #7D9A6E, #94AD81, #B8C7A7);
+  border-radius: 22px;
+  z-index: -1;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
 }
 
 /* Safe area support for mobile devices */
