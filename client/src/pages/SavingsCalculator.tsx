@@ -66,8 +66,7 @@ export default function SavingsCalculator() {
           <CardContent className="p-6 space-y-6">
             {/* Income Input */}
             <div className="space-y-2">
-              <Label htmlFor="income" className="text-lg font-semibold flex items-center gap-2 sweezy-custom-cursor-default-hover text-[#009286]">
-                <TrendingUp className="w-5 h-5 text-[hsl(25,95%,53%)]" />
+              <Label htmlFor="income" className="text-lg font-semibold text-[#009286]">
                 كم دخلك الشهري؟
               </Label>
               <div className="relative">
@@ -87,8 +86,7 @@ export default function SavingsCalculator() {
 
             {/* Target Amount Input */}
             <div className="space-y-2">
-              <Label htmlFor="target" className="text-lg font-semibold flex items-center gap-2 sweezy-custom-cursor-default-hover text-[#009286]">
-                <Target className="w-5 h-5 text-[hsl(25,95%,53%)]" />
+              <Label htmlFor="target" className="text-lg font-semibold text-[#009286]">
                 كم قيمة المنتج المراد شراؤه؟
               </Label>
               <div className="relative">
@@ -108,8 +106,7 @@ export default function SavingsCalculator() {
 
             {/* Duration Input */}
             <div className="space-y-2">
-              <Label htmlFor="duration" className="text-lg font-semibold flex items-center gap-2 sweezy-custom-cursor-default-hover text-[#009286]">
-                <Sparkles className="w-5 h-5 text-[hsl(25,95%,53%)]" />
+              <Label htmlFor="duration" className="text-lg font-semibold text-[#009286]">
                 كم مدة الادخار المرادة؟
               </Label>
               <div className="relative">
