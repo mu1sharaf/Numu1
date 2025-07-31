@@ -1,28 +1,15 @@
 import { ReactNode, useState, useEffect } from "react";
 import BottomNavigation from "./BottomNavigation";
 import CentralChatAssistant from "./CentralChatAssistant";
-import TopBar from "./TopBar";
 import { useLocation } from "wouter";
 
 interface LayoutProps {
   children: ReactNode;
   showNavigation?: boolean;
   showAI?: boolean;
-  showTopBar?: boolean;
-  topBarTitle?: string;
-  topBarVariant?: "default" | "transparent" | "gradient";
-  showBackButton?: boolean;
 }
 
-export default function Layout({ 
-  children, 
-  showNavigation = true, 
-  showAI = false,
-  showTopBar = false,
-  topBarTitle = "",
-  topBarVariant = "default",
-  showBackButton = false
-}: LayoutProps) {
+export default function Layout({ children, showNavigation = true, showAI = false }: LayoutProps) {
   const [location] = useLocation();
   const [isAIOpen, setIsAIOpen] = useState(false);
 
@@ -39,17 +26,7 @@ export default function Layout({
 
   return (
     <div className="max-w-md mx-auto bg-white dark:bg-gray-900 min-h-screen shadow-lg">
-      {/* Top Bar */}
-      {showTopBar && (
-        <TopBar 
-          title={topBarTitle}
-          variant={topBarVariant}
-          showBackButton={showBackButton}
-          showLogo={true}
-        />
-      )}
-      
-      <main className={`${showNavigation ? "pb-32" : ""} ${showTopBar ? "pt-0" : ""}`}>
+      <main className={showNavigation ? "pb-32" : ""}>
         {children}
       </main>
       

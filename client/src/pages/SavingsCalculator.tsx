@@ -45,12 +45,7 @@ export default function SavingsCalculator() {
   };
 
   return (
-    <Layout 
-      showTopBar={true} 
-      topBarTitle="حاسبة الادخار الذكية" 
-      topBarVariant="default"
-      showBackButton={true}
-    >
+    <Layout>
       <div className="p-6 space-y-6">
         {/* Header */}
         <div className="text-center mb-8">

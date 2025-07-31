@@ -117,11 +117,7 @@ export default function Goals() {
   const totalTarget = savingsGoals.reduce((sum: number, goal: any) => sum + parseFloat(goal.targetAmount), 0);
 
   return (
-    <Layout 
-      showTopBar={true} 
-      topBarTitle="الأهداف" 
-      topBarVariant="default"
-    >
+    <Layout>
       <div className="p-6 space-y-6">
         {/* Header */}
         <div className="text-center">

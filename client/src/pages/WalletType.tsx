@@ -3,12 +3,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Users, User, Shield, Settings, TrendingUp, BarChart3 } from "lucide-react";
 import { useLocation } from "wouter";
 import Layout from "@/components/Layout";
-import { useLanguage } from "@/components/LanguageProvider";
-import LanguageToggle from "@/components/LanguageToggle";
 
 export default function WalletType() {
   const [, setLocation] = useLocation();
-  const { t, isArabic } = useLanguage();
 
   const handleAdultWallet = () => {
     setLocation("/registration?type=adult");
@@ -23,11 +20,8 @@ export default function WalletType() {
       <div className="min-h-screen bg-white dark:bg-slate-900 flex items-center justify-center p-6">
         <div className="w-full max-w-4xl">
           <div className="text-center mb-8">
-            <div className="flex justify-end mb-4">
-              <LanguageToggle variant="inline" />
-            </div>
-            <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-4">{t("walletType.title")}</h1>
-            <p className="text-gray-600 dark:text-gray-400 text-lg">{t("walletType.subtitle")}</p>
+            <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-4">اختر نوع المحفظة</h1>
+            <p className="text-gray-600 dark:text-gray-400 text-lg">اختر النوع المناسب لبدء رحلة النمو المالي</p>
           </div>
 
           <div className="space-y-6">
@@ -40,24 +34,24 @@ export default function WalletType() {
                   </div>
                   
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-3">{t("walletType.adult")}</h2>
+                    <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-3">محفظة البالغين</h2>
                     <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-                      {t("walletType.adultDesc")}
+                      إدارة شاملة للأموال مع إمكانية إنشاء محافظ للأطفال وتقارير مالية ذكية
                     </p>
                   </div>
 
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <TrendingUp className="w-4 h-4" />
-                      <span>{isArabic ? "إدارة كاملة للحسابات" : "Complete account management"}</span>
+                      <span>إدارة كاملة للحسابات</span>
                     </div>
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <Users className="w-4 h-4" />
-                      <span>{isArabic ? "إنشاء محافظ للأطفال" : "Create children's wallets"}</span>
+                      <span>إنشاء محافظ للأطفال</span>
                     </div>
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <BarChart3 className="w-4 h-4" />
-                      <span>{isArabic ? "تقارير مالية ذكية" : "Smart financial reports"}</span>
+                      <span>تقارير مالية ذكية</span>
                     </div>
                   </div>
 
@@ -65,7 +59,7 @@ export default function WalletType() {
                     onClick={handleAdultWallet}
                     className="w-full bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-semibold py-4 rounded-2xl text-lg shadow-lg transition-all duration-200 hover:shadow-xl"
                   >
-                    {t("walletType.selectAdult")}
+                    اختيار محفظة البالغين
                   </Button>
                 </div>
               </CardContent>
@@ -75,29 +69,29 @@ export default function WalletType() {
             <Card className="bg-white dark:bg-slate-800 backdrop-blur-lg shadow-2xl border border-gray-100 dark:border-slate-700 hover:shadow-3xl transition-all duration-300 cursor-pointer group">
               <CardContent className="p-8">
                 <div className="text-center space-y-6">
-                  <div className="w-20 h-20 dark:bg-gray-700 rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform bg-[#f3f4f6]">
-                    <Users className="w-10 h-10 text-gray-700 dark:text-gray-300" />
+                  <div className="w-20 h-20 dark:bg-yellow-900/30 rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform bg-[#f3f4f6]">
+                    <Users className="w-10 h-10 text-yellow-600 dark:text-yellow-400" />
                   </div>
                   
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-3">{t("walletType.child")}</h2>
+                    <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-3">محفظة الأطفال</h2>
                     <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-                      {t("walletType.childDesc")}
+                      بيئة آمنة ومرحة لتعلم إدارة المال مع ألعاب تفاعلية ورقابة أبوية
                     </p>
                   </div>
 
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <Shield className="w-4 h-4" />
-                      <span>{isArabic ? "ألعاب تعليمية ممتعة" : "Fun educational games"}</span>
+                      <span>ألعاب تعليمية ممتعة</span>
                     </div>
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <Settings className="w-4 h-4" />
-                      <span>{isArabic ? "حصالة رقمية آمنة" : "Safe digital piggy bank"}</span>
+                      <span>حصالة رقمية آمنة</span>
                     </div>
                     <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                       <Users className="w-4 h-4" />
-                      <span>{isArabic ? "رقابة أبوية كاملة" : "Complete parental control"}</span>
+                      <span>رقابة أبوية كاملة</span>
                     </div>
                   </div>
 
@@ -105,7 +99,7 @@ export default function WalletType() {
                     onClick={handleChildWallet}
                     className="w-full bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-semibold py-4 rounded-2xl text-lg shadow-lg transition-all duration-200 hover:shadow-xl"
                   >
-                    {t("walletType.selectChild")}
+                    اختيار محفظة الأطفال
                   </Button>
                 </div>
               </CardContent>
@@ -114,10 +108,7 @@ export default function WalletType() {
 
           <div className="text-center mt-8">
             <p className="text-gray-500 dark:text-gray-400 text-sm">
-              {isArabic 
-                ? "يمكن للوالدين إنشاء محافظ للأطفال من داخل محفظة البالغين في أي وقت"
-                : "Parents can create children's wallets from within the adult wallet at any time"
-              }
+              يمكن للوالدين إنشاء محافظ للأطفال من داخل محفظة البالغين في أي وقت
             </p>
           </div>
         </div>
