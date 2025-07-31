@@ -158,8 +158,9 @@ export default function ChildrenMode() {
           <CardContent className="p-3">
             <div className="text-center">
               <Coins className="h-6 w-6 mx-auto mb-2" />
-              <div className="text-xl font-bold mb-1 flex items-center justify-center gap-1">
-                {childData.balance.toFixed(2)} <RiyalSymbol size="md" />
+              <div className="text-xl font-bold mb-1 flex items-center justify-center gap-2">
+                <RiyalSymbol size="lg" color="dark" />
+                {childData.balance.toFixed(2)}
               </div>
               <p className="text-sm opacity-90">رصيدي الحالي</p>
             </div>

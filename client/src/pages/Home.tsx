@@ -146,7 +146,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex items-center justify-center gap-3 text-5xl font-bold">
-                <span className="text-4xl opacity-90">﷼</span>
+                <RiyalSymbol size="xxl" color="white" className="opacity-90" />
                 <span className="tracking-tight">{parseFloat(balance || "1500").toLocaleString('en-US')}</span>
               </div>
               <div className="flex items-center justify-between">
@@ -214,7 +214,7 @@ export default function Home() {
                   <div className="text-center">
                     <div className="font-medium text-sm mb-2">{t("home.childWallet")}</div>
                     <div className="flex items-center justify-center gap-2 text-2xl font-bold opacity-95">
-                      <span className="text-xl opacity-85">﷼</span>
+                      <RiyalSymbol size="lg" color="white" className="opacity-85" />
                       <span className="tracking-tight">500</span>
                     </div>
                   </div>
