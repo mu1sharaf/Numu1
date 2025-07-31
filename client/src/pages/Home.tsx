@@ -301,7 +301,7 @@ export default function Home() {
                     <Heart className="w-5 h-5 text-orange-600 dark:text-orange-400" />
                   </div>
                   <div className="text-right">
-                    <h3 className="font-bold text-lg text-orange-900 dark:text-orange-100">تحكم في مشاعرك المالية</h3>
+                    <h3 className="font-bold text-lg dark:text-orange-100 text-[#000000]">تحكم في مشاعرك المالية</h3>
                     <p className="text-sm text-orange-700 dark:text-orange-300">نصائح للتحكم في العواطف والتسرع</p>
                   </div>
                 </div>
