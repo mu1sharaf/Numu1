@@ -300,3 +300,5 @@ Preferred communication style: Simple, everyday language.
 - ✓ **UI Cleanup**: Removed old bottom navigation design from all children's wallet pages, keeping only the clean new top taskbar design
 - ✓ **Simplified Navigation**: Eliminated duplicate navigation components and complex expandable menus for cleaner user interface
 - ✓ **Optimized Layout**: Reduced padding and improved spacing with clean design focused on top taskbar functionality
+- ✓ **Prominent Language Toggle**: Created fixed floating language toggle button with teal color scheme, animations, and pulsing indicator for better user visibility
+- ✓ **Enhanced Language Accessibility**: Added prominent language switching across all pages with visual attention-grabbing features and mobile optimization

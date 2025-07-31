@@ -15,7 +15,7 @@ export default function LanguageToggle({ variant = "default", size = "sm" }: Lan
       case "header":
         return "bg-white/15 backdrop-blur-sm border-0 text-white hover:bg-white/25 rounded-xl shadow-lg transition-all duration-200";
       case "mobile":
-        return "bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 rounded-lg shadow-md transition-all duration-200";
+        return "bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-lg shadow-lg transition-all duration-300 border-2 border-teal-300/50 hover:border-teal-200 hover:shadow-xl transform hover:scale-105";
       default:
         return "bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 rounded-lg shadow-sm transition-all duration-200";
     }
@@ -37,14 +37,22 @@ export default function LanguageToggle({ variant = "default", size = "sm" }: Lan
       variant="ghost"
       size="icon"
       onClick={toggleLanguage}
-      className="w-11 h-11 bg-white/15 backdrop-blur-sm rounded-xl text-white hover:bg-white/25 transition-all duration-200"
+      className={`${getSizeClasses()} ${getButtonClasses()}`}
       title={isArabic ? "Switch to English" : "التبديل إلى العربية"}
     >
-      {language === "ar" ? (
-        <span className="text-sm font-bold">EN</span>
-      ) : (
-        <span className="text-sm font-bold">عر</span>
-      )}
+      <div className="flex flex-col items-center justify-center">
+        {language === "ar" ? (
+          <>
+            <span className="text-xs font-bold leading-tight">EN</span>
+            {variant === "mobile" && <div className="w-3 h-0.5 bg-white/70 rounded-full mt-0.5"></div>}
+          </>
+        ) : (
+          <>
+            <span className="text-xs font-bold leading-tight">عر</span>
+            {variant === "mobile" && <div className="w-3 h-0.5 bg-white/70 rounded-full mt-0.5"></div>}
+          </>
+        )}
+      </div>
     </Button>
   );
 }

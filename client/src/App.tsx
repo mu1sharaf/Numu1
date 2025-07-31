@@ -33,6 +33,7 @@ import ParentalDashboard from "@/pages/ParentalDashboard";
 import ParentalReports from "@/pages/ParentalReports";
 import DigitalAwareness from "@/pages/DigitalAwareness";
 import ParentalOversight from "@/pages/ParentalOversight";
+import FloatingLanguageToggle from "@/components/FloatingLanguageToggle";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -126,6 +127,7 @@ function App() {
           <TooltipProvider>
             <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors">
               <Toaster />
+              <FloatingLanguageToggle />
               <AppWithAI />
             </div>
           </TooltipProvider>
