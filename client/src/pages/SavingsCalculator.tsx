@@ -53,7 +53,7 @@ export default function SavingsCalculator() {
             <Calculator className="w-10 h-10 text-[hsl(30,20%,25%)]" />
           </div>
           <h1 className="text-3xl font-bold text-[hsl(30,20%,25%)] mb-2">حاسبة الادخار الذكية</h1>
-          <p className="text-[hsl(25,40%,40%)] text-lg">خطط لمشترياتك بذكاء واحسب المبلغ المطلوب شهرياً</p>
+          <p className="text-lg text-[#050505]">خطط لمشترياتك بذكاء واحسب المبلغ المطلوب شهرياً</p>
         </div>
 
         {/* Calculator Form */}
