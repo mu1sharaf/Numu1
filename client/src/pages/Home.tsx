@@ -302,7 +302,7 @@ export default function Home() {
                   </div>
                   <div className="text-right">
                     <h3 className="font-bold text-lg dark:text-orange-100 text-[#000000]">تحكم في مشاعرك المالية</h3>
-                    <p className="text-sm text-orange-700 dark:text-orange-300">نصائح للتحكم في العواطف والتسرع</p>
+                    <p className="text-sm dark:text-orange-300 text-[#595959]">نصائح للتحكم في العواطف والتسرع</p>
                   </div>
                 </div>
                 <div className="text-orange-600 dark:text-orange-400">
