@@ -262,3 +262,7 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Route Access**: All app features now accessible directly without login process
 - ✓ **Arabic Text Fix**: Corrected spelling error "محدخر" to "مدخر" in children's achievement badges
 - ✓ **User Experience**: Streamlined access for demonstration and testing purposes
+- ✓ **Balance Management**: Fixed immediate balance updates after top-up operations with optimistic UI updates
+- ✓ **Global Balance System**: Created comprehensive balance management using React Query for consistency across all screens
+- ✓ **Form Layout Update**: Changed name field order in registration forms - first name on right, family name on left
+- ✓ **Example Name Update**: Changed family name placeholder from "محمد" to "الغامدي" for better cultural representation

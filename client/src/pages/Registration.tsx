@@ -148,6 +148,19 @@ export default function Registration() {
                     <div className="space-y-4">
                       <div className="grid grid-cols-2 gap-3">
                         <div>
+                          <Label htmlFor="lastName" className="text-right block mb-2">
+                            اسم العائلة
+                          </Label>
+                          <Input
+                            id="lastName"
+                            placeholder="الغامدي"
+                            value={formData.lastName}
+                            onChange={(e) => handleInputChange('lastName', e.target.value)}
+                            className="text-right"
+                            required
+                          />
+                        </div>
+                        <div>
                           <Label htmlFor="firstName" className="text-right block mb-2">
                             {walletType === 'child' ? 'اسم الطفل الأول' : 'الاسم الأول'}
                           </Label>
@@ -156,19 +169,6 @@ export default function Registration() {
                             placeholder="أحمد"
                             value={formData.firstName}
                             onChange={(e) => handleInputChange('firstName', e.target.value)}
-                            className="text-right"
-                            required
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="lastName" className="text-right block mb-2">
-                            اسم العائلة
-                          </Label>
-                          <Input
-                            id="lastName"
-                            placeholder="محمد"
-                            value={formData.lastName}
-                            onChange={(e) => handleInputChange('lastName', e.target.value)}
                             className="text-right"
                             required
                           />

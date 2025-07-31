@@ -193,15 +193,15 @@ export default function Login() {
                     
                     <div className="grid grid-cols-2 gap-2">
                       <Input
-                        placeholder="اسم الطفل الأول"
-                        value={formData.firstName}
-                        onChange={(e) => handleInputChange('firstName', e.target.value)}
+                        placeholder="الغامدي"
+                        value={formData.lastName}
+                        onChange={(e) => handleInputChange('lastName', e.target.value)}
                         className="text-right"
                       />
                       <Input
-                        placeholder="اسم العائلة"
-                        value={formData.lastName}
-                        onChange={(e) => handleInputChange('lastName', e.target.value)}
+                        placeholder="اسم الطفل الأول"
+                        value={formData.firstName}
+                        onChange={(e) => handleInputChange('firstName', e.target.value)}
                         className="text-right"
                       />
                     </div>
@@ -303,15 +303,15 @@ export default function Login() {
                     {isSignUp && (
                       <div className="grid grid-cols-2 gap-2">
                         <Input
-                          placeholder="الاسم الأول"
-                          value={formData.firstName}
-                          onChange={(e) => handleInputChange('firstName', e.target.value)}
+                          placeholder="الغامدي"
+                          value={formData.lastName}
+                          onChange={(e) => handleInputChange('lastName', e.target.value)}
                           className="text-right"
                         />
                         <Input
-                          placeholder="اسم العائلة"
-                          value={formData.lastName}
-                          onChange={(e) => handleInputChange('lastName', e.target.value)}
+                          placeholder="الاسم الأول"
+                          value={formData.firstName}
+                          onChange={(e) => handleInputChange('firstName', e.target.value)}
                           className="text-right"
                         />
                       </div>
