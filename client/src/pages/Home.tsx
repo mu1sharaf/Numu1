@@ -41,6 +41,7 @@ import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 import { useLocation } from "wouter";
 import CentralChatAssistant from "@/components/CentralChatAssistant";
 import RiyalSymbol from "@/components/RiyalSymbol";
+import WalletSeparationInfo from "@/components/WalletSeparationInfo";
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
@@ -194,7 +195,7 @@ export default function Home() {
               <p className="text-white/80 text-sm">إدارة محافظ أطفالك بسهولة</p>
             </div>
             
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 mb-4">
               {/* Child Wallet 1 */}
               <Button
                 variant="ghost"
@@ -231,12 +232,26 @@ export default function Home() {
                 </div>
               </Button>
             </div>
+            
+            {/* Parental Oversight Button */}
+            <Button
+              variant="ghost"
+              onClick={() => setLocation('/parental-oversight')}
+              className="w-full bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-white hover:bg-white/20 shadow-lg transition-all duration-200 border border-white/20"
+            >
+              <div className="flex items-center justify-center space-x-2 space-x-reverse">
+                <Shield className="w-5 h-5" />
+                <span className="font-medium text-sm">الرقابة الأبوية - مراقبة محافظ الأطفال</span>
+              </div>
+            </Button>
           </div>
         </div>
       </header>
 
       {/* Main Content with Enhanced Design */}
       <div className="p-6 space-y-6">
+        {/* Wallet Separation Information */}
+        <WalletSeparationInfo />
         {/* AI Insights with Modern Card Design */}
         {aiInsights.length > 0 && (
           <Card className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/30 dark:to-purple-900/30 border-0 shadow-2xl rounded-3xl overflow-hidden">

@@ -31,6 +31,7 @@ import WalletType from "@/pages/WalletType";
 import ParentalDashboard from "@/pages/ParentalDashboard";
 import ParentalReports from "@/pages/ParentalReports";
 import DigitalAwareness from "@/pages/DigitalAwareness";
+import ParentalOversight from "@/pages/ParentalOversight";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -103,6 +104,7 @@ function Router() {
       <Route path="/profile" component={Profile} />
       <Route path="/parental" component={ParentalDashboard} />
       <Route path="/parental-reports" component={ParentalReports} />
+      <Route path="/parental-oversight" component={ParentalOversight} />
       <Route component={NotFound} />
     </Switch>
   );
