@@ -141,25 +141,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return translations[language][key as keyof typeof translations[typeof language]] || key;
   };
 
-  // Format numbers based on language
+  // Format numbers - Always use English/Western numerals
   const formatNumber = (num: number): string => {
-    if (isArabic) {
-      // Arabic-Indic numerals
-      return num.toLocaleString('ar-SA');
-    } else {
-      // Western numerals
-      return num.toLocaleString('en-US');
-    }
+    return num.toLocaleString('en-US');
   };
 
-  // Format currency with proper symbol
+  // Format currency - Always use English numbers with Riyal symbol
   const formatCurrency = (amount: number): string => {
     const formattedNumber = formatNumber(amount);
-    if (isArabic) {
-      return `${formattedNumber} ﷼`; // Arabic Riyal symbol
-    } else {
-      return `${formattedNumber} SAR`;
-    }
+    return `${formattedNumber} ر.س`;
   };
 
   return (

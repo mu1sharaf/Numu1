@@ -120,7 +120,8 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center space-x-2 space-x-reverse">
+            <div className="flex items-center space-x-3 space-x-reverse">
+              <LanguageToggle variant="header" size="md" />
               <Button
                 variant="ghost"
                 size="icon"
@@ -138,10 +139,10 @@ export default function Home() {
               <div className="flex items-center justify-between mb-3">
                 <p className="text-sm opacity-90 flex items-center">
                   <Wallet className="w-4 h-4 ml-2" />
-                  رصيد نمو
+                  {t("home.walletBalance")}
                 </p>
                 <div className="text-xs bg-white/20 px-2 py-1 rounded-full">
-                  محفظة البالغين
+                  {t("home.adultWallet")}
                 </div>
               </div>
               <p className="text-4xl font-bold mb-3" dir="ltr" style={{ textAlign: 'left' }}>
@@ -150,7 +151,7 @@ export default function Home() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
                   <div className="w-2 h-2 bg-[hsl(142,76%,46%)] rounded-full ml-2"></div>
-                  <span className="text-sm opacity-90">+{formatNumber(25)}٪ نمو هذا الشهر</span>
+                  <span className="text-sm opacity-90">+{formatNumber(25)}٪ {t("home.growthThisMonth")}</span>
                 </div>
                 <TrendingUp className="w-5 h-5 text-[hsl(142,76%,46%)]" />
               </div>
