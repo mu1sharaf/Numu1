@@ -41,7 +41,6 @@ import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 import { useLocation } from "wouter";
 import CentralChatAssistant from "@/components/CentralChatAssistant";
 import RiyalSymbol from "@/components/RiyalSymbol";
-import WalletSeparationInfo from "@/components/WalletSeparationInfo";
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
@@ -250,8 +249,6 @@ export default function Home() {
 
       {/* Main Content with Enhanced Design */}
       <div className="p-6 space-y-6">
-        {/* Wallet Separation Information */}
-        <WalletSeparationInfo />
         {/* AI Insights with Modern Card Design */}
         {aiInsights.length > 0 && (
           <Card className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/30 dark:to-purple-900/30 border-0 shadow-2xl rounded-3xl overflow-hidden">
