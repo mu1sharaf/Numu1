@@ -37,6 +37,30 @@ export default function Education() {
           descriptionAr: "تعلم أهمية ثقافة الادخار وكيفية تطبيقها في حياتك اليومية",
           difficulty: "beginner",
           watched: false
+        },
+        {
+          id: "savings-video-2",
+          title: "أساسيات الادخار والاستثمار",
+          titleAr: "أساسيات الادخار والاستثمار",
+          youtubeUrl: "https://youtu.be/0xjkPjgzkZI?si=MBMRa42AQmvHD69e",
+          thumbnail: "https://img.youtube.com/vi/0xjkPjgzkZI/maxresdefault.jpg",
+          duration: "12:30",
+          description: "تعلم كيفية بناء خطة ادخار ناجحة",
+          descriptionAr: "تعلم كيفية بناء خطة ادخار ناجحة",
+          difficulty: "intermediate",
+          watched: false
+        },
+        {
+          id: "savings-video-3",
+          title: "بث مباشر: استراتيجيات الادخار",
+          titleAr: "بث مباشر: استراتيجيات الادخار",
+          youtubeUrl: "https://www.youtube.com/live/ph6gSNodXs0?si=EIzEvbGTGSqyIcLG",
+          thumbnail: "https://img.youtube.com/vi/ph6gSNodXs0/maxresdefault.jpg",
+          duration: "بث مباشر",
+          description: "جلسة تفاعلية حول أفضل طرق الادخار والاستثمار",
+          descriptionAr: "جلسة تفاعلية حول أفضل طرق الادخار والاستثمار",
+          difficulty: "advanced",
+          watched: false
         }
       ],
       lessons: [
@@ -364,7 +388,13 @@ export default function Education() {
                               />
                               <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                                 <Button
-                                  onClick={() => window.open(`https://youtube.com/watch?v=${video.youtubeId}`, '_blank')}
+                                  onClick={() => {
+                                    if (video.youtubeUrl) {
+                                      window.open(video.youtubeUrl, '_blank');
+                                    } else if (video.youtubeId) {
+                                      window.open(`https://youtube.com/watch?v=${video.youtubeId}`, '_blank');
+                                    }
+                                  }}
                                   className="bg-red-600 hover:bg-red-700 rounded-full w-16 h-16"
                                 >
                                   <Play className="w-8 h-8 text-white" />
@@ -393,7 +423,13 @@ export default function Education() {
                                 </div>
                               </div>
                               <Button 
-                                onClick={() => window.open(`https://youtube.com/watch?v=${video.youtubeId}`, '_blank')}
+                                onClick={() => {
+                                  if (video.youtubeUrl) {
+                                    window.open(video.youtubeUrl, '_blank');
+                                  } else if (video.youtubeId) {
+                                    window.open(`https://youtube.com/watch?v=${video.youtubeId}`, '_blank');
+                                  }
+                                }}
                                 className="bg-red-600 hover:bg-red-700 text-white"
                               >
                                 <Play className="w-4 h-4 ml-1" />

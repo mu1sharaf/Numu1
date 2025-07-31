@@ -31,7 +31,7 @@ interface VideoContent {
   description: string;
   youtubeUrl: string;
   thumbnail: string;
-  category: "fraud" | "savings";
+  category: "fraud";
   duration: string;
 }
 
@@ -101,26 +101,7 @@ export default function DigitalAwareness() {
     }
   ];
 
-  const savingsVideos: VideoContent[] = [
-    {
-      id: 7,
-      title: "أساسيات الادخار والاستثمار",
-      description: "تعلم كيفية بناء خطة ادخار ناجحة",
-      youtubeUrl: "https://youtu.be/0xjkPjgzkZI?si=MBMRa42AQmvHD69e",
-      thumbnail: "https://img.youtube.com/vi/0xjkPjgzkZI/maxresdefault.jpg",
-      category: "savings",
-      duration: "12:30"
-    },
-    {
-      id: 8,
-      title: "بث مباشر: استراتيجيات الادخار",
-      description: "جلسة تفاعلية حول أفضل طرق الادخار والاستثمار",
-      youtubeUrl: "https://www.youtube.com/live/ph6gSNodXs0?si=EIzEvbGTGSqyIcLG",
-      thumbnail: "https://img.youtube.com/vi/ph6gSNodXs0/maxresdefault.jpg",
-      category: "savings",
-      duration: "بث مباشر"
-    }
-  ];
+
 
   const lessons = [
     {
@@ -328,47 +309,7 @@ export default function DigitalAwareness() {
                 </CardContent>
               </Card>
 
-              {/* Savings Education Videos */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-green-600">
-                    <TrendingUp className="h-5 w-5" />
-                    مقاطع تعليم الادخار
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {savingsVideos.map((video) => (
-                      <div key={video.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
-                        <div className="relative">
-                          <img 
-                            src={video.thumbnail} 
-                            alt={video.title}
-                            className="w-full h-40 object-cover"
-                          />
-                          <div className="absolute bottom-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-xs">
-                            {video.duration}
-                          </div>
-                        </div>
-                        <div className="p-4">
-                          <h3 className="font-semibold text-sm mb-2 line-clamp-2">{video.title}</h3>
-                          <p className="text-gray-600 dark:text-gray-400 text-xs mb-3 line-clamp-2">
-                            {video.description}
-                          </p>
-                          <Button 
-                            size="sm" 
-                            className="w-full bg-green-600 hover:bg-green-700"
-                            onClick={() => openVideoInNewTab(video.youtubeUrl)}
-                          >
-                            <ExternalLink className="h-3 w-3 ml-1" />
-                            مشاهدة الفيديو
-                          </Button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+
             </div>
           )}
 

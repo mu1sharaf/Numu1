@@ -275,6 +275,6 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Performance Improvements**: Reduced animation duration and simplified hover effects for better mobile performance
 - ✓ **Children's Security Game Navigation**: Added comprehensive navigation controls with top control bar, exit buttons, and ChildrenLayout integration
 - ✓ **Adult Digital Awareness Center**: Enhanced with navigation controls, YouTube video integration, and tabbed interface for videos and interactive quiz
-- ✓ **Educational Video Content**: Integrated 6 fraud prevention videos and 2 savings education videos with thumbnail previews and external link functionality
+- ✓ **Educational Video Content**: Integrated 6 fraud prevention videos in Digital Awareness section and moved 2 savings education videos to Education/Savings section with thumbnail previews and external link functionality
 - ✓ **Interactive Security Quiz**: Added 5-question digital security quiz with scoring system and educational feedback for adult users
 - ✓ **Navigation Consistency**: Both children's and adult digital awareness sections now have consistent navigation controls preventing users from getting stuck
