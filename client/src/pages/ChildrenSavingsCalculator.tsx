@@ -102,7 +102,7 @@ export default function ChildrenSavingsCalculator() {
         <CardContent className="p-4 space-y-4">
           {/* Allowance Input */}
           <div className="space-y-2">
-            <Label className="text-sm font-semibold text-purple-800 dark:text-purple-200 flex items-center gap-2">
+            <Label className="text-sm font-semibold text-[#009286] dark:text-purple-200 flex items-center gap-2">
               <Coins className="w-4 h-4 text-yellow-500" />
               كم مصروفك الشهري؟
             </Label>
@@ -122,7 +122,7 @@ export default function ChildrenSavingsCalculator() {
 
           {/* Toy Price Input */}
           <div className="space-y-2">
-            <Label className="text-sm font-semibold text-purple-800 dark:text-purple-200 flex items-center gap-2">
+            <Label className="text-sm font-semibold text-[#009286] dark:text-purple-200 flex items-center gap-2">
               <Gift className="w-4 h-4 text-red-500" />
               كم سعر اللعبة اللي تبيها؟
             </Label>
@@ -142,7 +142,7 @@ export default function ChildrenSavingsCalculator() {
 
           {/* Duration Input */}
           <div className="space-y-2">
-            <Label className="text-sm font-semibold text-purple-800 dark:text-purple-200 flex items-center gap-2">
+            <Label className="text-sm font-semibold text-[#009286] dark:text-purple-200 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-blue-500" />
               في كم شهر تبي تشتريها؟
             </Label>

@@ -313,7 +313,7 @@ export default function ChildrenPiggyBank() {
           </div>
 
           {savingsData.balance >= 100 && (
-            <Badge className="mt-4 bg-yellow-500 text-white text-lg px-4 py-2">
+            <Badge className="mt-4 bg-[#38c9c9d6] text-white text-lg px-4 py-2">
               <Gift className="h-4 w-4 ml-1" />
               استحققت مكافأة! 🎉
             </Badge>

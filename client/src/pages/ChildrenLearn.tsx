@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,37 +17,87 @@ import {
   Shield,
   Gamepad2,
   Award,
-  Lock
+  Lock,
+  Calculator,
+  CreditCard,
+  TrendingUp,
+  Lightbulb,
+  Video,
+  FileText,
+  Brain,
+  Users,
+  DollarSign,
+  Banknote,
+  Wallet
 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import ChildrenTopBar from "@/components/ChildrenTopBar";
 
+interface Lesson {
+  id: number;
+  title: string;
+  titleEn: string;
+  description: string;
+  icon: any;
+  color: string;
+  difficulty: string;
+  points: number;
+  duration: string;
+  category: string;
+  type: 'video' | 'interactive' | 'quiz' | 'challenge';
+  content?: {
+    videoUrl?: string;
+    sections?: string[];
+    quiz?: {
+      question: string;
+      options: string[];
+      correct: number;
+    }[];
+  };
+}
+
+interface Category {
+  id: string;
+  title: string;
+  titleEn: string;
+  description: string;
+  icon: any;
+  color: string;
+  lessons: Lesson[];
+  totalLessons: number;
+  completedLessons: number;
+}
+
 export default function ChildrenLearn() {
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [selectedLesson, setSelectedLesson] = useState<number | null>(null);
+  const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [currentQuizIndex, setCurrentQuizIndex] = useState(0);
+  const [userAnswers, setUserAnswers] = useState<number[]>([]);
+  const [showResults, setShowResults] = useState(false);
 
   // Fetch learning progress
   const { data: learningData = {
-    completedLessons: 0,
-    totalLessons: 8,
-    points: 0,
+    completedLessons: [],
+    totalPoints: 0,
     streak: 0,
     currentLevel: 1,
-    achievements: []
+    achievements: [],
+    categoryProgress: {}
   } } = useQuery({
     queryKey: ["/api/children/learning"],
     enabled: !!user,
   }) as { data: {
-    completedLessons: number;
-    totalLessons: number;
-    points: number;
+    completedLessons: number[];
+    totalPoints: number;
     streak: number;
     currentLevel: number;
     achievements: any[];
+    categoryProgress: Record<string, { completed: number; total: number }>;
   }};
 
   // Complete lesson mutation
@@ -57,8 +108,14 @@ export default function ChildrenLearn() {
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: 'include',
         body: JSON.stringify({ lessonId }),
       });
+      
+      if (!response.ok) {
+        throw new Error('Failed to complete lesson');
+      }
+      
       return response.json();
     },
     onSuccess: (data: any) => {
@@ -68,104 +125,667 @@ export default function ChildrenLearn() {
         description: `أكملت درساً جديداً وحصلت على ${data.pointsEarned || 10} نقطة!`,
       });
       setSelectedLesson(null);
+      setShowResults(false);
+      setCurrentQuizIndex(0);
+      setUserAnswers([]);
     },
   });
 
-  const lessons = [
+  // Learning categories with comprehensive lessons
+  const categories: Category[] = [
     {
-      id: 1,
-      title: "ما هو المال؟",
-      description: "المال هو وسيلة تبادل نستخدمها لشراء الأشياء التي نحتاجها. في السعودية نستخدم الريال السعودي. تعلم كيف ظهر المال وتطور عبر التاريخ من المقايضة إلى العملات المعدنية والورقية.",
+      id: 'money-basics',
+      title: 'أساسيات إدارة المال',
+      titleEn: 'Money Management Basics',
+      description: 'تعلم المفاهيم الأساسية حول المال وكيفية إدارته بذكاء',
       icon: Coins,
-      color: "bg-yellow-500",
-      difficulty: "سهل",
-      points: 10,
-      duration: "5 دقائق"
+      color: 'from-yellow-400 to-orange-500',
+      totalLessons: 6,
+      completedLessons: learningData.categoryProgress['money-basics']?.completed || 0,
+      lessons: [
+        {
+          id: 1,
+          title: "ما هو المال؟",
+          titleEn: "What is Money?",
+          description: "تعرف على تاريخ المال وأشكاله المختلفة من المقايضة إلى العملات الرقمية",
+          icon: Coins,
+          color: "bg-yellow-500",
+          difficulty: "سهل",
+          points: 10,
+          duration: "8 دقائق",
+          category: 'money-basics',
+          type: 'video',
+          content: {
+            sections: [
+              "تاريخ المال والمقايضة",
+              "العملات المعدنية والورقية",
+              "العملات الرقمية الحديثة",
+              "الريال السعودي وفئاته"
+            ]
+          }
+        },
+        {
+          id: 2,
+          title: "قيمة المال",
+          titleEn: "Value of Money",
+          description: "فهم كيفية تحديد قيمة الأشياء ومقارنة الأسعار",
+          icon: DollarSign,
+          color: "bg-green-500",
+          difficulty: "سهل",
+          points: 15,
+          duration: "7 دقائق",
+          category: 'money-basics',
+          type: 'interactive',
+          content: {
+            sections: [
+              "مفهوم القيمة والسعر",
+              "مقارنة الأسعار",
+              "العروض والخصومات",
+              "القيمة مقابل المال"
+            ]
+          }
+        },
+        {
+          id: 3,
+          title: "أنواع المال",
+          titleEn: "Types of Money",
+          description: "النقد، البطاقات، والمحفظة الرقمية - تعرف على جميع أشكال المال",
+          icon: CreditCard,
+          color: "bg-blue-500",
+          difficulty: "متوسط",
+          points: 20,
+          duration: "10 دقائق",
+          category: 'money-basics',
+          type: 'video',
+          content: {
+            sections: [
+              "النقد الورقي والمعدني",
+              "البطاقات المصرفية",
+              "المحافظ الرقمية",
+              "التحويلات الإلكترونية"
+            ]
+          }
+        },
+        {
+          id: 4,
+          title: "كيف نكسب المال؟",
+          titleEn: "How to Earn Money?",
+          description: "طرق كسب المال المناسبة للأطفال والمراهقين",
+          icon: TrendingUp,
+          color: "bg-purple-500",
+          difficulty: "متوسط",
+          points: 25,
+          duration: "12 دقائق",
+          category: 'money-basics',
+          type: 'interactive',
+          content: {
+            sections: [
+              "المصروف الشهري",
+              "المكافآت على الأعمال",
+              "بيع الأشياء غير المستخدمة",
+              "المواهب والهوايات المفيدة"
+            ]
+          }
+        },
+        {
+          id: 5,
+          title: "إنفاق المال بحكمة",
+          titleEn: "Spending Money Wisely",
+          description: "تعلم كيف تنفق أموالك بذكاء وتتجنب الإسراف",
+          icon: Wallet,
+          color: "bg-red-500",
+          difficulty: "متوسط",
+          points: 20,
+          duration: "9 دقائق",
+          category: 'money-basics',
+          type: 'quiz',
+          content: {
+            quiz: [
+              {
+                question: "ما هو أهم شيء يجب فعله قبل شراء شيء باهظ الثمن؟",
+                options: ["الشراء فوراً", "التفكير والمقارنة", "استعارة المال", "تجاهل السعر"],
+                correct: 1
+              },
+              {
+                question: "أيهما أفضل عند الرغبة في شراء لعبة جديدة؟",
+                options: ["الشراء بأسرع وقت", "الانتظار والتوفير", "طلبها من الأهل", "استعارتها من الأصدقاء"],
+                correct: 1
+              }
+            ]
+          }
+        },
+        {
+          id: 6,
+          title: "حماية الأموال",
+          titleEn: "Protecting Money",
+          description: "كيف تحافظ على أموالك آمنة من الضياع والسرقة",
+          icon: Shield,
+          color: "bg-indigo-500",
+          difficulty: "صعب",
+          points: 30,
+          duration: "11 دقائق",
+          category: 'money-basics',
+          type: 'challenge',
+          content: {
+            sections: [
+              "حفظ النقود في مكان آمن",
+              "استخدام البطاقات بأمان",
+              "عدم مشاركة المعلومات المالية",
+              "التعامل مع المحتالين"
+            ]
+          }
+        }
+      ]
     },
     {
-      id: 2,
-      title: "كيف نحصل على المال؟",
-      description: "تعرف على طرق كسب المال المختلفة",
+      id: 'savings-planning',
+      title: 'الادخار والتخطيط',
+      titleEn: 'Savings and Planning',
+      description: 'تعلم فن الادخار ووضع الخطط المالية لتحقيق أهدافك',
       icon: PiggyBank,
-      color: "bg-green-500",
-      difficulty: "سهل",
-      points: 15,
-      duration: "7 دقائق"
+      color: 'from-green-400 to-blue-500',
+      totalLessons: 5,
+      completedLessons: learningData.categoryProgress['savings-planning']?.completed || 0,
+      lessons: [
+        {
+          id: 7,
+          title: "لماذا ندخر؟",
+          titleEn: "Why Save Money?",
+          description: "أهمية الادخار وفوائده في الحياة",
+          icon: PiggyBank,
+          color: "bg-green-500",
+          difficulty: "سهل",
+          points: 15,
+          duration: "8 دقائق",
+          category: 'savings-planning',
+          type: 'video',
+          content: {
+            sections: [
+              "أهمية الادخار",
+              "الأهداف قصيرة وطويلة المدى",
+              "الأمان المالي",
+              "تحقيق الأحلام"
+            ]
+          }
+        },
+        {
+          id: 8,
+          title: "وضع أهداف الادخار",
+          titleEn: "Setting Savings Goals",
+          description: "كيف تضع أهدافاً ذكية وقابلة للتحقيق",
+          icon: Target,
+          color: "bg-blue-500",
+          difficulty: "متوسط",
+          points: 25,
+          duration: "12 دقائق",
+          category: 'savings-planning',
+          type: 'interactive',
+          content: {
+            sections: [
+              "الأهداف الذكية SMART",
+              "الأهداف قصيرة المدى",
+              "الأهداف طويلة المدى",
+              "تتبع التقدم"
+            ]
+          }
+        },
+        {
+          id: 9,
+          title: "طرق الادخار",
+          titleEn: "Saving Methods",
+          description: "تقنيات وطرق مختلفة لادخار المال بفعالية",
+          icon: Banknote,
+          color: "bg-purple-500",
+          difficulty: "متوسط",
+          points: 20,
+          duration: "10 دقائق",
+          category: 'savings-planning',
+          type: 'quiz',
+          content: {
+            quiz: [
+              {
+                question: "ما هي أفضل طريقة لادخار جزء من مصروفك؟",
+                options: ["ادخار ما يتبقى", "ادخار مبلغ ثابت أولاً", "الادخار أحياناً", "عدم الادخار"],
+                correct: 1
+              },
+              {
+                question: "كم يُنصح بادخاره من المصروف الشهري؟",
+                options: ["5%", "10-20%", "50%", "كل المصروف"],
+                correct: 1
+              }
+            ]
+          }
+        },
+        {
+          id: 10,
+          title: "الحصالة الذكية",
+          titleEn: "Smart Piggy Bank",
+          description: "استخدام التكنولوجيا في الادخار والتتبع",
+          icon: Gamepad2,
+          color: "bg-cyan-500",
+          difficulty: "متوسط",
+          points: 25,
+          duration: "9 دقائق",
+          category: 'savings-planning',
+          type: 'interactive',
+          content: {
+            sections: [
+              "الحصالة التقليدية مقابل الرقمية",
+              "تطبيقات الادخار",
+              "تتبع الأهداف",
+              "المكافآت والتحفيز"
+            ]
+          }
+        },
+        {
+          id: 11,
+          title: "التحديات المالية",
+          titleEn: "Financial Challenges",
+          description: "كيف تتعامل مع التحديات التي تواجه خطة الادخار",
+          icon: Trophy,
+          color: "bg-orange-500",
+          difficulty: "صعب",
+          points: 30,
+          duration: "13 دقائق",
+          category: 'savings-planning',
+          type: 'challenge',
+          content: {
+            sections: [
+              "التعامل مع الإغراءات",
+              "الطوارئ المالية",
+              "تعديل الخطط",
+              "الصبر والمثابرة"
+            ]
+          }
+        }
+      ]
     },
     {
-      id: 3,
-      title: "أهمية التوفير",
-      description: "لماذا ندخر المال وكيف نبدأ؟",
-      icon: Star,
-      color: "bg-blue-500",
-      difficulty: "متوسط",
-      points: 20,
-      duration: "8 دقائق"
+      id: 'investment-kids',
+      title: 'الاستثمار للأطفال',
+      titleEn: 'Investment for Children',
+      description: 'مفاهيم الاستثمار البسيطة وكيفية تنمية المال',
+      icon: TrendingUp,
+      color: 'from-purple-400 to-pink-500',
+      totalLessons: 4,
+      completedLessons: learningData.categoryProgress['investment-kids']?.completed || 0,
+      lessons: [
+        {
+          id: 12,
+          title: "ما هو الاستثمار؟",
+          titleEn: "What is Investment?",
+          description: "المفهوم البسيط للاستثمار وكيف ينمو المال",
+          icon: TrendingUp,
+          color: "bg-purple-500",
+          difficulty: "متوسط",
+          points: 25,
+          duration: "10 دقائق",
+          category: 'investment-kids',
+          type: 'video',
+          content: {
+            sections: [
+              "مفهوم الاستثمار البسيط",
+              "الفرق بين الادخار والاستثمار",
+              "كيف ينمو المال",
+              "المخاطر والعوائد"
+            ]
+          }
+        },
+        {
+          id: 13,
+          title: "أنواع الاستثمار البسيطة",
+          titleEn: "Simple Investment Types",
+          description: "استثمارات آمنة ومناسبة للمبتدئين",
+          icon: Star,
+          color: "bg-pink-500",
+          difficulty: "متوسط",
+          points: 30,
+          duration: "12 دقائق",
+          category: 'investment-kids',
+          type: 'interactive',
+          content: {
+            sections: [
+              "حسابات التوفير",
+              "الودائع البنكية",
+              "الصناديق الاستثمارية",
+              "الذهب والمعادن الثمينة"
+            ]
+          }
+        },
+        {
+          id: 14,
+          title: "الفوائد المركبة",
+          titleEn: "Compound Interest",
+          description: "سحر الفوائد المركبة وقوة الوقت في الاستثمار",
+          icon: Calculator,
+          color: "bg-indigo-500",
+          difficulty: "صعب",
+          points: 35,
+          duration: "15 دقائق",
+          category: 'investment-kids',
+          type: 'quiz',
+          content: {
+            quiz: [
+              {
+                question: "إذا استثمرت 100 ريال بفائدة 10% سنوياً، كم ستصبح بعد سنتين؟",
+                options: ["110 ريال", "120 ريال", "121 ريال", "130 ريال"],
+                correct: 2
+              },
+              {
+                question: "ما هو أهم عامل في نجاح الاستثمار؟",
+                options: ["المبلغ الكبير", "الوقت الطويل", "الحظ", "التوقيت المثالي"],
+                correct: 1
+              }
+            ]
+          }
+        },
+        {
+          id: 15,
+          title: "بناء محفظة استثمارية صغيرة",
+          titleEn: "Building a Small Portfolio",
+          description: "كيف تبدأ محفظتك الاستثمارية الأولى",
+          icon: Wallet,
+          color: "bg-teal-500",
+          difficulty: "صعب",
+          points: 40,
+          duration: "18 دقائق",
+          category: 'investment-kids',
+          type: 'challenge',
+          content: {
+            sections: [
+              "تنويع الاستثمارات",
+              "البدء بمبالغ صغيرة",
+              "المراجعة الدورية",
+              "التعلم المستمر"
+            ]
+          }
+        }
+      ]
     },
     {
-      id: 4,
-      title: "وضع الأهداف المالية",
-      description: "كيف تضع أهدافاً ذكية لتوفيرك",
-      icon: Target,
-      color: "bg-purple-500",
-      difficulty: "متوسط",
-      points: 25,
-      duration: "10 دقائق"
-    },
-    {
-      id: 5,
-      title: "الحاجات والرغبات",
-      description: "الفرق بين ما نحتاجه وما نريده",
+      id: 'digital-security',
+      title: 'الأمان الرقمي',
+      titleEn: 'Digital Security',
+      description: 'حماية أموالك ومعلوماتك في العالم الرقمي',
       icon: Shield,
-      color: "bg-red-500",
-      difficulty: "متوسط",
-      points: 20,
-      duration: "8 دقائق"
+      color: 'from-red-400 to-orange-500',
+      totalLessons: 4,
+      completedLessons: learningData.categoryProgress['digital-security']?.completed || 0,
+      lessons: [
+        {
+          id: 16,
+          title: "أمان المعلومات المالية",
+          titleEn: "Financial Information Security",
+          description: "كيف تحمي معلوماتك المالية من المحتالين",
+          icon: Shield,
+          color: "bg-red-500",
+          difficulty: "متوسط",
+          points: 25,
+          duration: "11 دقائق",
+          category: 'digital-security',
+          type: 'video',
+          content: {
+            sections: [
+              "حماية كلمات المرور",
+              "عدم مشاركة المعلومات",
+              "التعرف على المحتالين",
+              "الإبلاغ عن الاحتيال"
+            ]
+          }
+        },
+        {
+          id: 17,
+          title: "التسوق الآمن عبر الإنترنت",
+          titleEn: "Safe Online Shopping",
+          description: "قواعد التسوق الآمن في المتاجر الإلكترونية",
+          icon: CreditCard,
+          color: "bg-orange-500",
+          difficulty: "متوسط",
+          points: 30,
+          duration: "13 دقائق",
+          category: 'digital-security',
+          type: 'interactive',
+          content: {
+            sections: [
+              "المواقع الموثوقة",
+              "طرق الدفع الآمنة",
+              "قراءة التقييمات",
+              "حماية البيانات الشخصية"
+            ]
+          }
+        },
+        {
+          id: 18,
+          title: "الألعاب والمشتريات الرقمية",
+          titleEn: "Games and Digital Purchases",
+          description: "كيف تتجنب الإنفاق المفرط في الألعاب والتطبيقات",
+          icon: Gamepad2,
+          color: "bg-purple-500",
+          difficulty: "سهل",
+          points: 20,
+          duration: "9 دقائق",
+          category: 'digital-security',
+          type: 'quiz',
+          content: {
+            quiz: [
+              {
+                question: "ما يجب فعله قبل شراء شيء في لعبة؟",
+                options: ["الشراء مباشرة", "سؤال الأهل", "استعارة المال", "تجاهل الأمر"],
+                correct: 1
+              },
+              {
+                question: "كيف تتجنب الإنفاق المفرط في الألعاب؟",
+                options: ["وضع حدود للإنفاق", "الشراء بحرية", "استخدام بطاقة الوالدين", "تجاهل الأسعار"],
+                correct: 0
+              }
+            ]
+          }
+        },
+        {
+          id: 19,
+          title: "الخصوصية المالية",
+          titleEn: "Financial Privacy",
+          description: "أهمية الحفاظ على خصوصية معلوماتك المالية",
+          icon: Lock,
+          color: "bg-gray-500",
+          difficulty: "صعب",
+          points: 35,
+          duration: "14 دقائق",
+          category: 'digital-security',
+          type: 'challenge',
+          content: {
+            sections: [
+              "أهمية الخصوصية",
+              "مخاطر مشاركة المعلومات",
+              "إعدادات الخصوصية",
+              "التعامل مع الطلبات المشبوهة"
+            ]
+          }
+        }
+      ]
     },
     {
-      id: 6,
-      title: "التسوق الذكي",
-      description: "كيف نشتري بذكاء ونوفر المال",
-      icon: CheckCircle,
-      color: "bg-indigo-500",
-      difficulty: "صعب",
-      points: 30,
-      duration: "12 دقائق"
-    },
-    {
-      id: 7,
-      title: "الأمان المالي",
-      description: "كيف نحافظ على أموالنا آمنة",
-      icon: Shield,
-      color: "bg-orange-500",
-      difficulty: "صعب",
-      points: 25,
-      duration: "10 دقائق"
-    },
-    {
-      id: 8,
-      title: "التخطيط للمستقبل",
-      description: "كيف نخطط مالياً لأحلامنا المستقبلية",
-      icon: Trophy,
-      color: "bg-pink-500",
-      difficulty: "صعب",
-      points: 35,
-      duration: "15 دقائق"
+      id: 'budgeting-skills',
+      title: 'مهارات إعداد الميزانية',
+      titleEn: 'Budgeting Skills',
+      description: 'تعلم كيفية إعداد الميزانية الشخصية وإدارة الأموال',
+      icon: Calculator,
+      color: 'from-blue-400 to-cyan-500',
+      totalLessons: 5,
+      completedLessons: learningData.categoryProgress['budgeting-skills']?.completed || 0,
+      lessons: [
+        {
+          id: 20,
+          title: "ما هي الميزانية؟",
+          titleEn: "What is a Budget?",
+          description: "تعرف على مفهوم الميزانية وأهميتها في إدارة المال",
+          icon: Calculator,
+          color: "bg-blue-500",
+          difficulty: "سهل",
+          points: 15,
+          duration: "8 دقائق",
+          category: 'budgeting-skills',
+          type: 'video',
+          content: {
+            sections: [
+              "تعريف الميزانية",
+              "أهمية التخطيط المالي",
+              "الدخل مقابل المصروفات",
+              "توازن الميزانية"
+            ]
+          }
+        },
+        {
+          id: 21,
+          title: "الحاجات مقابل الرغبات",
+          titleEn: "Needs vs Wants",
+          description: "كيف تميز بين ما تحتاجه وما تريده",
+          icon: Lightbulb,
+          color: "bg-yellow-500",
+          difficulty: "سهل",
+          points: 20,
+          duration: "10 دقائق",
+          category: 'budgeting-skills',
+          type: 'interactive',
+          content: {
+            sections: [
+              "تعريف الحاجات الأساسية",
+              "فهم الرغبات",
+              "ترتيب الأولويات",
+              "اتخاذ قرارات ذكية"
+            ]
+          }
+        },
+        {
+          id: 22,
+          title: "إعداد ميزانية بسيطة",
+          titleEn: "Creating a Simple Budget",
+          description: "خطوات عملية لإعداد ميزانيتك الشخصية الأولى",
+          icon: FileText,
+          color: "bg-green-500",
+          difficulty: "متوسط",
+          points: 30,
+          duration: "15 دقائق",
+          category: 'budgeting-skills',
+          type: 'interactive',
+          content: {
+            sections: [
+              "حساب الدخل الشهري",
+              "تحديد المصروفات الثابتة",
+              "تخصيص مبلغ للادخار",
+              "مبلغ للأنشطة الترفيهية"
+            ]
+          }
+        },
+        {
+          id: 23,
+          title: "تتبع المصروفات",
+          titleEn: "Expense Tracking",
+          description: "كيف تسجل وتتبع مصروفاتك اليومية",
+          icon: Brain,
+          color: "bg-purple-500",
+          difficulty: "متوسط",
+          points: 25,
+          duration: "12 دقائق",
+          category: 'budgeting-skills',
+          type: 'quiz',
+          content: {
+            quiz: [
+              {
+                question: "لماذا من المهم تسجيل مصروفاتك؟",
+                options: ["لمعرفة أين يذهب المال", "لإظهار الأصدقاء", "لملء الوقت", "لا أهمية لذلك"],
+                correct: 0
+              },
+              {
+                question: "كم مرة يجب مراجعة ميزانيتك؟",
+                options: ["مرة في السنة", "شهرياً", "لا نحتاج مراجعة", "عند نفاد المال فقط"],
+                correct: 1
+              }
+            ]
+          }
+        },
+        {
+          id: 24,
+          title: "تعديل الميزانية",
+          titleEn: "Adjusting Your Budget",
+          description: "كيف تعدل ميزانيتك عندما تتغير ظروفك",
+          icon: Users,
+          color: "bg-cyan-500",
+          difficulty: "صعب",
+          points: 35,
+          duration: "16 دقائق",
+          category: 'budgeting-skills',
+          type: 'challenge',
+          content: {
+            sections: [
+              "متى نحتاج لتعديل الميزانية",
+              "كيفية زيادة الدخل",
+              "تقليل المصروفات غير الضرورية",
+              "التخطيط للطوارئ"
+            ]
+          }
+        }
+      ]
     }
   ];
 
   const achievements = [
-    { name: "بداية التعلم", icon: BookOpen, earned: learningData.completedLessons >= 1 },
-    { name: "متعلم نشيط", icon: Star, earned: learningData.completedLessons >= 3 },
-    { name: "خبير مالي صغير", icon: Trophy, earned: learningData.completedLessons >= 5 },
-    { name: "ماستر التوفير", icon: Award, earned: learningData.completedLessons >= 8 },
+    { name: "بداية التعلم", icon: BookOpen, earned: learningData.completedLessons.length >= 1, description: "أكمل درسك الأول" },
+    { name: "متعلم نشيط", icon: Star, earned: learningData.completedLessons.length >= 5, description: "أكمل 5 دروس" },
+    { name: "خبير مالي صغير", icon: Trophy, earned: learningData.completedLessons.length >= 10, description: "أكمل 10 دروس" },
+    { name: "ماستر التوفير", icon: Award, earned: learningData.completedLessons.length >= 15, description: "أكمل 15 درس" },
+    { name: "أسطورة المال", icon: DollarSign, earned: learningData.completedLessons.length >= 20, description: "أكمل 20 درس" },
+    { name: "عبقري الاستثمار", icon: TrendingUp, earned: learningData.totalPoints >= 500, description: "احصل على 500 نقطة" },
   ];
 
-  const getLessonStatus = (lessonId: number) => {
-    if (lessonId <= learningData.completedLessons) return "completed";
-    if (lessonId === learningData.completedLessons + 1) return "available";
-    return "locked";
+  const getLessonStatus = (lesson: Lesson) => {
+    const isCompleted = learningData.completedLessons.includes(lesson.id);
+    if (isCompleted) return "completed";
+    
+    // Check if previous lessons in category are completed
+    const categoryLessons = categories
+      .find(cat => cat.id === lesson.category)?.lessons
+      .sort((a, b) => a.id - b.id) || [];
+    
+    const lessonIndex = categoryLessons.findIndex(l => l.id === lesson.id);
+    const previousLessons = categoryLessons.slice(0, lessonIndex);
+    const allPreviousCompleted = previousLessons.every(l => learningData.completedLessons.includes(l.id));
+    
+    return allPreviousCompleted ? "available" : "locked";
   };
+
+  const handleQuizAnswer = (answerIndex: number) => {
+    const newAnswers = [...userAnswers];
+    newAnswers[currentQuizIndex] = answerIndex;
+    setUserAnswers(newAnswers);
+  };
+
+  const handleNextQuestion = () => {
+    if (selectedLesson?.content?.quiz && currentQuizIndex < selectedLesson.content.quiz.length - 1) {
+      setCurrentQuizIndex(currentQuizIndex + 1);
+    } else {
+      // Show results
+      setShowResults(true);
+    }
+  };
+
+  const calculateQuizScore = () => {
+    if (!selectedLesson?.content?.quiz) return 0;
+    const correctAnswers = userAnswers.filter((answer, index) => 
+      answer === selectedLesson.content.quiz![index].correct
+    ).length;
+    return Math.round((correctAnswers / selectedLesson.content.quiz.length) * 100);
+  };
+
+  const handleCompleteLesson = () => {
+    if (selectedLesson) {
+      completeLessonMutation.mutate(selectedLesson.id);
+    }
+  };
+
+  const totalCompletedLessons = learningData.completedLessons.length;
+  const totalLessons = categories.reduce((sum, cat) => sum + cat.totalLessons, 0);
+  const overallProgress = totalLessons > 0 ? (totalCompletedLessons / totalLessons) * 100 : 0;
 
   return (
     <div className="min-h-screen" style={{
@@ -174,262 +794,477 @@ export default function ChildrenLearn() {
     }}>
       <ChildrenTopBar />
       
-      <div className="p-3 space-y-3 max-w-md mx-auto">
-      {/* Header */}
-      <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
-        background: 'linear-gradient(135deg, #00B5A5 0%, #4FC3F7 100%)',
-        boxShadow: '0 8px 32px rgba(0, 181, 165, 0.3)',
-        border: '1px solid rgba(255, 255, 255, 0.2)',
-        backdropFilter: 'blur(16px)'
-      }}>
-        <CardContent className="p-4 text-center text-white">
-          <BookOpen className="h-8 w-8 mx-auto mb-2 drop-shadow-lg" />
-          <h1 className="text-lg font-bold mb-1">تعلم المال</h1>
-          <p className="text-sm opacity-90">اكتشف أسرار المال والتوفير بطريقة ممتعة</p>
-        </CardContent>
-      </Card>
+      <div className="p-3 space-y-4 max-w-md mx-auto">
+        {!selectedCategory ? (
+          <>
+            {/* Header */}
+            <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+              background: 'linear-gradient(135deg, #00B5A5 0%, #4FC3F7 100%)',
+              boxShadow: '0 8px 32px rgba(0, 181, 165, 0.3)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              backdropFilter: 'blur(16px)'
+            }}>
+              <CardContent className="p-4 text-center text-white">
+                <BookOpen className="h-8 w-8 mx-auto mb-2 drop-shadow-lg" />
+                <h1 className="text-lg font-bold mb-1">مدرسة المال الذكية</h1>
+                <p className="text-sm opacity-90">رحلتك لتصبح خبيراً في إدارة المال</p>
+              </CardContent>
+            </Card>
 
-      {/* Progress Overview */}
-      <div className="grid grid-cols-2 gap-3">
-        <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
-          background: 'rgba(255, 255, 255, 0.95)',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
-          backdropFilter: 'blur(16px)'
-        }}>
-          <CardContent className="p-3 text-center">
-            <Trophy className="h-6 w-6 mx-auto mb-1" style={{ color: '#FF9500' }} />
-            <div className="text-lg font-bold" style={{ color: '#FF9500' }}>{learningData.points || 150}</div>
-            <div className="text-xs text-gray-600">نقاط التعلم</div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
-          background: 'rgba(255, 255, 255, 0.95)',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
-          backdropFilter: 'blur(16px)'
-        }}>
-          <CardContent className="p-3 text-center">
-            <Gamepad2 className="h-6 w-6 mx-auto mb-1" style={{ color: '#00B5A5' }} />
-            <div className="text-lg font-bold" style={{ color: '#00B5A5' }}>2/8</div>
-            <div className="text-xs text-gray-600">دروس مكتملة</div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Overall Progress */}
-      <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
-        background: 'rgba(255, 255, 255, 0.95)',
-        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
-        border: '1px solid rgba(255, 255, 255, 0.2)',
-        backdropFilter: 'blur(16px)'
-      }}>
-        <CardContent className="p-4">
-          <div className="space-y-3">
-            <div className="flex justify-between items-center">
-              <h3 className="text-base font-semibold text-gray-800">تقدمك في التعلم</h3>
-              <Badge style={{ background: '#00B5A5' }} className="text-white text-xs">
-                المستوى 1
-              </Badge>
-            </div>
-            <Progress value={25} className="h-3" />
-            <p className="text-xs text-gray-600 text-center">25% مكتمل</p>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Achievements */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Award className="h-5 w-5 text-yellow-500" />
-            إنجازاتك
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-2 gap-3">
-            {achievements.map((achievement, index) => (
-              <div
-                key={index}
-                className={`p-3 rounded-lg text-center transition-all ${
-                  achievement.earned 
-                    ? 'bg-gradient-to-r from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/30 scale-105' 
-                    : 'bg-gray-100 dark:bg-gray-800 opacity-50'
-                }`}
-              >
-                <achievement.icon className={`h-6 w-6 mx-auto mb-2 ${achievement.earned ? 'text-yellow-600' : 'text-gray-400'}`} />
-                <div className={`text-sm font-medium ${achievement.earned ? 'text-gray-900 dark:text-gray-100' : 'text-gray-500'}`}>
-                  {achievement.name}
-                </div>
-                {achievement.earned && (
-                  <Badge className="mt-1 bg-green-500 text-white text-xs">
-                    ✓ حققتها!
-                  </Badge>
-                )}
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Lessons */}
-      <div className="space-y-3">
-        <h2 className="text-base font-bold text-gray-800">الدروس التعليمية</h2>
-        
-        {lessons.map((lesson) => {
-          const status = getLessonStatus(lesson.id);
-          const isLocked = status === "locked";
-          const isCompleted = status === "completed";
-          const isAvailable = status === "available";
-
-          return (
-            <Card 
-              key={lesson.id}
-              className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02] cursor-pointer"
-              style={{
+            {/* Progress Overview */}
+            <div className="grid grid-cols-3 gap-2">
+              <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
                 background: 'rgba(255, 255, 255, 0.95)',
                 boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
                 border: '1px solid rgba(255, 255, 255, 0.2)',
-                backdropFilter: 'blur(16px)',
-                opacity: isLocked ? 0.6 : 1
-              }}
-              onClick={() => {
-                if (isAvailable) {
-                  setSelectedLesson(lesson.id);
-                } else if (isLocked) {
-                  toast({
-                    title: "درس مقفل",
-                    description: "يجب إكمال الدروس السابقة أولاً",
-                    variant: "destructive",
-                  });
-                }
-              }}
-            >
-              <CardContent className="p-3">
-                <div className="flex items-center gap-3">
-                  {/* Lesson Icon */}
-                  <div className={`w-10 h-10 rounded-lg ${lesson.color} flex items-center justify-center ${isLocked ? 'grayscale' : ''}`}>
-                    {isLocked ? (
-                      <Lock className="h-6 w-6 text-white" />
-                    ) : isCompleted ? (
-                      <CheckCircle className="h-6 w-6 text-white" />
-                    ) : (
-                      <lesson.icon className="h-5 w-5 text-white" />
-                    )}
-                  </div>
+                backdropFilter: 'blur(16px)'
+              }}>
+                <CardContent className="p-3 text-center">
+                  <Trophy className="h-5 w-5 mx-auto mb-1" style={{ color: '#FF9500' }} />
+                  <div className="text-base font-bold" style={{ color: '#FF9500' }}>{learningData.totalPoints}</div>
+                  <div className="text-xs text-gray-600">نقطة</div>
+                </CardContent>
+              </Card>
 
-                  {/* Lesson Info */}
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-semibold text-sm text-gray-800">{lesson.title}</h3>
-                      {isCompleted && <Star className="h-3 w-3 text-yellow-500" />}
-                    </div>
-                    <p className="text-xs text-gray-600 mb-2 line-clamp-2">
-                      {lesson.description.length > 50 ? lesson.description.substring(0, 50) + '...' : lesson.description}
-                    </p>
-                    <div className="flex items-center gap-2 text-xs">
-                      <Badge variant="outline" className="text-xs h-5">
-                        {lesson.difficulty}
-                      </Badge>
-                      <span className="text-gray-500">⏱ {lesson.duration}</span>
-                      <span style={{ color: '#00B5A5' }} className="font-semibold">+{lesson.points} نقطة</span>
-                    </div>
-                  </div>
+              <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+                background: 'rgba(255, 255, 255, 0.95)',
+                boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                backdropFilter: 'blur(16px)'
+              }}>
+                <CardContent className="p-3 text-center">
+                  <CheckCircle className="h-5 w-5 mx-auto mb-1" style={{ color: '#00B5A5' }} />
+                  <div className="text-base font-bold" style={{ color: '#00B5A5' }}>{totalCompletedLessons}</div>
+                  <div className="text-xs text-gray-600">درس مكتمل</div>
+                </CardContent>
+              </Card>
 
-                  {/* Action Button */}
-                  <div className="text-center">
-                    {isCompleted ? (
-                      <Badge className="bg-green-500 text-white">
-                        <CheckCircle className="h-3 w-3 ml-1" />
-                        مكتمل
-                      </Badge>
-                    ) : isAvailable ? (
-                      <Button size="sm" className="h-7 text-xs px-2" style={{ background: '#00B5A5' }}>
-                        <Play className="h-3 w-3 ml-1" />
-                        ابدأ
+              <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+                background: 'rgba(255, 255, 255, 0.95)',
+                boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                backdropFilter: 'blur(16px)'
+              }}>
+                <CardContent className="p-3 text-center">
+                  <Star className="h-5 w-5 mx-auto mb-1" style={{ color: '#E91E63' }} />
+                  <div className="text-base font-bold" style={{ color: '#E91E63' }}>{learningData.streak}</div>
+                  <div className="text-xs text-gray-600">يوم متتالي</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Overall Progress */}
+            <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+              background: 'rgba(255, 255, 255, 0.95)',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              backdropFilter: 'blur(16px)'
+            }}>
+              <CardContent className="p-4">
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <h3 className="text-base font-semibold text-gray-800">إجمالي التقدم</h3>
+                    <Badge style={{ background: '#00B5A5' }} className="text-white text-xs">
+                      المستوى {learningData.currentLevel}
+                    </Badge>
+                  </div>
+                  <Progress value={overallProgress} className="h-3" />
+                  <p className="text-xs text-gray-600 text-center">{Math.round(overallProgress)}% مكتمل ({totalCompletedLessons}/{totalLessons})</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Achievements */}
+            <Card>
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Award className="h-5 w-5 text-yellow-500" />
+                  إنجازاتك
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 gap-2">
+                  {achievements.slice(0, 4).map((achievement, index) => (
+                    <div
+                      key={index}
+                      className={`p-2 rounded-lg text-center transition-all ${
+                        achievement.earned 
+                          ? 'bg-gradient-to-r from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/30 scale-105' 
+                          : 'bg-gray-100 dark:bg-gray-800 opacity-50'
+                      }`}
+                    >
+                      <achievement.icon className={`h-5 w-5 mx-auto mb-1 ${achievement.earned ? 'text-yellow-600' : 'text-gray-400'}`} />
+                      <div className={`text-xs font-medium ${achievement.earned ? 'text-gray-900 dark:text-gray-100' : 'text-gray-500'}`}>
+                        {achievement.name}
+                      </div>
+                      {achievement.earned && (
+                        <Badge className="mt-1 bg-green-500 text-white text-xs h-4">
+                          ✓
+                        </Badge>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Learning Categories */}
+            <div className="space-y-3">
+              <h2 className="text-base font-bold text-gray-800">مجالات التعلم</h2>
+              
+              {categories.map((category) => {
+                const progress = category.totalLessons > 0 ? (category.completedLessons / category.totalLessons) * 100 : 0;
+                
+                return (
+                  <Card 
+                    key={category.id}
+                    className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02] cursor-pointer"
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.95)',
+                      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+                      border: '1px solid rgba(255, 255, 255, 0.2)',
+                      backdropFilter: 'blur(16px)'
+                    }}
+                    onClick={() => setSelectedCategory(category.id)}
+                  >
+                    <CardContent className="p-4">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${category.color} flex items-center justify-center`}>
+                          <category.icon className="h-6 w-6 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="font-semibold text-base text-gray-800 mb-1">{category.title}</h3>
+                          <p className="text-xs text-gray-600 line-clamp-2">{category.description}</p>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-center text-xs">
+                          <span className="text-gray-600">{category.completedLessons}/{category.totalLessons} دروس مكتملة</span>
+                          <Badge variant="outline" className="text-xs h-5">
+                            {Math.round(progress)}%
+                          </Badge>
+                        </div>
+                        <Progress value={progress} className="h-2" />
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </>
+        ) : (
+          <>
+            {/* Category View */}
+            {(() => {
+              const category = categories.find(cat => cat.id === selectedCategory);
+              if (!category) return null;
+
+              return (
+                <div className="space-y-4">
+                  {/* Category Header */}
+                  <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+                    background: `linear-gradient(135deg, ${category.color.includes('from-') ? category.color.replace('from-', '').replace('to-', ', ') : '#00B5A5, #4FC3F7'})`,
+                    boxShadow: '0 8px 32px rgba(0, 181, 165, 0.3)',
+                    border: '1px solid rgba(255, 255, 255, 0.2)',
+                    backdropFilter: 'blur(16px)'
+                  }}>
+                    <CardContent className="p-4 text-center text-white">
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="absolute top-2 right-2 text-white hover:bg-white/20"
+                        onClick={() => setSelectedCategory(null)}
+                      >
+                        ← العودة
                       </Button>
-                    ) : (
-                      <Lock className="h-5 w-5 text-gray-400" />
-                    )}
+                      <category.icon className="h-8 w-8 mx-auto mb-2 drop-shadow-lg" />
+                      <h1 className="text-lg font-bold mb-1">{category.title}</h1>
+                      <p className="text-sm opacity-90">{category.description}</p>
+                      
+                      <div className="mt-3 space-y-2">
+                        <Progress value={(category.completedLessons / category.totalLessons) * 100} className="h-2 bg-white/20" />
+                        <div className="text-xs">{category.completedLessons}/{category.totalLessons} دروس مكتملة</div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Category Lessons */}
+                  <div className="space-y-3">
+                    {category.lessons.map((lesson) => {
+                      const status = getLessonStatus(lesson);
+                      const isLocked = status === "locked";
+                      const isCompleted = status === "completed";
+                      const isAvailable = status === "available";
+
+                      return (
+                        <Card 
+                          key={lesson.id}
+                          className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02] cursor-pointer"
+                          style={{
+                            background: 'rgba(255, 255, 255, 0.95)',
+                            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+                            border: '1px solid rgba(255, 255, 255, 0.2)',
+                            backdropFilter: 'blur(16px)',
+                            opacity: isLocked ? 0.6 : 1
+                          }}
+                          onClick={() => {
+                            if (isAvailable) {
+                              setSelectedLesson(lesson);
+                              setCurrentQuizIndex(0);
+                              setUserAnswers([]);
+                              setShowResults(false);
+                            } else if (isLocked) {
+                              toast({
+                                title: "درس مقفل 🔒",
+                                description: "يجب إكمال الدروس السابقة أولاً",
+                                variant: "destructive",
+                              });
+                            } else if (isCompleted) {
+                              toast({
+                                title: "درس مكتمل ✅",
+                                description: "لقد أكملت هذا الدرس بالفعل!",
+                              });
+                            }
+                          }}
+                        >
+                          <CardContent className="p-3">
+                            <div className="flex items-center gap-3">
+                              {/* Lesson Icon & Type */}
+                              <div className={`w-10 h-10 rounded-lg ${lesson.color} flex items-center justify-center relative ${isLocked ? 'grayscale' : ''}`}>
+                                {isLocked ? (
+                                  <Lock className="h-5 w-5 text-white" />
+                                ) : isCompleted ? (
+                                  <CheckCircle className="h-5 w-5 text-white" />
+                                ) : (
+                                  <lesson.icon className="h-5 w-5 text-white" />
+                                )}
+                                
+                                {/* Type indicator */}
+                                <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-white rounded-full flex items-center justify-center">
+                                  {lesson.type === 'video' && <Video className="h-2 w-2 text-gray-600" />}
+                                  {lesson.type === 'quiz' && <Brain className="h-2 w-2 text-gray-600" />}
+                                  {lesson.type === 'interactive' && <Gamepad2 className="h-2 w-2 text-gray-600" />}
+                                  {lesson.type === 'challenge' && <Trophy className="h-2 w-2 text-gray-600" />}
+                                </div>
+                              </div>
+
+                              {/* Lesson Info */}
+                              <div className="flex-1">
+                                <div className="flex items-center gap-2 mb-1">
+                                  <h3 className="font-semibold text-sm text-gray-800">{lesson.title}</h3>
+                                  {isCompleted && <Star className="h-3 w-3 text-yellow-500" />}
+                                </div>
+                                <p className="text-xs text-gray-600 mb-2 line-clamp-2">
+                                  {lesson.description.length > 60 ? lesson.description.substring(0, 60) + '...' : lesson.description}
+                                </p>
+                                <div className="flex items-center gap-2 text-xs">
+                                  <Badge variant="outline" className="text-xs h-5">
+                                    {lesson.difficulty}
+                                  </Badge>
+                                  <span className="text-gray-500">⏱ {lesson.duration}</span>
+                                  <span style={{ color: '#00B5A5' }} className="font-semibold">+{lesson.points} نقطة</span>
+                                </div>
+                              </div>
+
+                              {/* Action Button */}
+                              <div className="text-center">
+                                {isCompleted ? (
+                                  <Badge className="bg-green-500 text-white">
+                                    <CheckCircle className="h-3 w-3 ml-1" />
+                                    مكتمل
+                                  </Badge>
+                                ) : isAvailable ? (
+                                  <Button size="sm" className="h-7 text-xs px-2" style={{ background: '#00B5A5' }}>
+                                    <Play className="h-3 w-3 ml-1" />
+                                    ابدأ
+                                  </Button>
+                                ) : (
+                                  <Lock className="h-5 w-5 text-gray-400" />
+                                )}
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
+          </>
+        )}
+
+        {/* Lesson Modal */}
+        {selectedLesson && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+              <CardContent className="p-6">
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <selectedLesson.icon className={`h-16 w-16 mx-auto mb-4 p-3 rounded-full ${selectedLesson.color} text-white`} />
+                    <h2 className="text-2xl font-bold mb-2">{selectedLesson.title}</h2>
+                    <p className="text-gray-600 dark:text-gray-400">{selectedLesson.description}</p>
+                  </div>
+
+                  {/* Lesson Type Indicator */}
+                  <div className="flex justify-center">
+                    <Badge variant="outline" className="text-sm">
+                      {selectedLesson.type === 'video' && '📹 درس فيديو'}
+                      {selectedLesson.type === 'quiz' && '🧠 اختبار'}
+                      {selectedLesson.type === 'interactive' && '🎮 درس تفاعلي'}
+                      {selectedLesson.type === 'challenge' && '🏆 تحدي'}
+                    </Badge>
+                  </div>
+
+                  {/* Quiz Content */}
+                  {selectedLesson.type === 'quiz' && selectedLesson.content?.quiz && !showResults && (
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <h3 className="text-lg font-semibold mb-2">
+                          السؤال {currentQuizIndex + 1} من {selectedLesson.content.quiz.length}
+                        </h3>
+                        <Progress value={((currentQuizIndex + 1) / selectedLesson.content.quiz.length) * 100} className="mb-4" />
+                      </div>
+                      
+                      <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                        <h4 className="font-semibold text-lg mb-4">
+                          {selectedLesson.content.quiz[currentQuizIndex].question}
+                        </h4>
+                        
+                        <div className="space-y-2">
+                          {selectedLesson.content.quiz[currentQuizIndex].options.map((option, index) => (
+                            <Button
+                              key={index}
+                              variant={userAnswers[currentQuizIndex] === index ? "default" : "outline"}
+                              onClick={() => handleQuizAnswer(index)}
+                              className="w-full text-right justify-start"
+                            >
+                              {option}
+                            </Button>
+                          ))}
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-center">
+                        <Button 
+                          onClick={handleNextQuestion}
+                          disabled={userAnswers[currentQuizIndex] === undefined}
+                          className="bg-green-500 hover:bg-green-600"
+                        >
+                          {currentQuizIndex === selectedLesson.content.quiz.length - 1 ? 'إنهاء الاختبار' : 'السؤال التالي'}
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Quiz Results */}
+                  {selectedLesson.type === 'quiz' && showResults && (
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <div className="text-4xl mb-2">
+                          {calculateQuizScore() >= 80 ? '🎉' : calculateQuizScore() >= 60 ? '👍' : '📚'}
+                        </div>
+                        <h3 className="text-2xl font-bold mb-2">
+                          نتيجتك: {calculateQuizScore()}%
+                        </h3>
+                        <p className="text-gray-600">
+                          {calculateQuizScore() >= 80 ? 'ممتاز! لقد أتقنت الدرس' : 
+                           calculateQuizScore() >= 60 ? 'جيد جداً! استمر في التعلم' : 
+                           'تحتاج مزيد من المراجعة'}
+                        </p>
+                      </div>
+                      
+                      {calculateQuizScore() >= 60 && (
+                        <div className="text-center">
+                          <Button 
+                            onClick={handleCompleteLesson}
+                            disabled={completeLessonMutation.isPending}
+                            className="bg-green-500 hover:bg-green-600 text-lg px-8 py-3"
+                          >
+                            <Trophy className="h-5 w-5 ml-2" />
+                            إكمال الدرس وكسب النقاط
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Other Lesson Types Content */}
+                  {selectedLesson.type !== 'quiz' && (
+                    <>
+                      <div className="space-y-4 text-sm">
+                        <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                          <h3 className="font-semibold mb-3">محتوى الدرس:</h3>
+                          {selectedLesson.content?.sections ? (
+                            <ul className="space-y-2 text-sm">
+                              {selectedLesson.content.sections.map((section, index) => (
+                                <li key={index} className="flex items-center gap-2">
+                                  <CheckCircle className="h-4 w-4 text-green-500" />
+                                  {section}
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <div className="space-y-2">
+                              <p>• المفاهيم الأساسية والمهمة</p>
+                              <p>• أمثلة عملية من الحياة اليومية</p>
+                              <p>• نصائح مفيدة للتطبيق</p>
+                              <p>• تمارين تفاعلية ممتعة</p>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-2 text-center">
+                          <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                            <div className="font-semibold text-purple-600">المدة</div>
+                            <div className="text-sm">{selectedLesson.duration}</div>
+                          </div>
+                          <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                            <div className="font-semibold text-yellow-600">النقاط</div>
+                            <div className="text-sm">+{selectedLesson.points}</div>
+                          </div>
+                          <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                            <div className="font-semibold text-green-600">المستوى</div>
+                            <div className="text-sm">{selectedLesson.difficulty}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Action Buttons for non-quiz lessons */}
+                      <div className="text-center">
+                        <Button 
+                          onClick={handleCompleteLesson}
+                          disabled={completeLessonMutation.isPending}
+                          className="bg-green-500 hover:bg-green-600 text-lg px-8 py-3"
+                        >
+                          <Play className="h-5 w-5 ml-2" />
+                          ابدأ الدرس واكسب النقاط
+                        </Button>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Close Button */}
+                  <div className="flex justify-center">
+                    <Button 
+                      variant="outline" 
+                      onClick={() => {
+                        setSelectedLesson(null);
+                        setShowResults(false);
+                        setCurrentQuizIndex(0);
+                        setUserAnswers([]);
+                      }}
+                      className="px-8"
+                    >
+                      إغلاق
+                    </Button>
                   </div>
                 </div>
               </CardContent>
             </Card>
-          );
-        })}
-      </div>
-
-      {/* Lesson Modal */}
-      {selectedLesson && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <CardContent className="p-6">
-              {(() => {
-                const lesson = lessons.find(l => l.id === selectedLesson);
-                if (!lesson) return null;
-
-                return (
-                  <div className="space-y-6">
-                    <div className="text-center">
-                      <lesson.icon className={`h-16 w-16 mx-auto mb-4 p-3 rounded-full ${lesson.color} text-white`} />
-                      <h2 className="text-2xl font-bold mb-2">{lesson.title}</h2>
-                      <p className="text-gray-600 dark:text-gray-400">{lesson.description}</p>
-                    </div>
-
-                    {/* Lesson Content */}
-                    <div className="space-y-4 text-sm">
-                      <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                        <h3 className="font-semibold mb-2">في هذا الدرس ستتعلم:</h3>
-                        <ul className="space-y-1 text-sm">
-                          <li>• المفاهيم الأساسية</li>
-                          <li>• أمثلة عملية من الحياة</li>
-                          <li>• نصائح مفيدة للتطبيق</li>
-                          <li>• تمارين تفاعلية</li>
-                        </ul>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-2 text-center">
-                        <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-                          <div className="font-semibold text-purple-600">المدة</div>
-                          <div className="text-sm">{lesson.duration}</div>
-                        </div>
-                        <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
-                          <div className="font-semibold text-yellow-600">النقاط</div>
-                          <div className="text-sm">+{lesson.points}</div>
-                        </div>
-                        <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                          <div className="font-semibold text-green-600">المستوى</div>
-                          <div className="text-sm">{lesson.difficulty}</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex gap-2">
-                      <Button 
-                        onClick={() => completeLessonMutation.mutate(selectedLesson)}
-                        disabled={completeLessonMutation.isPending}
-                        className="flex-1 bg-green-500 hover:bg-green-600 h-12 text-lg"
-                      >
-                        <Play className="h-5 w-5 ml-2" />
-                        ابدأ الدرس الآن
-                      </Button>
-                      <Button 
-                        variant="outline" 
-                        onClick={() => setSelectedLesson(null)}
-                        className="px-6"
-                      >
-                        إغلاق
-                      </Button>
-                    </div>
-                  </div>
-                );
-              })()}
-            </CardContent>
-          </Card>
-        </div>
-      )}
+          </div>
+        )}
       </div>
     </div>
   );
