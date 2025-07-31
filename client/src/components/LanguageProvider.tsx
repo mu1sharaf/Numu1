@@ -55,6 +55,12 @@ const translations = {
     "walletType.childDesc": "بيئة آمنة ومرحة لتعلم إدارة المال مع ألعاب تفاعلية ورقابة أبوية",
     "walletType.selectAdult": "اختيار محفظة نمو",
     "walletType.selectChild": "اختيار محفظة الأطفال",
+    "walletType.adultFeature1": "إدارة كاملة للحسابات",
+    "walletType.adultFeature2": "إنشاء محافظ للأطفال", 
+    "walletType.adultFeature3": "تقارير مالية ذكية",
+    "walletType.childFeature1": "ألعاب تعليمية ممتعة",
+    "walletType.childFeature2": "حصالة رقمية آمنة",
+    "walletType.childFeature3": "رقابة أبوية كاملة",
     
     // Common
     "common.currency": "ريال",
@@ -105,6 +111,12 @@ const translations = {
     "walletType.childDesc": "Safe and fun environment to learn money management with interactive games and parental supervision",
     "walletType.selectAdult": "Select Adults Wallet",
     "walletType.selectChild": "Select Children Wallet",
+    "walletType.adultFeature1": "Complete account management",
+    "walletType.adultFeature2": "Create children wallets",
+    "walletType.adultFeature3": "Smart financial reports",
+    "walletType.childFeature1": "Fun educational games",
+    "walletType.childFeature2": "Safe digital piggy bank",
+    "walletType.childFeature3": "Full parental supervision",
     
     // Common
     "common.currency": "Riyal",

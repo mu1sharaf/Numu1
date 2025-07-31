@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
-import LanguageToggle from "@/components/LanguageToggle";
 
 interface ChildrenTopBarProps {
   onModeSwitch?: () => void;
@@ -29,10 +28,7 @@ export default function ChildrenTopBar({ onModeSwitch }: ChildrenTopBarProps) {
                 <Moon className="h-4 w-4" />
               )}
             </Button>
-            {/* Prominent Language Toggle */}
-            <div className="bg-teal-500/20 backdrop-blur-sm p-1 rounded-xl shadow-lg border border-teal-300/30">
-              <LanguageToggle variant="mobile" size="sm" />
-            </div>
+            
           </div>
 
           {/* App Title - Center */}

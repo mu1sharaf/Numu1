@@ -43,7 +43,6 @@ import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 import { useLocation } from "wouter";
 import CentralChatAssistant from "@/components/CentralChatAssistant";
 import RiyalSymbol from "@/components/RiyalSymbol";
-import LanguageToggle from "@/components/LanguageToggle";
 
 
 

@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { TrendingUp, ArrowUpRight, BookOpen, BarChart3 } from "lucide-react";
 import Layout from "@/components/Layout";
-import LanguageToggle from "@/components/LanguageToggle";
 import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
 
 export default function Landing() {
