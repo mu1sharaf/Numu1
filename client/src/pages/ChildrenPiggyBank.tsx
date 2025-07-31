@@ -187,10 +187,11 @@ export default function ChildrenPiggyBank() {
         <CardContent className="p-4">
           <div className="text-center">
             <Coins className="h-10 w-10 mx-auto mb-2" style={{ color: '#00B5A5' }} />
-            <div className="text-2xl font-bold mb-1">
+            <div className="text-2xl font-bold mb-1 flex items-center justify-center gap-2">
+              <RiyalSymbol size="md" />
               {savingsData.balance.toFixed(2)}
             </div>
-            <div className="text-sm opacity-90 mb-2 flex items-center justify-center gap-1"><RiyalSymbol size="sm" /> في حصالتي</div>
+            <div className="text-sm opacity-90 mb-2">في حصالتي</div>
             
             {savingsData.streak > 0 && (
               <div className="flex items-center justify-center gap-1">
