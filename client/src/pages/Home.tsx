@@ -113,7 +113,7 @@ export default function Home() {
         boxShadow: '0 8px 32px rgba(125, 90, 124, 0.3)'
       }}>
         {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0 opacity-5 bg-[#CBBD93] text-[#FFF5B8]">
           <div className="absolute top-4 right-4 w-24 h-24 border border-white/20 rounded-full"></div>
           <div className="absolute bottom-8 left-8 w-16 h-16 border border-white/20 rounded-full"></div>
         </div>
