@@ -126,8 +126,42 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900">
+      {/* Top Taskbar */}
+      <div className="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between px-4 py-3">
+          {/* Left side - Theme toggle */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setIsDarkMode(!isDarkMode)}
+            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"
+          >
+            {isDarkMode ? (
+              <Sun className="h-5 w-5 text-yellow-500" />
+            ) : (
+              <Moon className="h-5 w-5 text-blue-600" />
+            )}
+          </Button>
+
+          {/* Center - App Title */}
+          <h1 className="text-lg font-bold text-gray-800 dark:text-gray-200">
+            محفظة الأطفال 🎈
+          </h1>
+
+          {/* Right side - Parent mode button */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowParentMode(true)}
+            className="p-2 rounded-full hover:bg-orange-100 dark:hover:bg-orange-900/30"
+          >
+            <User className="h-5 w-5 text-orange-600" />
+          </Button>
+        </div>
+      </div>
+
       {/* Main Content */}
-      <main className="pb-32">
+      <main className="pt-16 pb-32">
         {children}
       </main>
 
