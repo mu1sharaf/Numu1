@@ -107,10 +107,10 @@ export default function Registration() {
               </div>
               <div>
                 <h1 className="text-xl font-bold text-[hsl(30,20%,25%)]">
-                  {walletType === 'child' ? 'معلومات الطفل' : 'معلومات البالغ'}
+                  {walletType === 'child' ? 'معلومات الطفل' : 'معلومات الحساب'}
                 </h1>
                 <p className="text-sm text-[hsl(25,40%,40%)]">
-                  {walletType === 'child' ? 'إنشاء حساب آمن للطفل' : 'إنشاء حساب البالغ'}
+                  {walletType === 'child' ? 'إنشاء حساب آمن للطفل' : 'إنشاء حساب نمو'}
                 </p>
               </div>
             </div>
