@@ -24,7 +24,7 @@ export default function WalletType() {
             <p className="text-white/80 text-lg">اختر النوع المناسب لبدء رحلة النمو المالي</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="space-y-6">
             {/* محفظة البالغين */}
             <Card className="bg-white/95 backdrop-blur-lg shadow-2xl border-0 hover:shadow-3xl transition-all duration-300 cursor-pointer group">
               <CardContent className="p-8">
