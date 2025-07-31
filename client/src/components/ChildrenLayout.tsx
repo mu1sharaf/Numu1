@@ -128,21 +128,19 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       <main className="pt-16 pb-20">
         {children}
       </main>
-      
       {/* AI Assistant - Fixed position optimized for all devices */}
       <div className="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-30">
         <div className="pb-safe">
           <CentralChatAssistant isChildMode={true} />
         </div>
       </div>
-
       {/* Bottom Tab Bar for Children - Purple & Beige Theme */}
       <div className="fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t-4" style={{ 
         background: isDarkMode ? 'linear-gradient(135deg, #5D435C 0%, #6D4A6C 100%)' : 'linear-gradient(135deg, #D6C4A9 0%, #F9F6F2 50%, #FFFFFF 100%)',
         borderTopColor: isDarkMode ? '#8B6A8A' : '#7D5A7C',
         boxShadow: '0 -4px 20px rgba(125, 90, 124, 0.15)'
       }}>
-        <div className="grid grid-cols-5 gap-1 p-2 max-w-md mx-auto">
+        <div className="grid grid-cols-5 gap-1 p-2 max-w-md mx-auto bg-[#f5f0f0fa]">
           {childTabItems.map((item) => {
             const isActive = location === item.path;
             return (
