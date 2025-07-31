@@ -158,7 +158,6 @@ export default function ChildrenPiggyBank() {
       fontFamily: 'Tajawal, sans-serif'
     }}>
       <ChildrenTopBar />
-      
       <div className="container mx-auto p-4 space-y-6">
       {/* Header */}
       <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
@@ -292,7 +291,7 @@ export default function ChildrenPiggyBank() {
 
       {/* Motivation Section */}
       <Card className="bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 border-purple-200 dark:border-purple-800">
-        <CardContent className="p-3 text-center">
+        <CardContent className="p-3 text-center bg-[#38c9c947]">
           <Heart className="h-8 w-8 mx-auto mb-2 text-purple-500" />
           <h3 className="text-base font-bold text-purple-700 dark:text-purple-300 mb-1">
             أحسنت!
@@ -345,8 +344,6 @@ export default function ChildrenPiggyBank() {
         </CardContent>
       </Card>
       </div>
-
-
     </div>
   );
 }
