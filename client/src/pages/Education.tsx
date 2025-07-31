@@ -221,7 +221,11 @@ export default function Education() {
   const averageProgress = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
 
   return (
-    <Layout>
+    <Layout 
+      showTopBar={true} 
+      topBarTitle="التعليم المالي" 
+      topBarVariant="default"
+    >
       <div className="p-6 space-y-6">
         {/* Header */}
         <div className="text-center">

@@ -151,7 +151,11 @@ export default function Wallet() {
   };
 
   return (
-    <Layout>
+    <Layout 
+      showTopBar={true} 
+      topBarTitle="المحفظة" 
+      topBarVariant="default"
+    >
       <div className="p-6 space-y-6">
         {/* Balance Card */}
         <Card className="bg-gradient-to-r from-primary to-purple-600 text-white border-0">

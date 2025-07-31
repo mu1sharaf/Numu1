@@ -83,8 +83,11 @@ export default function Home() {
   const aiInsights = (insights as any[]) || [];
 
   return (
-    <Layout>
-      <LanguageToggle />
+    <Layout 
+      showTopBar={true} 
+      topBarTitle={t("nav.home")} 
+      topBarVariant="gradient"
+    >
       <div style={{ background: '#FFFFFF', minHeight: '100vh' }}>
       {/* Header - Clean Professional Dark Cyan */}
       <header className="text-white p-6 rounded-b-3xl relative overflow-hidden" style={{

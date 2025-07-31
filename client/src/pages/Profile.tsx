@@ -181,7 +181,11 @@ export default function Profile() {
   const completedGoals = savingsGoals.filter(g => g.isCompleted).length;
 
   return (
-    <Layout>
+    <Layout 
+      showTopBar={true} 
+      topBarTitle="الملف الشخصي" 
+      topBarVariant="default"
+    >
       <div className="p-6 space-y-6">
         {/* Profile Header */}
         <Card className="bg-gradient-to-r from-primary to-purple-600 dark:from-primary-700 dark:to-purple-800 text-white border-0">
