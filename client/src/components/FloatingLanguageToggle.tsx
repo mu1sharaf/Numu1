@@ -16,7 +16,7 @@ export default function FloatingLanguageToggle() {
         variant="ghost"
         size="icon"
         onClick={toggleLanguage}
-        className="w-12 h-12 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl shadow-2xl transition-all duration-300 border-2 border-teal-300/50 hover:border-teal-200 hover:shadow-xl transform hover:scale-110 backdrop-blur-sm"
+        className="w-12 h-12 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl shadow-2xl transition-all duration-300 border-2 border-teal-300/50 hover:border-teal-200 hover:shadow-xl transform hover:scale-110 backdrop-blur-sm ml-[315px] mr-[315px]"
         title={isArabic ? "Switch to English" : "التبديل إلى العربية"}
       >
         <div className="flex flex-col items-center justify-center relative">
