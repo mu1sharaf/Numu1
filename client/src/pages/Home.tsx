@@ -145,7 +145,7 @@ export default function Home() {
                   {t("walletType.adult")}
                 </div>
               </div>
-              <div className="flex items-center justify-center gap-2 mb-3">
+              <div className="flex items-center justify-center gap-2 font-normal text-[16px] mt-[9px] mb-[9px]">
                 <RiyalSymbol size="lg" />
                 <span className="text-4xl font-bold ml-[-91px] mr-[-91px]">
                            {formatCurrency(parseFloat(balance || "1500"))}
