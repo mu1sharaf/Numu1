@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Languages } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage } from "@/components/LanguageProvider";
 
 interface LanguageToggleProps {
   variant?: "default" | "header" | "mobile";
@@ -8,7 +8,7 @@ interface LanguageToggleProps {
 }
 
 export default function LanguageToggle({ variant = "default", size = "sm" }: LanguageToggleProps) {
-  const { language, toggleLanguage } = useLanguage();
+  const { isArabic, toggleLanguage, t } = useLanguage();
 
   const getButtonClasses = () => {
     switch (variant) {
@@ -38,12 +38,12 @@ export default function LanguageToggle({ variant = "default", size = "sm" }: Lan
       size="sm"
       onClick={toggleLanguage}
       className={`${getButtonClasses()} ${getSizeClasses()}`}
-      title={language === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+      title={isArabic ? "Switch to English" : "التبديل إلى العربية"}
     >
       <div className="flex items-center gap-1.5">
         <Languages className="h-4 w-4" />
         <span className="text-xs font-semibold">
-          {language === "ar" ? "EN" : "ع"}
+          {t("common.language")}
         </span>
       </div>
     </Button>

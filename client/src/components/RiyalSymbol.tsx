@@ -1,4 +1,4 @@
-import riyalSymbol from "@assets/riyalsaudi_symbol_1753716058239.png";
+import { useLanguage } from "./LanguageProvider";
 
 interface RiyalSymbolProps {
   size?: "sm" | "md" | "lg" | "xl";
@@ -6,19 +6,18 @@ interface RiyalSymbolProps {
 }
 
 export default function RiyalSymbol({ size = "md", className = "" }: RiyalSymbolProps) {
+  const { isArabic } = useLanguage();
+  
   const sizeClasses = {
-    sm: "w-3 h-3",
-    md: "w-4 h-4", 
-    lg: "w-5 h-5",
-    xl: "w-6 h-6"
+    sm: "text-sm",
+    md: "text-base", 
+    lg: "text-lg",
+    xl: "text-xl"
   };
 
   return (
-    <img
-      src={riyalSymbol}
-      alt="ريال سعودي"
-      className={`inline-block ${sizeClasses[size]} ${className}`}
-      style={{ filter: 'brightness(0.8)' }}
-    />
+    <span className={`${sizeClasses[size]} ${className} font-bold`} dir="ltr">
+      {isArabic ? "﷼" : "SAR"}
+    </span>
   );
 }

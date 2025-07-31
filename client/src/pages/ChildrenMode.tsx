@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import ChildrenLayout from "@/components/ChildrenLayout";
+import { useLanguage } from "@/components/LanguageProvider";
 import { useBalance } from "@/hooks/useBalance";
 import { 
   Send, 
@@ -26,6 +27,7 @@ import FinancialIQMeter from "@/components/FinancialIQMeter";
 import { useLocation } from "wouter";
 
 export default function ChildrenMode() {
+  const { t, formatCurrency, formatNumber } = useLanguage();
   const [isEmotionalTipsExpanded, setIsEmotionalTipsExpanded] = useState(false);
   const [isTransactionsExpanded, setIsTransactionsExpanded] = useState(false);
   const [isEducationExpanded, setIsEducationExpanded] = useState(false);

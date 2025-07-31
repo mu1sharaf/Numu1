@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import Layout from "@/components/Layout";
 import { useTheme } from "@/components/ThemeProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 import { useBalance } from "@/hooks/useBalance";
 import { 
   Languages,
@@ -19,6 +20,7 @@ import {
   ArrowDown,
   Gamepad2,
   TrendingUp,
+  TrendingDown,
   Baby,
   Wallet,
   Target,
@@ -47,6 +49,7 @@ import LanguageToggle from "@/components/LanguageToggle";
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
+  const { t, formatCurrency, formatNumber } = useLanguage();
   const [isEmotionalTipsExpanded, setIsEmotionalTipsExpanded] = useState(false);
   const [isTransactionsExpanded, setIsTransactionsExpanded] = useState(false);
   const [isEducationExpanded, setIsEducationExpanded] = useState(false);
@@ -142,12 +145,12 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-4xl font-bold mb-3" dir="ltr" style={{ textAlign: 'left' }}>
-                {formatCurrencyWithSymbol(parseFloat(balance || "1500"), "lg")}
+                {formatCurrency(parseFloat(balance || "1500"))}
               </p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
                   <div className="w-2 h-2 bg-[hsl(142,76%,46%)] rounded-full ml-2"></div>
-                  <span className="text-sm opacity-90">+٢٥٪ نمو هذا الشهر</span>
+                  <span className="text-sm opacity-90">+{formatNumber(25)}٪ نمو هذا الشهر</span>
                 </div>
                 <TrendingUp className="w-5 h-5 text-[hsl(142,76%,46%)]" />
               </div>
@@ -164,7 +167,7 @@ export default function Home() {
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
                 <Plus className="w-5 h-5" />
               </div>
-              <span className="text-xs font-medium">شحن</span>
+              <span className="text-xs font-medium">{t("home.topUp")}</span>
             </Button>
             <Button
               variant="ghost"
@@ -174,7 +177,7 @@ export default function Home() {
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
                 <Send className="w-5 h-5" />
               </div>
-              <span className="text-xs font-medium">تحويل</span>
+              <span className="text-xs font-medium">{t("home.transfer")}</span>
             </Button>
             <Button
               variant="ghost"
@@ -184,7 +187,7 @@ export default function Home() {
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
                 <Calculator className="w-5 h-5" />
               </div>
-              <span className="text-xs font-medium">حاسبة الادخار</span>
+              <span className="text-xs font-medium">{t("home.savingsCalculator")}</span>
             </Button>
           </div>
           
