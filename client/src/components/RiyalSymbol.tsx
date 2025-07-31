@@ -17,7 +17,7 @@ export default function RiyalSymbol({ size = "md", className = "" }: RiyalSymbol
     <img
       src={newRiyalSymbol}
       alt="رمز الريال السعودي"
-      className={`inline-block ${sizeClasses[size]} ${className}`}
+      className="inline-block w-6 h-6 ml-[-49px] mr-[-49px]"
       style={{ filter: 'brightness(0.9)' }}
     />
   );
