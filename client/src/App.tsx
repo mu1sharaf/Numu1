@@ -85,32 +85,24 @@ function Router() {
       <Route path="/reports" component={Reports} />
       <Route path="/child-linking" component={ChildLinking} />
       
-      {/* Regular App Routes */}
-      {isLoading || !isAuthenticated ? (
-        <>
-          <Route path="/" component={Landing} />
-          <Route path="/login" component={Login} />
-        </>
-      ) : (
-        <>
-          <Route path="/" component={WalletType} />
-          <Route path="/home" component={Home} />
-          <Route path="/wallet" component={Wallet} />
-          <Route path="/education" component={Education} />
-          <Route path="/goals" component={Goals} />
-          <Route path="/calculator" component={SavingsCalculator} />
-          <Route path="/digital-awareness" component={DigitalAwareness} />
-          <Route path="/child-reports">
-            {() => {
-              const ChildReports = () => import("./pages/ChildReports");
-              return null; // Temporary fix
-            }}
-          </Route>
-          <Route path="/profile" component={Profile} />
-          <Route path="/parental" component={ParentalDashboard} />
-          <Route path="/parental-reports" component={ParentalReports} />
-        </>
-      )}
+      {/* Regular App Routes - Direct access without authentication */}
+      <Route path="/" component={WalletType} />
+      <Route path="/landing" component={Landing} />
+      <Route path="/home" component={Home} />
+      <Route path="/wallet" component={Wallet} />
+      <Route path="/education" component={Education} />
+      <Route path="/goals" component={Goals} />
+      <Route path="/calculator" component={SavingsCalculator} />
+      <Route path="/digital-awareness" component={DigitalAwareness} />
+      <Route path="/child-reports">
+        {() => {
+          const ChildReports = () => import("./pages/ChildReports");
+          return null; // Temporary fix
+        }}
+      </Route>
+      <Route path="/profile" component={Profile} />
+      <Route path="/parental" component={ParentalDashboard} />
+      <Route path="/parental-reports" component={ParentalReports} />
       <Route component={NotFound} />
     </Switch>
   );

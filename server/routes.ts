@@ -13,26 +13,44 @@ import {
 import { analyzeSpendingPatterns, generateSavingsAdvice, generateEducationalContent, generateEmotionalControlAdvice } from "./openai";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth middleware
+  // Demo mode - bypass authentication  
+  const demoUser = {
+    id: "demo-user",
+    email: "demo@smartfi.app", 
+    firstName: "Demo",
+    lastName: "User",
+    balance: "5000.00",
+    childBalance: "200.00",
+    points: 150,
+    profileImageUrl: null
+  };
+
+  // Create demo user in storage if not exists
+  try {
+    await storage.upsertUser(demoUser);
+  } catch (error) {
+    console.log("Demo user already exists or storage not available");
+  }
+
+  // Auth middleware (keeping for potential future use but bypassed)
   await setupAuth(app);
 
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
+  // Demo mode middleware - bypass authentication and set demo user
+  const demoMiddleware = (req: any, res: any, next: any) => {
+    req.user = { claims: { sub: "demo-user" } };
+    next();
+  };
+
+  // Auth routes - return demo user
+  app.get('/api/auth/user', async (req: any, res) => {
+    res.json(demoUser);
   });
 
   // Register parental control routes
   registerParentalRoutes(app);
 
   // User routes
-  app.patch('/api/user/balance', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/user/balance', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { amount } = req.body;
@@ -50,7 +68,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Children's balance update endpoint
-  app.patch('/api/children/balance', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/children/balance', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { amount } = req.body;
@@ -67,7 +85,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/user/points', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/user/points', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { points } = req.body;
@@ -85,7 +103,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Transaction routes
-  app.post('/api/transactions', isAuthenticated, async (req: any, res) => {
+  app.post('/api/transactions', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const validatedData = insertTransactionSchema.parse({
@@ -126,7 +144,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/transactions', isAuthenticated, async (req: any, res) => {
+  app.get('/api/transactions', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const limit = req.query.limit ? parseInt(req.query.limit) : 50;
@@ -140,7 +158,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/spending/categories', isAuthenticated, async (req: any, res) => {
+  app.get('/api/spending/categories', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { startDate, endDate, walletType } = req.query;
@@ -156,7 +174,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/spending/trends', isAuthenticated, async (req: any, res) => {
+  app.get('/api/spending/trends', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const days = req.query.days ? parseInt(req.query.days) : 7;
@@ -171,7 +189,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Savings goals routes
-  app.post('/api/savings-goals', isAuthenticated, async (req: any, res) => {
+  app.post('/api/savings-goals', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const validatedData = insertSavingsGoalSchema.parse({
@@ -187,7 +205,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/savings-goals', isAuthenticated, async (req: any, res) => {
+  app.get('/api/savings-goals', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const walletType = req.query.walletType || "adult";
@@ -199,7 +217,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/savings-goals/:id/add', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/savings-goals/:id/add', demoMiddleware, async (req: any, res) => {
     try {
       const { id } = req.params;
       const { amount } = req.body;
@@ -217,7 +235,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Category routes
-  app.get('/api/categories', isAuthenticated, async (req: any, res) => {
+  app.get('/api/categories', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const [userCategories, defaultCategories] = await Promise.all([
@@ -232,7 +250,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/categories', isAuthenticated, async (req: any, res) => {
+  app.post('/api/categories', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const validatedData = insertCategorySchema.parse({
@@ -250,7 +268,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Achievement routes
-  app.get('/api/achievements', isAuthenticated, async (req: any, res) => {
+  app.get('/api/achievements', demoMiddleware, async (req: any, res) => {
     try {
       const achievements = await storage.getAchievements();
       res.json(achievements);
@@ -260,7 +278,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/user-achievements', isAuthenticated, async (req: any, res) => {
+  app.get('/api/user-achievements', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const userAchievements = await storage.getUserAchievements(userId);
@@ -271,7 +289,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/achievements/:id/unlock', isAuthenticated, async (req: any, res) => {
+  app.post('/api/achievements/:id/unlock', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { id } = req.params;
@@ -285,7 +303,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Education routes
-  app.get('/api/education/content', isAuthenticated, async (req: any, res) => {
+  app.get('/api/education/content', demoMiddleware, async (req: any, res) => {
     try {
       const content = await storage.getEducationContent();
       res.json(content);
@@ -295,7 +313,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/education/progress', isAuthenticated, async (req: any, res) => {
+  app.get('/api/education/progress', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const progress = await storage.getUserProgress(userId);
@@ -306,7 +324,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/education/progress', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/education/progress', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { contentId, progress } = req.body;
@@ -323,7 +341,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/education/generate', isAuthenticated, async (req: any, res) => {
+  app.post('/api/education/generate', demoMiddleware, async (req: any, res) => {
     try {
       const { topic, difficulty = 'beginner' } = req.body;
       
@@ -340,7 +358,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // AI Insights routes
-  app.get('/api/insights', isAuthenticated, async (req: any, res) => {
+  app.get('/api/insights', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const limit = req.query.limit ? parseInt(req.query.limit) : 10;
@@ -353,7 +371,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/insights/generate', isAuthenticated, async (req: any, res) => {
+  app.post('/api/insights/generate', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       
@@ -388,7 +406,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/insights/:id/read', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/insights/:id/read', demoMiddleware, async (req: any, res) => {
     try {
       const { id } = req.params;
       const insight = await storage.markInsightAsRead(id);
@@ -400,7 +418,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Generate emotional control advice
-  app.post('/api/insights/emotional-control', isAuthenticated, async (req: any, res) => {
+  app.post('/api/insights/emotional-control', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       
@@ -439,7 +457,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Dashboard route
-  app.get('/api/dashboard', isAuthenticated, async (req: any, res) => {
+  app.get('/api/dashboard', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       
@@ -474,7 +492,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Children's API endpoints - simplified and safe for children
-  app.get('/api/children/dashboard', isAuthenticated, async (req: any, res) => {
+  app.get('/api/children/dashboard', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
@@ -494,7 +512,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/children/weekly-progress', isAuthenticated, async (req: any, res) => {
+  app.get('/api/children/weekly-progress', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       
@@ -510,7 +528,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/children/savings', isAuthenticated, async (req: any, res) => {
+  app.get('/api/children/savings', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
@@ -529,7 +547,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/children/add-money', isAuthenticated, async (req: any, res) => {
+  app.post('/api/children/add-money', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { amount } = req.body;
@@ -563,7 +581,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/children/spend-money', isAuthenticated, async (req: any, res) => {
+  app.post('/api/children/spend-money', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { amount } = req.body;
@@ -597,7 +615,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/children/learning', isAuthenticated, async (req: any, res) => {
+  app.get('/api/children/learning', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
@@ -616,7 +634,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/children/complete-lesson', isAuthenticated, async (req: any, res) => {
+  app.post('/api/children/complete-lesson', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { lessonId } = req.body;
@@ -642,7 +660,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/children/goals', isAuthenticated, async (req: any, res) => {
+  app.get('/api/children/goals', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const goals = await storage.getSavingsGoalsByUser(userId, "child");
@@ -659,7 +677,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/children/goals', isAuthenticated, async (req: any, res) => {
+  app.post('/api/children/goals', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { title, targetAmount, icon } = req.body;
@@ -686,7 +704,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/children/goals/:goalId/add', isAuthenticated, async (req: any, res) => {
+  app.post('/api/children/goals/:goalId/add', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { goalId } = req.params;
@@ -713,7 +731,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // AI Assistant endpoints
-  app.post('/api/ai-chat', isAuthenticated, async (req: any, res) => {
+  app.post('/api/ai-chat', demoMiddleware, async (req: any, res) => {
     try {
       const { message, mode, context } = req.body;
       const userId = req.user.claims.sub;
@@ -761,7 +779,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/ai-insights', isAuthenticated, async (req: any, res) => {
+  app.get('/api/ai-insights', demoMiddleware, async (req: any, res) => {
     try {
       // Return general AI insights
       const insights = [
@@ -784,7 +802,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/ai-suspicious', isAuthenticated, async (req: any, res) => {
+  app.get('/api/ai-suspicious', demoMiddleware, async (req: any, res) => {
     try {
       // Check for suspicious activities
       const activities: any[] = [
