@@ -118,7 +118,7 @@ export default function Home() {
           <div className="absolute bottom-8 left-8 w-16 h-16 border border-white/20 rounded-full"></div>
         </div>
         
-        <div className="relative z-10">
+        <div className="relative z-10 text-[#FAF9F6] bg-[#cbbd93]">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center space-x-4 space-x-reverse">
               <div className="w-12 h-12 bg-white rounded-xl p-1.5 shadow-lg">
