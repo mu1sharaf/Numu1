@@ -32,5 +32,14 @@ export default function LanguageToggle({ variant = "default", size = "sm" }: Lan
     }
   };
 
-  return null;
+  return (
+    <Button
+      onClick={toggleLanguage}
+      className={`${getButtonClasses()} ${getSizeClasses()}`}
+      size="icon"
+    >
+      <Globe2 className="w-5 h-5" />
+      <span className="sr-only">تبديل اللغة</span>
+    </Button>
+  );
 }
