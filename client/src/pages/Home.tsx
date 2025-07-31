@@ -147,7 +147,7 @@ export default function Home() {
               </div>
               <div className="flex items-center justify-center gap-2 mb-3">
                 <RiyalSymbol size="lg" />
-                <span className="text-4xl font-bold">
+                <span className="text-4xl font-bold ml-[-91px] mr-[-91px]">
                            {formatCurrency(parseFloat(balance || "1500"))}
                 </span>
               </div>
