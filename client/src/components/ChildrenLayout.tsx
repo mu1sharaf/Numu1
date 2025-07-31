@@ -144,9 +144,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           </Button>
 
           {/* Center - App Title */}
-          <h1 className="text-lg font-bold text-gray-800 dark:text-gray-200">
-            محفظة الأطفال 🎈
-          </h1>
+          <h1 className="text-lg font-bold text-gray-800 dark:text-gray-200">محفظة الأطفال </h1>
 
           {/* Right side - Parent mode button */}
           <Button
@@ -159,19 +157,16 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           </Button>
         </div>
       </div>
-
       {/* Main Content */}
       <main className="pt-16 pb-32">
         {children}
       </main>
-
       {/* AI Assistant - Fixed position optimized for all devices */}
       <div className="fixed bottom-24 md:bottom-32 left-1/2 transform -translate-x-1/2 z-30">
         <div className="pb-safe">
           <CentralChatAssistant isChildMode={true} />
         </div>
       </div>
-
       {/* Bottom Navigation - Child Friendly */}
       <div className="fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-gray-900 border-t shadow-lg">
         <div className="grid grid-cols-4 gap-1 p-2">
@@ -199,7 +194,6 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           })}
         </div>
       </div>
-
       {/* Parent Mode Modal */}
       {showParentMode && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
@@ -289,7 +283,6 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           </Card>
         </div>
       )}
-
       {/* Bottom Navigation */}
       <div className="fixed bottom-0 left-0 right-0 z-40">
         {/* Expanded Learn Section */}
@@ -376,8 +369,6 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           </div>
         </div>
       </div>
-
-
     </div>
   );
 }
