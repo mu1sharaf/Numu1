@@ -148,9 +148,6 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
                 key={item.path}
                 onClick={() => setLocation(item.path)}
                 className="flex flex-col items-center space-y-1 p-2 rounded-xl transition-all duration-300 relative transform hover:scale-105"
-                style={{
-                  color: isActive ? '#FFFFFF' : item.color
-                }}
               >
                 <div className="p-1.5 rounded-lg transition-all duration-300" style={{
                   background: isActive ? 'rgba(0, 181, 165, 0.9)' : 'rgba(255, 255, 255, 0.9)',

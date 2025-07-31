@@ -31,14 +31,14 @@ export default function BottomNavigation() {
               key={item.id}
               onClick={() => setLocation(item.path)}
               className={cn(
-                "flex flex-col items-center py-2 transition-colors",
+                "flex flex-col items-center py-2 transition-colors rounded-lg px-2",
                 isActive 
-                  ? "text-primary" 
-                  : "text-gray-500"
+                  ? "text-white bg-teal-500 shadow-lg" 
+                  : "text-gray-600 hover:text-teal-500"
               )}
             >
-              <Icon className="w-6 h-6 mb-1" />
-              <span className="text-xs">{item.label}</span>
+              <Icon className="w-5 h-5 mb-1" />
+              <span className="text-xs font-medium" style={{ fontFamily: 'Tajawal, sans-serif' }}>{item.label}</span>
             </button>
           );
         })}
