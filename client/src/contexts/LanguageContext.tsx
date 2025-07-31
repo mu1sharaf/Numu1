@@ -146,13 +146,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return num.toLocaleString("en-US");
   };
 
-  // Format currency with proper symbol
+  // Format currency with proper symbol (Riyal symbol on the left)
   const formatCurrency = (amount: number): string => {
     const formattedAmount = formatNumber(amount);
     if (language === "ar") {
-      return `${formattedAmount} ﷼`; // Arabic Riyal symbol
+      return `﷼ ${formattedAmount}`; // Arabic Riyal symbol on the left
     }
-    return `${formattedAmount} SAR`;
+    return `SAR ${formattedAmount}`;
   };
 
   return (

@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import RiyalSymbol from "@/components/RiyalSymbol";
 
 export function formatCurrencyWithSymbol(amount: number, size: "sm" | "md" | "lg" = "sm") {
@@ -6,9 +7,9 @@ export function formatCurrencyWithSymbol(amount: number, size: "sm" | "md" | "lg
     maximumFractionDigits: 2,
   }).format(amount);
 
-  return (
-    <span className="flex items-center gap-1">
-      {formattedAmount} <RiyalSymbol size={size} />
-    </span>
+  return createElement("span", { className: "flex items-center gap-1" }, 
+    createElement(RiyalSymbol, { size }),
+    " ",
+    formattedAmount
   );
 }
