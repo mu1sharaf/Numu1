@@ -772,7 +772,7 @@ export default function ChildrenLearn() {
   const calculateQuizScore = () => {
     if (!selectedLesson?.content?.quiz) return 0;
     const correctAnswers = userAnswers.filter((answer, index) => 
-      answer === selectedLesson.content.quiz![index].correct
+      answer === selectedLesson.content?.quiz?.[index]?.correct
     ).length;
     return Math.round((correctAnswers / selectedLesson.content.quiz.length) * 100);
   };
