@@ -266,3 +266,6 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Global Balance System**: Created comprehensive balance management using React Query for consistency across all screens
 - ✓ **Form Layout Update**: Changed name field order in registration forms - first name on right, family name on left
 - ✓ **Example Name Update**: Changed family name placeholder from "محمد" to "الغامدي" for better cultural representation
+- ✓ **Navigation Buttons**: Swapped positions of Next/Previous buttons - "التالي" (Next) now on right, "السابق" (Previous) on left
+- ✓ **Date Format**: Changed date input to display in English format (LTR direction) for better usability
+- ✓ **Favicon Update**: Added multiple favicon declarations including Apple touch icon and shortcut icon for broader browser compatibility

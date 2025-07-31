@@ -250,7 +250,9 @@ export default function Registration() {
                           type="date"
                           value={formData.dateOfBirth}
                           onChange={(e) => handleInputChange('dateOfBirth', e.target.value)}
-                          className="text-right"
+                          className="text-left"
+                          lang="en"
+                          style={{ direction: 'ltr' }}
                           required
                         />
                       </div>
@@ -307,22 +309,6 @@ export default function Registration() {
 
                 {/* Navigation Buttons */}
                 <div className="flex justify-between mt-6">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                      const tabs = ['personal', 'nafath', 'income'];
-                      const currentIndex = tabs.indexOf(currentTab);
-                      if (currentIndex > 0) {
-                        setCurrentTab(tabs[currentIndex - 1]);
-                      }
-                    }}
-                    disabled={currentTab === 'personal'}
-                    className="px-6"
-                  >
-                    السابق
-                  </Button>
-
                   {currentTab === 'income' ? (
                     <Button
                       type="submit"
@@ -347,6 +333,22 @@ export default function Registration() {
                       التالي
                     </Button>
                   )}
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                      const tabs = ['personal', 'nafath', 'income'];
+                      const currentIndex = tabs.indexOf(currentTab);
+                      if (currentIndex > 0) {
+                        setCurrentTab(tabs[currentIndex - 1]);
+                      }
+                    }}
+                    disabled={currentTab === 'personal'}
+                    className="px-6"
+                  >
+                    السابق
+                  </Button>
                 </div>
 
                 {/* Terms and Conditions */}
