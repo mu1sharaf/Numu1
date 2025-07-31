@@ -10,7 +10,8 @@ import {
   Wallet,
   BookOpen,
   Target,
-  Calculator
+  Calculator,
+  User
 } from "lucide-react";
 import CentralChatAssistant from "@/components/CentralChatAssistant";
 
@@ -91,8 +92,15 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           {/* Center - App Title */}
           <h1 className="text-lg font-bold text-gray-800 dark:text-gray-200">محفظة الأطفال </h1>
 
-          {/* Empty space for balance */}
-          <div className="w-10"></div>
+          {/* Right side - Parent mode button */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setLocation('/home')}
+            className="p-2 rounded-full hover:bg-orange-100 dark:hover:bg-orange-900/30"
+          >
+            <User className="h-5 w-5 text-orange-600" />
+          </Button>
         </div>
       </div>
       {/* Main Content */}

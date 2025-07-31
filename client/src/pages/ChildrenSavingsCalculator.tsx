@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Calculator, Wallet, Star, Gift, Heart, Sparkles, Trophy, Coins } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
-import ChildrenTopBar from "@/components/ChildrenTopBar";
+
 
 export default function ChildrenSavingsCalculator() {
   const [monthlyAllowance, setMonthlyAllowance] = useState("");
@@ -62,10 +62,7 @@ export default function ChildrenSavingsCalculator() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-indigo-900 dark:via-purple-900 dark:to-blue-900 transition-all duration-1000 ease-in-out">
-      <ChildrenTopBar />
-      
-      <div className="p-4 space-y-6">
+    <div className="p-4 space-y-6">
       {/* Simple Header */}
       <div className="text-center mb-4">
         <div className="w-12 h-12 mx-auto mb-3 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center transition-all duration-300 shadow-md">
@@ -248,11 +245,6 @@ export default function ChildrenSavingsCalculator() {
           </CardContent>
         </Card>
       )}
-
-
-      </div>
-
-
     </div>
   );
 }
