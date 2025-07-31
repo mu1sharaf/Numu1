@@ -15,7 +15,7 @@ export default function Landing() {
     <Layout showNavigation={false}>
       <LanguageToggle />
       <div className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden" style={{ 
-        background: 'linear-gradient(135deg, #F7FAF5 0%, #FDF9F6 50%, #E8F0E3 100%)'
+        background: '#FFFFFF'
       }}>
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
@@ -37,20 +37,20 @@ export default function Landing() {
                   />
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold mb-1" style={{ color: '#4B3F2F' }}>
+                  <div className="text-3xl font-bold mb-1" style={{ color: '#1B263B' }}>
                     نمو
                   </div>
-                  <div className="text-sm" style={{ color: '#6B5B4A' }}>
+                  <div className="text-sm" style={{ color: '#00B5A5' }}>
                     من بنك الانماء
                   </div>
                 </div>
               </div>
               
               <div className="space-y-3">
-                <h1 className="text-xl font-bold" style={{ color: '#4B3F2F' }}>
+                <h1 className="text-xl font-bold" style={{ color: '#1B263B' }}>
                   مرحباً بك في رحلة النمو المالي!
                 </h1>
-                <p className="text-sm leading-relaxed" style={{ color: '#6B5B4A' }}>
+                <p className="text-sm leading-relaxed" style={{ color: '#00B5A5' }}>
                   تطبيق نمو من بنك الانماء يساعد أطفالك على تعلم المال والادخار والاستثمار بطريقة ممتعة وآمنة
                 </p>
               </div>
@@ -58,7 +58,7 @@ export default function Landing() {
               <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div className="text-center p-3">
-                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg" style={{ backgroundColor: '#6E8A5F' }}>
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg" style={{ backgroundColor: '#00B5A5' }}>
                       <TrendingUp className="w-6 h-6 text-white" />
                     </div>
                     <p className="font-medium" style={{ color: '#4B3F2F' }}>النمو المالي</p>

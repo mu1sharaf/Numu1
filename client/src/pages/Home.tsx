@@ -87,7 +87,7 @@ export default function Home() {
   if (isLoading || isBalanceLoading) {
     return (
       <Layout>
-        <div className="p-6 space-y-4" style={{ backgroundColor: '#FDF9F6' }}>
+        <div className="p-6 space-y-4" style={{ backgroundColor: '#FFFFFF' }}>
           <div className="h-48 rounded-3xl animate-pulse" style={{ backgroundColor: '#E5E0D8' }} />
           <div className="h-32 rounded-2xl animate-pulse" style={{ backgroundColor: '#E5E0D8' }} />
           <div className="h-32 rounded-2xl animate-pulse" style={{ backgroundColor: '#E5E0D8' }} />
@@ -106,11 +106,11 @@ export default function Home() {
   return (
     <Layout>
       <LanguageToggle />
-      <div style={{ background: '#F9F6F2', minHeight: '100vh' }}>
-      {/* Header - Purple Theme */}
+      <div style={{ background: '#FFFFFF', minHeight: '100vh' }}>
+      {/* Header - Dark Cyan Theme */}
       <header className="text-white p-6 rounded-b-3xl relative overflow-hidden" style={{
-        background: 'linear-gradient(135deg, #7D5A7C 0%, #8B6A8A 50%, #A384A1 100%)',
-        boxShadow: '0 8px 32px rgba(125, 90, 124, 0.3)'
+        background: 'linear-gradient(135deg, #00B5A5 0%, #008B80 50%, #1B263B 100%)',
+        boxShadow: '0 8px 32px rgba(0, 181, 165, 0.3)'
       }}>
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-5 bg-[#CBBD93] text-[#FFF5B8]">
@@ -118,7 +118,7 @@ export default function Home() {
           <div className="absolute bottom-8 left-8 w-16 h-16 border border-white/20 rounded-full"></div>
         </div>
         
-        <div className="relative z-10 text-[#FAF9F6] bg-[#cbbd93]">
+        <div className="relative z-10 text-white">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center space-x-4 space-x-reverse">
               <div className="w-12 h-12 bg-white rounded-xl p-1.5 shadow-lg">

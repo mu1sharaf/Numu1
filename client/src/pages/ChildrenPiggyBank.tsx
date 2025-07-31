@@ -154,7 +154,7 @@ export default function ChildrenPiggyBank() {
 
   return (
     <div className="min-h-screen transition-all duration-300" style={{
-      background: '#cbbd93',
+      background: '#FFFFFF',
       fontFamily: 'Tajawal, sans-serif'
     }}>
       <ChildrenTopBar />
