@@ -64,7 +64,7 @@ export default function ChildrenSavingsCalculator() {
 
   return (
     <div className="p-4 space-y-6 min-h-screen childish-card" style={{
-      background: 'linear-gradient(135deg, #F7FAF5 0%, #E8F0E3 20%, #D9E6CE 40%, #F7FAF5 60%, #FDF9F6 80%, #E8F0E3 100%)',
+      background: '#F9F6F2',
       position: 'relative'
     }}>
       <LanguageToggle />

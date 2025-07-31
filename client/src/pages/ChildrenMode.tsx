@@ -107,17 +107,18 @@ export default function ChildrenMode() {
   };
 
   return (
-    <div className="min-h-screen childish-card transition-all duration-1000 ease-in-out" style={{
-      background: 'linear-gradient(135deg, #F7FAF5 0%, #E8F0E3 20%, #D9E6CE 40%, #F7FAF5 60%, #FDF9F6 80%, #E8F0E3 100%)',
-      position: 'relative'
+    <div className="min-h-screen transition-all duration-300" style={{
+      background: '#F9F6F2',
+      position: 'relative',
+      fontFamily: 'Tajawal, sans-serif'
     }}>
       <div className="container mx-auto px-3 py-2 space-y-3 max-w-md">
         
-        {/* Welcome Header - Unified Green & Beige */}
+        {/* Welcome Header - Purple Theme */}
         <Card className="border-0 text-white transition-all duration-500 ease-in-out" style={{
-          background: 'linear-gradient(135deg, #6E8A5F 0%, #7D9A6E 50%, #94AD81 100%)',
-          boxShadow: '0 8px 25px rgba(110, 138, 95, 0.3)',
-          border: '2px solid #D9E6CE',
+          background: 'linear-gradient(135deg, #7D5A7C 0%, #8B6A8A 50%, #A384A1 100%)',
+          boxShadow: '0 8px 25px rgba(125, 90, 124, 0.3)',
+          border: '2px solid #D6C4A9',
           fontFamily: 'Tajawal, sans-serif'
         }}>
           <CardContent className="p-3">
@@ -141,11 +142,11 @@ export default function ChildrenMode() {
         {/* Financial IQ Meter - Near Top of Dashboard */}
         <FinancialIQMeter data={financialIQData} />
 
-        {/* Balance Card - Unified Green & Beige */}
+        {/* Balance Card - Purple Theme */}
         <Card className="border-0 text-white transition-all duration-500 ease-in-out" style={{
-          background: 'linear-gradient(135deg, #7D9A6E 0%, #94AD81 50%, #B8C7A7 100%)',
-          boxShadow: '0 8px 25px rgba(110, 138, 95, 0.3)',
-          border: '2px solid #D9E6CE',
+          background: 'linear-gradient(135deg, #8B6A8A 0%, #A384A1 50%, #B8A4B7 100%)',
+          boxShadow: '0 8px 25px rgba(125, 90, 124, 0.3)',
+          border: '2px solid #D6C4A9',
           fontFamily: 'Tajawal, sans-serif'
         }}>
           <CardContent className="p-3">

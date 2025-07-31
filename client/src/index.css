@@ -4,35 +4,35 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global Green & Beige Color Enforcement */
+/* Refined Purple & Beige Color Palette */
 body {
-  background: linear-gradient(135deg, #F7FAF5 0%, #FDF9F6 50%, #E8F0E3 100%) !important;
+  background: #F9F6F2 !important;
   min-height: 100vh;
 }
 
 html, body, #root {
-  background: linear-gradient(135deg, #F7FAF5 0%, #FDF9F6 50%, #E8F0E3 100%) !important;
+  background: #F9F6F2 !important;
   min-height: 100vh;
 }
 
-/* Green Primary Button Styling */
+/* Purple Primary Button Styling */
 .btn-primary, button[data-primary="true"], .bg-primary {
-  background: linear-gradient(135deg, #6E8A5F 0%, #7D9A6E 100%) !important;
+  background: linear-gradient(135deg, #7D5A7C 0%, #8B6A8A 100%) !important;
   color: #FFFFFF !important;
   border: none !important;
-  box-shadow: 0 4px 15px rgba(110, 138, 95, 0.3) !important;
+  box-shadow: 0 4px 15px rgba(125, 90, 124, 0.3) !important;
 }
 
 .btn-primary:hover, button[data-primary="true"]:hover, .bg-primary:hover {
-  background: linear-gradient(135deg, #5F7A50 0%, #6E8A5F 100%) !important;
+  background: linear-gradient(135deg, #6D4A6C 0%, #7D5A7C 100%) !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 6px 20px rgba(110, 138, 95, 0.4) !important;
+  box-shadow: 0 6px 20px rgba(125, 90, 124, 0.4) !important;
 }
 
-/* Green Text and Heading Colors with Unified Font */
+/* Text and Heading Colors with Unified Font */
 h1, h2, h3, h4, h5, h6, .text-foreground {
-  color: #4F6441 !important;
-  text-shadow: 0 1px 2px rgba(79, 100, 65, 0.1) !important;
+  color: #3E3E3E !important;
+  text-shadow: 0 1px 2px rgba(62, 62, 62, 0.1) !important;
   font-family: 'Tajawal', sans-serif !important;
 }
 
@@ -41,36 +41,43 @@ body, * {
   font-family: 'Tajawal', sans-serif !important;
 }
 
-/* Beige Form Field Styling with Green Accents */
+/* Form Field Styling with Purple Accents */
 input[type="text"], input[type="email"], input[type="password"], input[type="tel"], 
 input[type="date"], input[type="number"], textarea, select {
-  background: linear-gradient(135deg, #FFFFFF 0%, #FDF9F6 100%) !important;
-  border: 2px solid #D9E6CE !important;
+  background: #FFFFFF !important;
+  border: 2px solid #D6C4A9 !important;
   border-radius: 12px !important;
-  color: #4F6441 !important;
-  box-shadow: 0 2px 8px rgba(110, 138, 95, 0.1) !important;
+  color: #3E3E3E !important;
+  box-shadow: 0 2px 8px rgba(214, 196, 169, 0.2) !important;
 }
 
 input:focus, textarea:focus, select:focus {
-  border-color: #6E8A5F !important;
+  border-color: #7D5A7C !important;
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(110, 138, 95, 0.2), 0 4px 12px rgba(110, 138, 95, 0.15) !important;
-  background: linear-gradient(135deg, #F7FAF5 0%, #FFFFFF 100%) !important;
+  box-shadow: 0 0 0 3px rgba(125, 90, 124, 0.2), 0 4px 12px rgba(125, 90, 124, 0.15) !important;
+  background: #F9F6F2 !important;
 }
 
-/* Green Card Styling */
+/* Card Styling */
 .card {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F7FAF5 100%) !important;
-  border: 1px solid #D9E6CE !important;
-  box-shadow: 0 8px 32px rgba(110, 138, 95, 0.15) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #D6C4A9 !important;
+  box-shadow: 0 8px 32px rgba(125, 90, 124, 0.15) !important;
 }
 
-/* Childish Elements for Kids Mode */
+/* Success/Achievement Styling */
+.success-highlight, .badge-success {
+  background: linear-gradient(135deg, #C8A045 0%, #D4AC52 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 15px rgba(200, 160, 69, 0.3) !important;
+}
+
+/* Children's Mode Special Styling */
 .childish-card {
-  background: linear-gradient(135deg, #F7FAF5 0%, #E8F0E3 50%, #D9E6CE 100%) !important;
-  border: 3px solid #6E8A5F !important;
+  background: linear-gradient(135deg, #F9F6F2 0%, #FFFFFF 50%, #D6C4A9 100%) !important;
+  border: 3px solid #7D5A7C !important;
   border-radius: 20px !important;
-  box-shadow: 0 8px 25px rgba(110, 138, 95, 0.2) !important;
+  box-shadow: 0 8px 25px rgba(125, 90, 124, 0.2) !important;
   position: relative;
 }
 
@@ -81,7 +88,7 @@ input:focus, textarea:focus, select:focus {
   left: -2px;
   right: -2px;
   bottom: -2px;
-  background: linear-gradient(45deg, #6E8A5F, #7D9A6E, #94AD81, #B8C7A7);
+  background: linear-gradient(45deg, #7D5A7C, #8B6A8A, #A384A1, #C8A045);
   border-radius: 22px;
   z-index: -1;
   animation: shimmer 3s ease-in-out infinite;

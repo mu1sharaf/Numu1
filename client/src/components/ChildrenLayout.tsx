@@ -37,59 +37,59 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       path: "/children", 
       icon: Home, 
       label: "الرئيسية", 
-      color: "#4F6441",
-      bgColor: "linear-gradient(135deg, #E8F0E3 0%, #F7FAF5 100%)",
-      activeColor: "#6E8A5F",
-      activeBg: "linear-gradient(135deg, #6E8A5F 0%, #7D9A6E 100%)"
+      color: "#3E3E3E",
+      bgColor: "linear-gradient(135deg, #F9F6F2 0%, #FFFFFF 100%)",
+      activeColor: "#7D5A7C",
+      activeBg: "linear-gradient(135deg, #7D5A7C 0%, #8B6A8A 100%)"
     },
     { 
       path: "/children/piggy-bank", 
       icon: Wallet, 
       label: "حصالتي", 
-      color: "#4F6441",
-      bgColor: "linear-gradient(135deg, #E8F0E3 0%, #F7FAF5 100%)",
-      activeColor: "#6E8A5F",
-      activeBg: "linear-gradient(135deg, #6E8A5F 0%, #7D9A6E 100%)"
+      color: "#3E3E3E",
+      bgColor: "linear-gradient(135deg, #F9F6F2 0%, #FFFFFF 100%)",
+      activeColor: "#7D5A7C",
+      activeBg: "linear-gradient(135deg, #7D5A7C 0%, #8B6A8A 100%)"
     },
     { 
       path: "/children/learn", 
       icon: BookOpen, 
       label: "تعلم", 
-      color: "#4F6441",
-      bgColor: "linear-gradient(135deg, #E8F0E3 0%, #F7FAF5 100%)",
-      activeColor: "#6E8A5F",
-      activeBg: "linear-gradient(135deg, #6E8A5F 0%, #7D9A6E 100%)"
+      color: "#3E3E3E",
+      bgColor: "linear-gradient(135deg, #F9F6F2 0%, #FFFFFF 100%)",
+      activeColor: "#7D5A7C",
+      activeBg: "linear-gradient(135deg, #7D5A7C 0%, #8B6A8A 100%)"
     },
     { 
       path: "/children/calculator", 
       icon: Calculator, 
       label: "الحاسبة", 
-      color: "#4F6441",
-      bgColor: "linear-gradient(135deg, #E8F0E3 0%, #F7FAF5 100%)",
-      activeColor: "#6E8A5F",
-      activeBg: "linear-gradient(135deg, #6E8A5F 0%, #7D9A6E 100%)"
+      color: "#3E3E3E",
+      bgColor: "linear-gradient(135deg, #F9F6F2 0%, #FFFFFF 100%)",
+      activeColor: "#7D5A7C",
+      activeBg: "linear-gradient(135deg, #7D5A7C 0%, #8B6A8A 100%)"
     },
     { 
       path: "/children/goals", 
       icon: Target, 
       label: "أهدافي", 
-      color: "#4F6441",
-      bgColor: "linear-gradient(135deg, #E8F0E3 0%, #F7FAF5 100%)",
-      activeColor: "#6E8A5F",
-      activeBg: "linear-gradient(135deg, #6E8A5F 0%, #7D9A6E 100%)"
+      color: "#3E3E3E",
+      bgColor: "linear-gradient(135deg, #F9F6F2 0%, #FFFFFF 100%)",
+      activeColor: "#7D5A7C",
+      activeBg: "linear-gradient(135deg, #7D5A7C 0%, #8B6A8A 100%)"
     },
   ];
 
   return (
-    <div className="min-h-screen childish-gradient" style={{ 
-      background: 'linear-gradient(135deg, #F7FAF5 0%, #E8F0E3 20%, #D9E6CE 40%, #F7FAF5 60%, #FDF9F6 80%, #E8F0E3 100%)',
+    <div className="min-h-screen" style={{ 
+      background: '#F9F6F2',
       position: 'relative'
     }}>
-      {/* Top Taskbar - Childish Green & Beige */}
+      {/* Top Taskbar - Purple & Beige Theme */}
       <div className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b-4" style={{ 
-        background: isDarkMode ? 'linear-gradient(135deg, #4F6441 0%, #5F7A50 100%)' : 'linear-gradient(135deg, #F7FAF5 0%, #E8F0E3 50%, #D9E6CE 100%)',
-        borderBottomColor: isDarkMode ? '#7D9A6E' : '#6E8A5F',
-        boxShadow: '0 4px 20px rgba(110, 138, 95, 0.15)'
+        background: isDarkMode ? 'linear-gradient(135deg, #5D435C 0%, #6D4A6C 100%)' : 'linear-gradient(135deg, #F9F6F2 0%, #FFFFFF 50%, #D6C4A9 100%)',
+        borderBottomColor: isDarkMode ? '#8B6A8A' : '#7D5A7C',
+        boxShadow: '0 4px 20px rgba(125, 90, 124, 0.15)'
       }}>
         <div className="flex items-center justify-between px-4 py-3">
           {/* Left side - Theme toggle */}
@@ -102,14 +102,14 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
             {isDarkMode ? (
               <Sun className="h-5 w-5 text-yellow-500" />
             ) : (
-              <Moon className="h-5 w-5" style={{ color: '#6E8A5F' }} />
+              <Moon className="h-5 w-5" style={{ color: '#7D5A7C' }} />
             )}
           </Button>
 
           {/* Center - App Title */}
           <h1 className="text-lg font-bold" style={{ 
-            color: isDarkMode ? '#E8F0E3' : '#4F6441',
-            textShadow: '0 2px 4px rgba(110, 138, 95, 0.3)',
+            color: isDarkMode ? '#F9F6F2' : '#3E3E3E',
+            textShadow: '0 2px 4px rgba(125, 90, 124, 0.3)',
             fontFamily: 'Tajawal, sans-serif'
           }}>محفظة الأطفال</h1>
 
@@ -136,11 +136,11 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
         </div>
       </div>
 
-      {/* Bottom Tab Bar for Children - Childish Green & Beige */}
+      {/* Bottom Tab Bar for Children - Purple & Beige Theme */}
       <div className="fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t-4" style={{ 
-        background: isDarkMode ? 'linear-gradient(135deg, #4F6441 0%, #5F7A50 100%)' : 'linear-gradient(135deg, #E8F0E3 0%, #F7FAF5 50%, #D9E6CE 100%)',
-        borderTopColor: isDarkMode ? '#7D9A6E' : '#6E8A5F',
-        boxShadow: '0 -4px 20px rgba(110, 138, 95, 0.15)'
+        background: isDarkMode ? 'linear-gradient(135deg, #5D435C 0%, #6D4A6C 100%)' : 'linear-gradient(135deg, #D6C4A9 0%, #F9F6F2 50%, #FFFFFF 100%)',
+        borderTopColor: isDarkMode ? '#8B6A8A' : '#7D5A7C',
+        boxShadow: '0 -4px 20px rgba(125, 90, 124, 0.15)'
       }}>
         <div className="grid grid-cols-5 gap-1 p-2 max-w-md mx-auto">
           {childTabItems.map((item) => {
@@ -156,10 +156,10 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
               >
                 <div className="p-1.5 rounded-lg transition-all duration-300" style={{
                   background: isActive ? item.activeBg : item.bgColor,
-                  boxShadow: isActive ? '0 4px 15px rgba(110, 138, 95, 0.3)' : '0 2px 8px rgba(110, 138, 95, 0.1)',
-                  border: isActive ? '2px solid #FFFFFF' : '1px solid #D9E6CE'
+                  boxShadow: isActive ? '0 4px 15px rgba(125, 90, 124, 0.3)' : '0 2px 8px rgba(125, 90, 124, 0.1)',
+                  border: isActive ? '2px solid #FFFFFF' : '1px solid #D6C4A9'
                 }}>
-                  <item.icon className="h-5 w-5" style={{ color: isActive ? '#FFFFFF' : '#6E8A5F' }} />
+                  <item.icon className="h-5 w-5" style={{ color: isActive ? '#FFFFFF' : '#7D5A7C' }} />
                 </div>
                 <span className="text-xs font-medium text-center leading-tight px-1" style={{ 
                   fontFamily: 'Tajawal, sans-serif',
