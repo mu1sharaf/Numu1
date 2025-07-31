@@ -293,7 +293,7 @@ export default function ChildrenPiggyBank() {
       <Card className="bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 border-purple-200 dark:border-purple-800">
         <CardContent className="p-3 text-center bg-[#38c9c947]">
           <Heart className="h-8 w-8 mx-auto mb-2 text-purple-500" />
-          <h3 className="text-base font-bold text-purple-700 dark:text-purple-300 mb-1">
+          <h3 className="text-base font-bold dark:text-purple-300 mb-1 text-[#23252f]">
             أحسنت!
           </h3>
           <p className="dark:text-purple-400 mb-4 text-[#000000]">
@@ -303,8 +303,8 @@ export default function ChildrenPiggyBank() {
           {/* Progress towards next milestone */}
           <div className="space-y-2">
             <div className="flex justify-between text-sm text-purple-600 dark:text-purple-400">
-              <span>الهدف التالي: 100 ريال</span>
-              <span>{Math.min(100, savingsData.balance)} / 100</span>
+              <span className="text-[#23252f]">الهدف التالي: 100 ريال</span>
+              <span className="text-[#22242d]">{Math.min(100, savingsData.balance)} / 100</span>
             </div>
             <Progress 
               value={Math.min(100, (savingsData.balance / 100) * 100)} 
