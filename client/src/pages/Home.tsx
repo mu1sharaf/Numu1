@@ -207,16 +207,17 @@ export default function Home() {
               <Button
                 variant="ghost"
                 onClick={() => setLocation('/children')}
-                className="bg-gradient-to-br from-blue-500/20 to-purple-500/20 backdrop-blur-sm rounded-2xl p-4 h-auto text-white hover:from-blue-500/30 hover:to-purple-500/30 shadow-lg transition-all duration-200 border border-white/10"
+                className="bg-gradient-to-br from-green-400/20 to-emerald-500/20 backdrop-blur-sm rounded-2xl p-4 h-auto text-white hover:from-green-400/30 hover:to-emerald-500/30 shadow-lg transition-all duration-200 border border-white/10"
               >
                 <div className="flex flex-col items-center space-y-2">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-500 rounded-xl flex items-center justify-center shadow-lg">
+                  <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center shadow-lg">
                     <Baby className="w-6 h-6 text-white" />
                   </div>
                   <div className="text-center">
                     <div className="font-medium text-sm">{t("home.childWallet")}</div>
-                    <div className="text-xs opacity-80 flex items-center justify-center gap-1">
-                      {formatCurrency(150)} <RiyalSymbol size="sm" />
+                    <div className="text-base opacity-90 flex items-center justify-center gap-1">
+                      <RiyalSymbol size="md" />
+                      {formatCurrency(200)}
                     </div>
                   </div>
                 </div>
