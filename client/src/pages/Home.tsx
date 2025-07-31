@@ -145,11 +145,11 @@ export default function Home() {
                   {t("walletType.adult")}
                 </div>
               </div>
-              <div className="flex items-center gap-2 mb-3" dir="ltr" style={{ justifyContent: 'flex-start' }}>
-                <span className="text-4xl font-bold text-[#f5f6ff] ml-[-1px] mr-[-1px]">
-                  {"           " + formatCurrency(parseFloat(balance || "1500"))}
-                </span>
+              <div className="flex items-center justify-center gap-2 mb-3">
                 <RiyalSymbol size="lg" />
+                <span className="text-4xl font-bold">
+                           {formatCurrency(parseFloat(balance || "1500"))}
+                </span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
