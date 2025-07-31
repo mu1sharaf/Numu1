@@ -88,7 +88,7 @@ export default function FinancialIQMeter({ data }: FinancialIQMeterProps) {
               <h3 className="text-sm font-bold text-purple-800 dark:text-purple-200">
                 ذكاءك المالي
               </h3>
-              <div className={`text-lg font-bold ${getScoreColor(iqScore)}`}>
+              <div className="text-lg font-bold dark:text-orange-400 text-[#2a2c37]">
                 {iqScore} / 100
               </div>
             </div>
