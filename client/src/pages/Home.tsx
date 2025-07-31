@@ -289,7 +289,7 @@ export default function Home() {
 
         {/* Emotional Control Tips */}
         <Card className="bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20 border border-orange-200 dark:border-orange-800 shadow-lg">
-          <CardContent className="p-6">
+          <CardContent className="p-6 bg-[#0000000a]">
             <Button
               variant="ghost"
               onClick={() => setIsEmotionalTipsExpanded(!isEmotionalTipsExpanded)}
