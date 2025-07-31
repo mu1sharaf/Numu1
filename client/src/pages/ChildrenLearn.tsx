@@ -726,20 +726,337 @@ export default function ChildrenLearn() {
           }
         }
       ]
+    },
+    {
+      id: 'interactive-stories',
+      title: 'القصص التفاعلية',
+      titleEn: 'Interactive Stories',
+      description: 'قصص مشوقة تعلمك المال والادخار بطريقة ممتعة',
+      icon: BookOpen,
+      color: 'from-pink-400 to-purple-500',
+      totalLessons: 4,
+      completedLessons: learningData.categoryProgress?.['interactive-stories']?.completed || 0,
+      lessons: [
+        {
+          id: 25,
+          title: "قصة أحمد والحصالة السحرية",
+          titleEn: "Ahmed and the Magic Piggy Bank",
+          description: "تابع مغامرة أحمد مع حصالته السحرية وتعلم قيمة الادخار",
+          icon: BookOpen,
+          color: "bg-pink-500",
+          difficulty: "سهل",
+          points: 20,
+          duration: "15 دقيقة",
+          category: 'interactive-stories',
+          type: 'interactive',
+          content: {
+            sections: [
+              "أحمد يجد الحصالة السحرية",
+              "الدرس الأول: الادخار اليومي",
+              "التحدي الأول: مقاومة الإغراءات",
+              "الجائزة الكبرى: تحقيق الهدف"
+            ]
+          }
+        },
+        {
+          id: 26,
+          title: "مغامرة سارة في مول التسوق",
+          titleEn: "Sara's Shopping Mall Adventure",
+          description: "ساعد سارة على اتخاذ قرارات شراء ذكية في رحلة التسوق",
+          icon: FileText,
+          color: "bg-purple-500",
+          difficulty: "متوسط",
+          points: 25,
+          duration: "18 دقيقة",
+          category: 'interactive-stories',
+          type: 'interactive',
+          content: {
+            sections: [
+              "دخول المول مع الميزانية",
+              "مقارنة الأسعار والجودة",
+              "اتخاذ قرارات الشراء",
+              "العودة بالمال المتبقي"
+            ]
+          }
+        },
+        {
+          id: 27,
+          title: "حكاية خالد ومشروع الليموناضة",
+          titleEn: "Khalid's Lemonade Business",
+          description: "تعلم مع خالد كيف يبدأ مشروعه الصغير ويحقق الأرباح",
+          icon: TrendingUp,
+          color: "bg-yellow-500",
+          difficulty: "متوسط",
+          points: 30,
+          duration: "20 دقيقة",
+          category: 'interactive-stories',
+          type: 'challenge',
+          content: {
+            sections: [
+              "فكرة المشروع والتخطيط",
+              "حساب التكاليف والأرباح",
+              "التسويق وجذب الزبائن",
+              "توسيع المشروع وتطويره"
+            ]
+          }
+        },
+        {
+          id: 28,
+          title: "رحلة فاطمة لحل اللغز المالي",
+          titleEn: "Fatima's Financial Mystery",
+          description: "انضم لفاطمة في حل الألغاز المالية واكتشاف أسرار الثروة",
+          icon: Brain,
+          color: "bg-indigo-500",
+          difficulty: "صعب",
+          points: 35,
+          duration: "22 دقيقة",
+          category: 'interactive-stories',
+          type: 'quiz',
+          content: {
+            quiz: [
+              {
+                question: "ما هو سر نجاح فاطمة في حل اللغز المالي؟",
+                options: ["الحظ", "التخطيط والصبر", "المساعدة من الآخرين", "الأموال الكثيرة"],
+                correct: 1
+              },
+              {
+                question: "أي استراتيجية استخدمتها فاطمة لحل المشكلة؟",
+                options: ["التفكير السريع", "التحليل المنطقي", "التخمين", "السؤال فقط"],
+                correct: 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id: 'digital-police-game',
+      title: 'لعبة الشرطي الرقمي',
+      titleEn: 'Digital Police Game',
+      description: 'احم نفسك من المحتالين والمخاطر الرقمية مع الشرطي الرقمي',
+      icon: Shield,
+      color: 'from-blue-400 to-indigo-600',
+      totalLessons: 3,
+      completedLessons: learningData.categoryProgress?.['digital-police-game']?.completed || 0,
+      lessons: [
+        {
+          id: 29,
+          title: "تدريب الشرطي الرقمي",
+          titleEn: "Digital Police Training",
+          description: "تعلم كيف تصبح شرطياً رقمياً وتحمي معلوماتك",
+          icon: Shield,
+          color: "bg-blue-500",
+          difficulty: "سهل",
+          points: 25,
+          duration: "15 دقيقة",
+          category: 'digital-police-game',
+          type: 'interactive',
+          content: {
+            sections: [
+              "ما هو الشرطي الرقمي؟",
+              "التعرف على المخاطر الرقمية",
+              "أدوات الحماية الأساسية",
+              "خطة الاستجابة للطوارئ"
+            ]
+          }
+        },
+        {
+          id: 30,
+          title: "مهمة القبض على المحتال",
+          titleEn: "Catch the Scammer Mission",
+          description: "مهمة تفاعلية للقبض على المحتالين وحماية الآخرين",
+          icon: Users,
+          color: "bg-indigo-500",
+          difficulty: "متوسط",
+          points: 35,
+          duration: "20 دقيقة",
+          category: 'digital-police-game',
+          type: 'challenge',
+          content: {
+            sections: [
+              "تحديد المحتال المشبوه",
+              "جمع الأدلة الرقمية",
+              "اتخاذ إجراء الحماية",
+              "إبلاغ السلطات المختصة"
+            ]
+          }
+        },
+        {
+          id: 31,
+          title: "اختبار الشرطي الرقمي المحترف",
+          titleEn: "Professional Digital Police Test",
+          description: "اختبار شامل لتصبح شرطياً رقمياً محترفاً",
+          icon: Award,
+          color: "bg-purple-500",
+          difficulty: "صعب",
+          points: 50,
+          duration: "25 دقيقة",
+          category: 'digital-police-game',
+          type: 'quiz',
+          content: {
+            quiz: [
+              {
+                question: "كيف تتعامل مع رسالة مشبوهة تطلب معلوماتك المالية؟",
+                options: ["إرسال المعلومات فوراً", "تجاهل الرسالة وحذفها", "الرد بسؤال المرسل", "إعطاء معلومات جزئية"],
+                correct: 1
+              },
+              {
+                question: "ما هي أول خطوة عند اكتشاف محتال رقمي؟",
+                options: ["مواجهته مباشرة", "توثيق الأدلة", "إخبار الأصدقاء", "تجاهل الأمر"],
+                correct: 1
+              },
+              {
+                question: "أي من هذه المعلومات يجب عدم مشاركتها أبداً؟",
+                options: ["اسمك الأول", "كلمة مرور الحساب", "مدرستك", "هوايتك المفضلة"],
+                correct: 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id: 'interactive-games',
+      title: 'الألعاب التفاعلية',
+      titleEn: 'Interactive Games',
+      description: 'ألعاب ممتعة تعلمك إدارة المال والحساب والادخار',
+      icon: Gamepad2,
+      color: 'from-green-400 to-teal-500',
+      totalLessons: 5,
+      completedLessons: learningData.categoryProgress?.['interactive-games']?.completed || 0,
+      lessons: [
+        {
+          id: 32,
+          title: "لعبة صيد العملات",
+          titleEn: "Coin Catching Game",
+          description: "اصطد العملات الذهبية واجمع أكبر عدد من النقاط",
+          icon: Coins,
+          color: "bg-yellow-500",
+          difficulty: "سهل",
+          points: 15,
+          duration: "10 دقائق",
+          category: 'interactive-games',
+          type: 'interactive',
+          content: {
+            sections: [
+              "قواعد اللعبة",
+              "مستويات الصعوبة",
+              "العملات الخاصة والمكافآت",
+              "تسجيل أفضل النتائج"
+            ]
+          }
+        },
+        {
+          id: 33,
+          title: "تحدي الادخار السريع",
+          titleEn: "Speed Saving Challenge",
+          description: "تحدى نفسك في ادخار أكبر مبلغ في أقل وقت",
+          icon: PiggyBank,
+          color: "bg-green-500",
+          difficulty: "متوسط",
+          points: 25,
+          duration: "12 دقيقة",
+          category: 'interactive-games',
+          type: 'challenge',
+          content: {
+            sections: [
+              "إعداد هدف الادخار",
+              "استراتيجيات الادخار السريع",
+              "مواجهة التحديات والإغراءات",
+              "الوصول للهدف والاحتفال"
+            ]
+          }
+        },
+        {
+          id: 34,
+          title: "لعبة مطابقة العملات",
+          titleEn: "Money Matching Game",
+          description: "اربط العملات بقيمها الصحيحة واكتشف عملات العالم",
+          icon: CreditCard,
+          color: "bg-blue-500",
+          difficulty: "سهل",
+          points: 20,
+          duration: "8 دقائق",
+          category: 'interactive-games',
+          type: 'interactive',
+          content: {
+            sections: [
+              "عملات المملكة العربية السعودية",
+              "عملات دول الخليج",
+              "العملات العالمية الشهيرة",
+              "تحدي السرعة في المطابقة"
+            ]
+          }
+        },
+        {
+          id: 35,
+          title: "محاكي المتجر الذكي",
+          titleEn: "Smart Store Simulator",
+          description: "أدر متجرك الخاص واتخذ قرارات تجارية ذكية",
+          icon: Users,
+          color: "bg-purple-500",
+          difficulty: "صعب",
+          points: 40,
+          duration: "25 دقيقة",
+          category: 'interactive-games',
+          type: 'challenge',
+          content: {
+            sections: [
+              "تأسيس المتجر ووضع الأسعار",
+              "إدارة المخزون والموردين",
+              "خدمة العملاء وتحقيق الرضا",
+              "تطوير المتجر وزيادة الأرباح"
+            ]
+          }
+        },
+        {
+          id: 36,
+          title: "مسابقة عبقري المال",
+          titleEn: "Money Genius Quiz",
+          description: "اختبر معلوماتك المالية في مسابقة شاملة ومثيرة",
+          icon: Brain,
+          color: "bg-red-500",
+          difficulty: "صعب",
+          points: 45,
+          duration: "30 دقيقة",
+          category: 'interactive-games',
+          type: 'quiz',
+          content: {
+            quiz: [
+              {
+                question: "إذا اشتريت لعبة بـ 50 ريال وبعتها بـ 70 ريال، كم ربحت؟",
+                options: ["10 ريال", "20 ريال", "30 ريال", "40 ريال"],
+                correct: 1
+              },
+              {
+                question: "ما هي أفضل طريقة لادخار 100 ريال في شهر؟",
+                options: ["ادخار 100 ريال في آخر يوم", "ادخار 25 ريال كل أسبوع", "ادخار 50 ريال كل أسبوعين", "عدم الادخار"],
+                correct: 1
+              },
+              {
+                question: "أي من هذه يعتبر استثماراً جيداً للأطفال؟",
+                options: ["شراء الألعاب", "حساب الادخار", "الحلويات", "الألعاب الإلكترونية"],
+                correct: 1
+              }
+            ]
+          }
+        }
+      ]
     }
   ];
 
   const achievements = [
-    { name: "بداية التعلم", icon: BookOpen, earned: learningData.completedLessons.length >= 1, description: "أكمل درسك الأول" },
-    { name: "متعلم نشيط", icon: Star, earned: learningData.completedLessons.length >= 5, description: "أكمل 5 دروس" },
-    { name: "خبير مالي صغير", icon: Trophy, earned: learningData.completedLessons.length >= 10, description: "أكمل 10 دروس" },
-    { name: "ماستر التوفير", icon: Award, earned: learningData.completedLessons.length >= 15, description: "أكمل 15 درس" },
-    { name: "أسطورة المال", icon: DollarSign, earned: learningData.completedLessons.length >= 20, description: "أكمل 20 درس" },
+    { name: "بداية التعلم", icon: BookOpen, earned: (Array.isArray(learningData.completedLessons) ? learningData.completedLessons.length : 0) >= 1, description: "أكمل درسك الأول" },
+    { name: "متعلم نشيط", icon: Star, earned: (Array.isArray(learningData.completedLessons) ? learningData.completedLessons.length : 0) >= 5, description: "أكمل 5 دروس" },
+    { name: "خبير مالي صغير", icon: Trophy, earned: (Array.isArray(learningData.completedLessons) ? learningData.completedLessons.length : 0) >= 10, description: "أكمل 10 دروس" },
+    { name: "ماستر التوفير", icon: Award, earned: (Array.isArray(learningData.completedLessons) ? learningData.completedLessons.length : 0) >= 15, description: "أكمل 15 درس" },
+    { name: "أسطورة المال", icon: DollarSign, earned: (Array.isArray(learningData.completedLessons) ? learningData.completedLessons.length : 0) >= 20, description: "أكمل 20 درس" },
     { name: "عبقري الاستثمار", icon: TrendingUp, earned: learningData.totalPoints >= 500, description: "احصل على 500 نقطة" },
   ];
 
   const getLessonStatus = (lesson: Lesson) => {
-    const isCompleted = learningData.completedLessons.includes(lesson.id);
+    const completedLessons = Array.isArray(learningData.completedLessons) ? learningData.completedLessons : [];
+    const isCompleted = completedLessons.includes(lesson.id);
     if (isCompleted) return "completed";
     
     // Check if previous lessons in category are completed
@@ -749,7 +1066,7 @@ export default function ChildrenLearn() {
     
     const lessonIndex = categoryLessons.findIndex(l => l.id === lesson.id);
     const previousLessons = categoryLessons.slice(0, lessonIndex);
-    const allPreviousCompleted = previousLessons.every(l => learningData.completedLessons.includes(l.id));
+    const allPreviousCompleted = previousLessons.every(l => completedLessons.includes(l.id));
     
     return allPreviousCompleted ? "available" : "locked";
   };
@@ -783,7 +1100,7 @@ export default function ChildrenLearn() {
     }
   };
 
-  const totalCompletedLessons = learningData.completedLessons.length;
+  const totalCompletedLessons = Array.isArray(learningData.completedLessons) ? learningData.completedLessons.length : 0;
   const totalLessons = categories.reduce((sum, cat) => sum + cat.totalLessons, 0);
   const overallProgress = totalLessons > 0 ? (totalCompletedLessons / totalLessons) * 100 : 0;
 
