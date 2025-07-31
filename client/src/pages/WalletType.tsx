@@ -22,7 +22,7 @@ export default function WalletType() {
     <Layout showNavigation={false}>
       <div className="min-h-screen bg-white dark:bg-slate-900 flex items-center justify-center p-6 relative">
         {/* Language Toggle */}
-        <div className="fixed top-6 left-6 z-50">
+        <div className="fixed top-6 right-6 z-50">
           <LanguageToggle variant="header" />
         </div>
         <div className="w-full max-w-4xl">
