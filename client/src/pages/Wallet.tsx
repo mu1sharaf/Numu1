@@ -157,7 +157,7 @@ export default function Wallet() {
             <div className="flex justify-between items-start mb-8">
               <div>
                 <h3 className="text-xl font-bold text-white">بنك الإنماء</h3>
-                <p className="text-sm text-white/80">ALINMA BANK</p>
+                <p className="text-sm text-white/80">NMO BANK</p>
               </div>
               <div className="w-12 h-8 bg-white/20 rounded backdrop-blur-sm flex items-center justify-center">
                 <div className="w-8 h-6 bg-gradient-to-r from-yellow-400 to-orange-500 rounded"></div>
