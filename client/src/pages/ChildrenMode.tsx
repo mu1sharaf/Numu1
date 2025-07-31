@@ -113,11 +113,12 @@ export default function ChildrenMode() {
     }}>
       <div className="container mx-auto px-3 py-2 space-y-3 max-w-md">
         
-        {/* Welcome Header - Green & Beige Childish */}
-        <Card className="border-0 text-white transition-all duration-500 ease-in-out childish-card" style={{
+        {/* Welcome Header - Unified Green & Beige */}
+        <Card className="border-0 text-white transition-all duration-500 ease-in-out" style={{
           background: 'linear-gradient(135deg, #6E8A5F 0%, #7D9A6E 50%, #94AD81 100%)',
           boxShadow: '0 8px 25px rgba(110, 138, 95, 0.3)',
-          border: '3px solid #FFFFFF'
+          border: '2px solid #D9E6CE',
+          fontFamily: 'Tajawal, sans-serif'
         }}>
           <CardContent className="p-3">
             <div className="flex items-center justify-between">
@@ -140,11 +141,12 @@ export default function ChildrenMode() {
         {/* Financial IQ Meter - Near Top of Dashboard */}
         <FinancialIQMeter data={financialIQData} />
 
-        {/* Balance Card - Green & Beige Childish */}
-        <Card className="border-0 text-white transition-all duration-500 ease-in-out childish-card" style={{
+        {/* Balance Card - Unified Green & Beige */}
+        <Card className="border-0 text-white transition-all duration-500 ease-in-out" style={{
           background: 'linear-gradient(135deg, #7D9A6E 0%, #94AD81 50%, #B8C7A7 100%)',
           boxShadow: '0 8px 25px rgba(110, 138, 95, 0.3)',
-          border: '3px solid #FFFFFF'
+          border: '2px solid #D9E6CE',
+          fontFamily: 'Tajawal, sans-serif'
         }}>
           <CardContent className="p-3">
             <div className="text-center">

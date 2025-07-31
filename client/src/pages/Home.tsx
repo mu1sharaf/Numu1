@@ -7,7 +7,7 @@ import Layout from "@/components/Layout";
 import { useTheme } from "@/components/ThemeProvider";
 import { useBalance } from "@/hooks/useBalance";
 import { 
-  Bell, 
+  Languages,
   Moon, 
   Sun, 
   Send, 
@@ -42,6 +42,29 @@ import { useLocation } from "wouter";
 import CentralChatAssistant from "@/components/CentralChatAssistant";
 import RiyalSymbol from "@/components/RiyalSymbol";
 import LanguageToggle from "@/components/LanguageToggle";
+
+// Language Toggle Button Component matching notification button style
+function LanguageToggleButton() {
+  const [isArabic, setIsArabic] = useState(true);
+
+  const toggleLanguage = () => {
+    setIsArabic(!isArabic);
+    document.documentElement.dir = !isArabic ? 'rtl' : 'ltr';
+    document.documentElement.lang = !isArabic ? 'ar' : 'en';
+    localStorage.setItem('language', !isArabic ? 'ar' : 'en');
+  };
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggleLanguage}
+      className="w-11 h-11 bg-white/15 backdrop-blur-sm rounded-xl text-white hover:bg-white/25 transition-all duration-200"
+    >
+      <Languages className="w-5 h-5" />
+    </Button>
+  );
+}
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
@@ -115,13 +138,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center space-x-2 space-x-reverse">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="w-11 h-11 bg-white/15 backdrop-blur-sm rounded-xl text-white hover:bg-white/25 transition-all duration-200"
-              >
-                <Bell className="w-5 h-5" />
-              </Button>
+              <LanguageToggleButton />
               <Button
                 variant="ghost"
                 size="icon"

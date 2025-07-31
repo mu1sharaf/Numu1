@@ -36,7 +36,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
     { 
       path: "/children", 
       icon: Home, 
-      label: "🏠 الرئيسية", 
+      label: "الرئيسية", 
       color: "#4F6441",
       bgColor: "linear-gradient(135deg, #E8F0E3 0%, #F7FAF5 100%)",
       activeColor: "#6E8A5F",
@@ -45,7 +45,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
     { 
       path: "/children/piggy-bank", 
       icon: Wallet, 
-      label: "🐷 حصالتي", 
+      label: "حصالتي", 
       color: "#4F6441",
       bgColor: "linear-gradient(135deg, #E8F0E3 0%, #F7FAF5 100%)",
       activeColor: "#6E8A5F",
@@ -54,7 +54,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
     { 
       path: "/children/learn", 
       icon: BookOpen, 
-      label: "📚 تعلم", 
+      label: "تعلم", 
       color: "#4F6441",
       bgColor: "linear-gradient(135deg, #E8F0E3 0%, #F7FAF5 100%)",
       activeColor: "#6E8A5F",
@@ -63,7 +63,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
     { 
       path: "/children/calculator", 
       icon: Calculator, 
-      label: "🧮 الحاسبة", 
+      label: "الحاسبة", 
       color: "#4F6441",
       bgColor: "linear-gradient(135deg, #E8F0E3 0%, #F7FAF5 100%)",
       activeColor: "#6E8A5F",
@@ -72,7 +72,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
     { 
       path: "/children/goals", 
       icon: Target, 
-      label: "🎯 أهدافي", 
+      label: "أهدافي", 
       color: "#4F6441",
       bgColor: "linear-gradient(135deg, #E8F0E3 0%, #F7FAF5 100%)",
       activeColor: "#6E8A5F",
@@ -106,12 +106,12 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
             )}
           </Button>
 
-          {/* Center - App Title - Childish */}
+          {/* Center - App Title */}
           <h1 className="text-lg font-bold" style={{ 
             color: isDarkMode ? '#E8F0E3' : '#4F6441',
             textShadow: '0 2px 4px rgba(110, 138, 95, 0.3)',
-            fontFamily: 'Comic Sans MS, cursive, sans-serif'
-          }}>🌱 محفظة الأطفال 🌿</h1>
+            fontFamily: 'Tajawal, sans-serif'
+          }}>محفظة الأطفال</h1>
 
           {/* Right side - Parent mode button */}
           <Button
@@ -161,8 +161,8 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
                 }}>
                   <item.icon className="h-5 w-5" style={{ color: isActive ? '#FFFFFF' : '#6E8A5F' }} />
                 </div>
-                <span className="text-xs font-bold text-center leading-tight px-1" style={{ 
-                  fontFamily: 'Comic Sans MS, cursive, sans-serif',
+                <span className="text-xs font-medium text-center leading-tight px-1" style={{ 
+                  fontFamily: 'Tajawal, sans-serif',
                   textShadow: isActive ? '0 1px 2px rgba(0,0,0,0.3)' : 'none'
                 }}>{item.label}</span>
                 {isActive && (

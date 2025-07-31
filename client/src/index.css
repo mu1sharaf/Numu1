@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -27,10 +29,16 @@ html, body, #root {
   box-shadow: 0 6px 20px rgba(110, 138, 95, 0.4) !important;
 }
 
-/* Green Text and Heading Colors */
+/* Green Text and Heading Colors with Unified Font */
 h1, h2, h3, h4, h5, h6, .text-foreground {
   color: #4F6441 !important;
   text-shadow: 0 1px 2px rgba(79, 100, 65, 0.1) !important;
+  font-family: 'Tajawal', sans-serif !important;
+}
+
+/* Unified Font for All Text */
+body, * {
+  font-family: 'Tajawal', sans-serif !important;
 }
 
 /* Beige Form Field Styling with Green Accents */
