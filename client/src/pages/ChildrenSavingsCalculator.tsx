@@ -64,7 +64,7 @@ export default function ChildrenSavingsCalculator() {
 
   return (
     <div className="p-4 space-y-6 min-h-screen childish-card" style={{
-      background: '#F9F6F2',
+      background: '#cbbd93',
       position: 'relative'
     }}>
       <LanguageToggle />

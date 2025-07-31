@@ -4,14 +4,14 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Refined Purple & Beige Color Palette */
+/* Updated Color Palette - Olive & Cream */
 body {
-  background: #F9F6F2 !important;
+  background: #cbbd93 !important;
   min-height: 100vh;
 }
 
 html, body, #root {
-  background: #F9F6F2 !important;
+  background: #cbbd93 !important;
   min-height: 100vh;
 }
 
@@ -31,8 +31,8 @@ html, body, #root {
 
 /* Text and Heading Colors with Unified Font */
 h1, h2, h3, h4, h5, h6, .text-foreground {
-  color: #3E3E3E !important;
-  text-shadow: 0 1px 2px rgba(62, 62, 62, 0.1) !important;
+  color: #faf9f6 !important;
+  text-shadow: 0 1px 2px rgba(250, 249, 246, 0.1) !important;
   font-family: 'Tajawal', sans-serif !important;
 }
 
@@ -47,7 +47,7 @@ input[type="date"], input[type="number"], textarea, select {
   background: #FFFFFF !important;
   border: 2px solid #D6C4A9 !important;
   border-radius: 12px !important;
-  color: #3E3E3E !important;
+  color: #cbbd93 !important;
   box-shadow: 0 2px 8px rgba(214, 196, 169, 0.2) !important;
 }
 
@@ -55,7 +55,7 @@ input:focus, textarea:focus, select:focus {
   border-color: #7D5A7C !important;
   outline: none !important;
   box-shadow: 0 0 0 3px rgba(125, 90, 124, 0.2), 0 4px 12px rgba(125, 90, 124, 0.15) !important;
-  background: #F9F6F2 !important;
+  background: #cbbd93 !important;
 }
 
 /* Card Styling */
@@ -74,7 +74,7 @@ input:focus, textarea:focus, select:focus {
 
 /* Children's Mode Special Styling */
 .childish-card {
-  background: linear-gradient(135deg, #F9F6F2 0%, #FFFFFF 50%, #D6C4A9 100%) !important;
+  background: linear-gradient(135deg, #cbbd93 0%, #FFFFFF 50%, #D6C4A9 100%) !important;
   border: 3px solid #7D5A7C !important;
   border-radius: 20px !important;
   box-shadow: 0 8px 25px rgba(125, 90, 124, 0.2) !important;
@@ -113,15 +113,15 @@ input:focus, textarea:focus, select:focus {
 }
 
 :root {
-  /* Exact Hex Color Palette */
-  --background: #FDF9F6; /* Exact Background Color */
-  --foreground: #4B3F2F; /* Exact Dark Text Color */
-  --muted: #F5F1EB;
-  --muted-foreground: #6B5B4A;
-  --popover: #FDF9F6;
-  --popover-foreground: #4B3F2F;
+  /* Updated Color Palette */
+  --background: #cbbd93; /* New Background Color */
+  --foreground: #faf9f6; /* New Light Text Color */
+  --muted: #cbbd93;
+  --muted-foreground: #faf9f6;
+  --popover: #cbbd93;
+  --popover-foreground: #faf9f6;
   --card: #FFFFFF;
-  --card-foreground: #4B3F2F;
+  --card-foreground: #faf9f6;
   --border: #E5E0D8;
   --input: #F0EBE4;
   --primary: #6E8A5F; /* Exact Primary Button Color */

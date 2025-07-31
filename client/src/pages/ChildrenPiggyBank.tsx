@@ -153,7 +153,10 @@ export default function ChildrenPiggyBank() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900 transition-all duration-1000 ease-in-out">
+    <div className="min-h-screen transition-all duration-300" style={{
+      background: '#cbbd93',
+      fontFamily: 'Tajawal, sans-serif'
+    }}>
       <ChildrenTopBar />
       
       <div className="container mx-auto p-4 space-y-6">

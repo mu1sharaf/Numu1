@@ -108,7 +108,7 @@ export default function ChildrenMode() {
 
   return (
     <div className="min-h-screen transition-all duration-300" style={{
-      background: '#F9F6F2',
+      background: '#cbbd93',
       position: 'relative',
       fontFamily: 'Tajawal, sans-serif'
     }}>
