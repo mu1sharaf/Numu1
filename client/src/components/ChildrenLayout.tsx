@@ -71,35 +71,38 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-beige-50 via-olive-50 to-beige-100 dark:from-olive-900 dark:via-brown-900 dark:to-olive-800">
+    <div className="min-h-screen" style={{ backgroundColor: '#FDF9F6' }}>
       {/* Top Taskbar */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-beige-50/95 dark:bg-brown-900/95 backdrop-blur-lg border-b border-olive-200 dark:border-olive-700">
+      <div className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b" style={{ 
+        backgroundColor: isDarkMode ? '#3A2F21' : '#FDF9F6', 
+        borderBottomColor: isDarkMode ? '#5F7A50' : '#E5E0D8' 
+      }}>
         <div className="flex items-center justify-between px-4 py-3">
           {/* Left side - Theme toggle */}
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setIsDarkMode(!isDarkMode)}
-            className="p-2 rounded-full hover:bg-olive-100 dark:hover:bg-olive-800"
+            className="p-2 rounded-full transition-colors hover:bg-olive-100 dark:hover:bg-olive-800"
           >
             {isDarkMode ? (
               <Sun className="h-5 w-5 text-yellow-500" />
             ) : (
-              <Moon className="h-5 w-5 text-olive-600" />
+              <Moon className="h-5 w-5" style={{ color: '#6E8A5F' }} />
             )}
           </Button>
 
           {/* Center - App Title */}
-          <h1 className="text-lg font-bold text-brown-600 dark:text-beige-100">محفظة الأطفال </h1>
+          <h1 className="text-lg font-bold" style={{ color: isDarkMode ? '#F5F1EB' : '#4B3F2F' }}>محفظة الأطفال </h1>
 
           {/* Right side - Parent mode button */}
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setLocation('/home')}
-            className="p-2 rounded-full hover:bg-olive-100 dark:hover:bg-olive-800"
+            className="p-2 rounded-full transition-colors hover:bg-olive-100 dark:hover:bg-olive-800"
           >
-            <User className="h-5 w-5 text-olive-600 dark:text-olive-400" />
+            <User className="h-5 w-5" style={{ color: isDarkMode ? '#7D9A6E' : '#6E8A5F' }} />
           </Button>
         </div>
       </div>
@@ -116,7 +119,10 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       </div>
 
       {/* Bottom Tab Bar for Children */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-beige-50/95 dark:bg-brown-900/95 backdrop-blur-lg border-t border-olive-200 dark:border-olive-700">
+      <div className="fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t" style={{ 
+        backgroundColor: isDarkMode ? '#3A2F21' : '#FDF9F6', 
+        borderTopColor: isDarkMode ? '#5F7A50' : '#E5E0D8' 
+      }}>
         <div className="grid grid-cols-5 gap-1 p-2 max-w-md mx-auto">
           {childTabItems.map((item) => {
             const isActive = location === item.path;

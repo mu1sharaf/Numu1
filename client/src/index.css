@@ -2,6 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Global Exact Color Enforcement */
+body {
+  background-color: #FDF9F6 !important;
+}
+
+html, body, #root {
+  background-color: #FDF9F6 !important;
+  min-height: 100vh;
+}
+
+/* Primary Button Styling */
+.btn-primary, button[data-primary="true"], .bg-primary {
+  background-color: #6E8A5F !important;
+  color: #FFFFFF !important;
+  border-color: #6E8A5F !important;
+}
+
+.btn-primary:hover, button[data-primary="true"]:hover, .bg-primary:hover {
+  background-color: #5F7A50 !important;
+  border-color: #5F7A50 !important;
+}
+
+/* Text and Heading Colors */
+h1, h2, h3, h4, h5, h6, .text-foreground {
+  color: #4B3F2F !important;
+}
+
+/* Form Field Styling */
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"], 
+input[type="date"], input[type="number"], textarea, select {
+  background-color: #FFFFFF !important;
+  border: 2px solid #E5E0D8 !important;
+  border-radius: 8px !important;
+  color: #4B3F2F !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #6E8A5F !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(110, 138, 95, 0.1) !important;
+}
+
 /* Safe area support for mobile devices */
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
   .pb-safe {
@@ -16,42 +58,42 @@
 }
 
 :root {
-  /* New Olive Green Palette */
-  --background: hsl(38.6, 15.8%, 96.5%); /* FDF9F6 - Warm Beige Background */
-  --foreground: hsl(30, 23.8%, 29.4%); /* 4B3F2F - Soft Brown Text */
-  --muted: hsl(38.6, 15.8%, 94.1%);
-  --muted-foreground: hsl(30, 15%, 45%);
-  --popover: hsl(38.6, 15.8%, 96.5%);
-  --popover-foreground: hsl(30, 23.8%, 29.4%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(30, 23.8%, 29.4%);
-  --border: hsl(38.6, 15.8%, 85%);
-  --input: hsl(38.6, 15.8%, 90%);
-  --primary: hsl(90, 18.9%, 45.5%); /* 6E8A5F - Olive Green Primary */
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(38.6, 15.8%, 96.5%); /* FDF9F6 - Warm Beige Secondary */
-  --secondary-foreground: hsl(30, 23.8%, 29.4%);
-  --accent: hsl(90, 18.9%, 55%);
-  --accent-foreground: hsl(0, 0%, 100%);
+  /* Exact Hex Color Palette */
+  --background: #FDF9F6; /* Exact Background Color */
+  --foreground: #4B3F2F; /* Exact Dark Text Color */
+  --muted: #F5F1EB;
+  --muted-foreground: #6B5B4A;
+  --popover: #FDF9F6;
+  --popover-foreground: #4B3F2F;
+  --card: #FFFFFF;
+  --card-foreground: #4B3F2F;
+  --border: #E5E0D8;
+  --input: #F0EBE4;
+  --primary: #6E8A5F; /* Exact Primary Button Color */
+  --primary-foreground: #FFFFFF;
+  --secondary: #FDF9F6; /* Exact Background as Secondary */
+  --secondary-foreground: #4B3F2F;
+  --accent: #6E8A5F;
+  --accent-foreground: #FFFFFF;
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(90, 18.9%, 45.5%);
+  --ring: #6E8A5F;
   --radius: 0.75rem;
   
-  /* Olive Green نمو Colors - Natural Growth Theme */
-  --olive-primary: hsl(90, 18.9%, 45.5%); /* #6E8A5F */
-  --olive-primary-light: hsl(90, 20%, 55%);
-  --olive-primary-dark: hsl(90, 20%, 35%);
-  --warm-beige: hsl(38.6, 15.8%, 96.5%); /* #FDF9F6 */
-  --warm-beige-dark: hsl(38.6, 15.8%, 90%);
-  --soft-brown: hsl(30, 23.8%, 29.4%); /* #4B3F2F */
-  --soft-brown-light: hsl(30, 20%, 40%);
-  --soft-brown-dark: hsl(30, 25%, 20%);
-  --growth-accent: hsl(90, 25%, 85%);
-  --growth-cream: hsl(45, 30%, 92%);
-  --savings-olive: hsl(90, 22%, 50%);
-  --education-sage: hsl(85, 20%, 65%);
-  --achievement-green: hsl(95, 35%, 60%);
+  /* Exact Hex نمو Colors - Natural Growth Theme */
+  --olive-primary: #6E8A5F; /* Exact Primary */
+  --olive-primary-light: #7D9A6E;
+  --olive-primary-dark: #5F7A50;
+  --warm-beige: #FDF9F6; /* Exact Background */
+  --warm-beige-dark: #F5F1EB;
+  --soft-brown: #4B3F2F; /* Exact Text */
+  --soft-brown-light: #5D4D3D;
+  --soft-brown-dark: #3A2F21;
+  --growth-accent: #E8F0E3;
+  --growth-cream: #FDFAF7;
+  --savings-olive: #78946A;
+  --education-sage: #B8C7A7;
+  --achievement-green: #87A374;
   
   /* Modern Design Variables */
   --modern-radius: 20px;
@@ -65,23 +107,23 @@
 }
 
 .dark {
-  --background: hsl(30, 25%, 8%);
-  --foreground: hsl(0, 0%, 98%);
-  --muted: hsl(90, 10%, 15%);
-  --muted-foreground: hsl(90, 5%, 65%);
-  --popover: hsl(30, 25%, 8%);
-  --popover-foreground: hsl(0, 0%, 98%);
-  --card: hsl(30, 20%, 10%);
-  --card-foreground: hsl(0, 0%, 98%);
-  --border: hsl(90, 10%, 20%);
-  --input: hsl(90, 10%, 15%);
-  --primary: hsl(90, 25%, 45%);
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(30, 20%, 12%);
-  --secondary-foreground: hsl(90, 15%, 85%);
-  --accent: hsl(90, 20%, 25%);
-  --accent-foreground: hsl(90, 15%, 90%);
-  --ring: hsl(90, 25%, 45%);
+  --background: #2A221A;
+  --foreground: #F5F1EB;
+  --muted: #3A2F21;
+  --muted-foreground: #B8B0A3;
+  --popover: #2A221A;
+  --popover-foreground: #F5F1EB;
+  --card: #3A2F21;
+  --card-foreground: #F5F1EB;
+  --border: #4B3F2F;
+  --input: #3A2F21;
+  --primary: #6E8A5F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #3A2F21;
+  --secondary-foreground: #E8F0E3;
+  --accent: #5F7A50;
+  --accent-foreground: #F5F1EB;
+  --ring: #6E8A5F;
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(240, 4.9%, 83.9%);

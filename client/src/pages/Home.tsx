@@ -63,10 +63,10 @@ export default function Home() {
   if (isLoading || isBalanceLoading) {
     return (
       <Layout>
-        <div className="p-6 space-y-4">
-          <div className="h-48 bg-gray-200 dark:bg-gray-700 rounded-3xl animate-pulse" />
-          <div className="h-32 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse" />
-          <div className="h-32 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse" />
+        <div className="p-6 space-y-4" style={{ backgroundColor: '#FDF9F6' }}>
+          <div className="h-48 rounded-3xl animate-pulse" style={{ backgroundColor: '#E5E0D8' }} />
+          <div className="h-32 rounded-2xl animate-pulse" style={{ backgroundColor: '#E5E0D8' }} />
+          <div className="h-32 rounded-2xl animate-pulse" style={{ backgroundColor: '#E5E0D8' }} />
         </div>
       </Layout>
     );

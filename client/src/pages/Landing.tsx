@@ -12,7 +12,7 @@ export default function Landing() {
 
   return (
     <Layout showNavigation={false}>
-      <div className="min-h-screen gradient-alinma flex items-center justify-center p-6 relative overflow-hidden">
+      <div className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden" style={{ backgroundColor: '#FDF9F6' }}>
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-10 w-32 h-32 border border-white/20 rounded-full"></div>
@@ -20,7 +20,7 @@ export default function Landing() {
           <div className="absolute top-1/2 left-1/4 w-16 h-16 border border-white/20 rounded-full"></div>
         </div>
         
-        <Card className="w-full max-w-md bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg shadow-2xl border-0">
+        <Card className="w-full max-w-md backdrop-blur-lg shadow-2xl border-0" style={{ backgroundColor: '#FFFFFF' }}>
           <CardContent className="pt-8 pb-8">
             <div className="text-center space-y-8">
               {/* Alinma Bank Logo */}
@@ -33,20 +33,20 @@ export default function Landing() {
                   />
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-[hsl(30,20%,25%)] mb-1">
+                  <div className="text-3xl font-bold mb-1" style={{ color: '#4B3F2F' }}>
                     نمو
                   </div>
-                  <div className="text-sm text-[hsl(25,40%,40%)] dark:text-[hsl(25,35%,50%)]">
+                  <div className="text-sm" style={{ color: '#6B5B4A' }}>
                     من بنك الانماء
                   </div>
                 </div>
               </div>
               
               <div className="space-y-3">
-                <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+                <h1 className="text-xl font-bold" style={{ color: '#4B3F2F' }}>
                   مرحباً بك في رحلة النمو المالي!
                 </h1>
-                <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                <p className="text-sm leading-relaxed" style={{ color: '#6B5B4A' }}>
                   تطبيق نمو من بنك الانماء يساعد أطفالك على تعلم المال والادخار والاستثمار بطريقة ممتعة وآمنة
                 </p>
               </div>
@@ -54,41 +54,42 @@ export default function Landing() {
               <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div className="text-center p-3">
-                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(25,40%,40%)] to-[hsl(25,35%,50%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg" style={{ backgroundColor: '#6E8A5F' }}>
                       <TrendingUp className="w-6 h-6 text-white" />
                     </div>
-                    <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">النمو المالي</p>
+                    <p className="font-medium" style={{ color: '#4B3F2F' }}>النمو المالي</p>
                   </div>
                   <div className="text-center p-3">
-                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(42,55%,65%)] to-[hsl(42,50%,70%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
-                      <ArrowUpRight className="w-6 h-6 text-black" />
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg" style={{ backgroundColor: '#7D9A6E' }}>
+                      <ArrowUpRight className="w-6 h-6 text-white" />
                     </div>
-                    <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">أهداف الادخار</p>
+                    <p className="font-medium" style={{ color: '#4B3F2F' }}>أهداف الادخار</p>
                   </div>
                   <div className="text-center p-3">
-                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(35,30%,75%)] to-[hsl(35,25%,80%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
-                      <BookOpen className="w-6 h-6 text-black" />
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg" style={{ backgroundColor: '#94AD81' }}>
+                      <BookOpen className="w-6 h-6 text-white" />
                     </div>
-                    <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">التعليم المالي</p>
+                    <p className="font-medium" style={{ color: '#4B3F2F' }}>التعليم المالي</p>
                   </div>
                   <div className="text-center p-3">
-                    <div className="w-14 h-14 bg-gradient-to-br from-[hsl(48,35%,90%)] to-[hsl(45,30%,92%)] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
-                      <BarChart3 className="w-6 h-6 text-black" />
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg" style={{ backgroundColor: '#B8C7A7' }}>
+                      <BarChart3 className="w-6 h-6 text-white" />
                     </div>
-                    <p className="text-[hsl(30,20%,25%)] dark:text-[hsl(45,30%,92%)] font-medium">الإنجازات</p>
+                    <p className="font-medium" style={{ color: '#4B3F2F' }}>الإنجازات</p>
                   </div>
                 </div>
 
                 <div className="space-y-3">
                   <Button 
                     onClick={handleLogin}
-                    className="w-full bg-gradient-to-r from-[hsl(30,20%,25%)] to-[hsl(25,40%,40%)] hover:from-[hsl(30,25%,20%)] hover:to-[hsl(25,45%,35%)] text-[hsl(45,30%,92%)] font-semibold py-4 rounded-2xl text-lg shadow-lg transition-all duration-200 hover:shadow-xl"
+                    className="w-full font-semibold py-4 rounded-2xl text-lg shadow-lg transition-all duration-200 hover:shadow-xl"
+                    style={{ backgroundColor: '#6E8A5F', color: '#FFFFFF' }}
                   >
                     ابدأ رحلة النمو
                   </Button>
                   
                   <div className="space-y-2">
-                    <p className="text-xs text-[hsl(25,40%,40%)] dark:text-[hsl(25,35%,50%)] text-center leading-relaxed">
+                    <p className="text-xs text-center leading-relaxed" style={{ color: '#6B5B4A' }}>
                       بالضغط على "ابدأ رحلة النمو" فإنك توافق على شروط الاستخدام وسياسة الخصوصية الخاصة ببنك الانماء
                     </p>
                     <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
