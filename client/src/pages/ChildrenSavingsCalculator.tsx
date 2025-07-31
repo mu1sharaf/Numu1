@@ -69,11 +69,12 @@ export default function ChildrenSavingsCalculator() {
     }}>
       <LanguageToggle />
       {/* Header Card */}
-      <Card className="border-0 transition-all duration-500 ease-in-out" style={{
-        background: '#FFFFFF',
-        boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)',
-        border: '1px solid #E8F4F8',
-        color: '#1B263B'
+      <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+        background: 'rgba(255, 255, 255, 0.95)',
+        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+        border: '1px solid rgba(255, 255, 255, 0.2)',
+        color: '#1B263B',
+        backdropFilter: 'blur(16px)'
       }}>
         <CardContent className="p-4">
           <div className="text-center">
@@ -85,11 +86,12 @@ export default function ChildrenSavingsCalculator() {
       </Card>
 
       {/* Calculator Form */}
-      <Card className="border-0 transition-all duration-500 ease-in-out" style={{
-        background: '#FFFFFF',
-        boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)',
-        border: '1px solid #E8F4F8',
-        color: '#1B263B'
+      <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+        background: 'rgba(255, 255, 255, 0.95)',
+        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+        border: '1px solid rgba(255, 255, 255, 0.2)',
+        color: '#1B263B',
+        backdropFilter: 'blur(16px)'
       }}>
         <CardHeader className="bg-blue-50 dark:bg-blue-900/20 border-b border-gray-200 dark:border-gray-700 py-3">
           <CardTitle className="flex items-center gap-2 text-base text-gray-800 dark:text-gray-100">

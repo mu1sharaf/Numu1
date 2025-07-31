@@ -114,13 +114,14 @@ export default function ChildrenMode() {
     }}>
       <div className="container mx-auto px-3 py-2 space-y-3 max-w-md">
         
-        {/* Welcome Header - Clean White Theme */}
-        <Card className="border-0 transition-all duration-500 ease-in-out" style={{
-          background: '#FFFFFF',
-          boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)',
-          border: '1px solid #E8F4F8',
+        {/* Welcome Header - Floating Glass Effect */}
+        <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+          background: 'rgba(255, 255, 255, 0.95)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
           fontFamily: 'Tajawal, sans-serif',
-          color: '#1B263B'
+          color: '#1B263B',
+          backdropFilter: 'blur(16px)'
         }}>
           <CardContent className="p-3">
             <div className="flex items-center justify-between">
@@ -143,13 +144,14 @@ export default function ChildrenMode() {
         {/* Financial IQ Meter - Near Top of Dashboard */}
         <FinancialIQMeter data={financialIQData} />
 
-        {/* Balance Card - Clean White Theme */}
-        <Card className="border-0 transition-all duration-500 ease-in-out" style={{
-          background: '#FFFFFF',
-          boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)',
-          border: '1px solid #E8F4F8',
+        {/* Balance Card - Floating Glass Effect */}
+        <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+          background: 'rgba(255, 255, 255, 0.95)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
           fontFamily: 'Tajawal, sans-serif',
-          color: '#1B263B'
+          color: '#1B263B',
+          backdropFilter: 'blur(16px)'
         }}>
           <CardContent className="p-3">
             <div className="text-center">

@@ -69,11 +69,12 @@ export default function FinancialIQMeter({ data }: FinancialIQMeterProps) {
   };
 
   return (
-    <Card className="border-0 transition-all duration-500 ease-in-out" style={{
-      background: '#FFFFFF',
-      boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)',
-      border: '1px solid #E8F4F8',
-      color: '#1B263B'
+    <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+      background: 'rgba(255, 255, 255, 0.95)',
+      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+      border: '1px solid rgba(255, 255, 255, 0.2)',
+      color: '#1B263B',
+      backdropFilter: 'blur(16px)'
     }}>
       <CardContent className="p-4">
         <div className="flex items-center gap-3">

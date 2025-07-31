@@ -64,7 +64,7 @@ export default function CentralChatAssistant({ isChildMode = false }: CentralCha
 
   const buttonStyle = isChildMode 
     ? "bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600" 
-    : "bg-gradient-to-r from-[#8B6B47] to-[#D4AF37] hover:from-[#6B5137] hover:to-[#B8941F]";
+    : "bg-gradient-to-r from-[#F5E6D3] to-[#D4AF37] hover:from-[#E5D3B3] hover:to-[#B8941F] text-[#8B4513]";
 
   return (
     <div className="relative mx-auto w-fit z-50">
