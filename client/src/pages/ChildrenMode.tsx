@@ -166,7 +166,7 @@ export default function ChildrenMode() {
 
         {/* Kids Bank Card - Compact Size */}
         <Card className="bg-gradient-to-br from-pink-400 via-purple-400 to-blue-400 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white overflow-hidden relative transition-all duration-500 ease-in-out shadow-md">
-          <CardContent className="p-3">
+          <CardContent className="p-3 bg-[#38c9c9d6]">
             <div className="flex justify-between items-start mb-2">
               <div>
                 <p className="text-sm font-medium opacity-90">بطاقة الأطفال</p>
