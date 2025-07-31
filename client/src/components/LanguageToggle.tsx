@@ -35,7 +35,7 @@ export default function LanguageToggle({ variant = "default", size = "sm" }: Lan
   return (
     <Button
       onClick={toggleLanguage}
-      className={`${getButtonClasses()} ${getSizeClasses()}`}
+      className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 rounded-lg shadow-sm transition-all duration-200 w-10 h-10 ml-[-4px] mr-[-4px] mt-[-5px] mb-[-5px]"
       size="icon"
     >
       <Globe2 className="w-5 h-5" />
