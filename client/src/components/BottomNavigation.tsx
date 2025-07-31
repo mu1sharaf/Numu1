@@ -20,7 +20,7 @@ export default function BottomNavigation() {
   const [location, setLocation] = useLocation();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/60 dark:bg-gray-900/60 backdrop-blur-lg border-t border-white/20 dark:border-gray-700/20 px-6 py-2 z-50 shadow-lg">
+    <nav className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/30 backdrop-blur-lg border-t border-white/10 px-6 py-2 z-50 shadow-lg">
       <div className="grid grid-cols-5 gap-1">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -33,8 +33,8 @@ export default function BottomNavigation() {
               className={cn(
                 "flex flex-col items-center py-2 transition-colors",
                 isActive 
-                  ? "text-primary dark:text-primary" 
-                  : "text-gray-400 dark:text-gray-500"
+                  ? "text-primary" 
+                  : "text-gray-500"
               )}
             >
               <Icon className="w-6 h-6 mb-1" />

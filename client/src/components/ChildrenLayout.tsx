@@ -85,11 +85,11 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
       background: '#F9F6F2',
       position: 'relative'
     }}>
-      {/* Top Taskbar - Purple & Beige Theme */}
-      <div className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b-4" style={{ 
-        background: isDarkMode ? 'linear-gradient(135deg, #5D435C 0%, #6D4A6C 100%)' : 'linear-gradient(135deg, #F9F6F2 0%, #FFFFFF 50%, #D6C4A9 100%)',
-        borderBottomColor: isDarkMode ? '#8B6A8A' : '#7D5A7C',
-        boxShadow: '0 4px 20px rgba(125, 90, 124, 0.15)'
+      {/* Top Taskbar - Transparent White */}
+      <div className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b" style={{ 
+        background: 'rgba(255, 255, 255, 0.3)',
+        borderBottomColor: 'rgba(255, 255, 255, 0.1)',
+        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)'
       }}>
         <div className="flex items-center justify-between px-4 py-3">
           {/* Left side - Theme toggle */}
@@ -97,7 +97,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
             variant="ghost"
             size="sm"
             onClick={() => setIsDarkMode(!isDarkMode)}
-            className="p-2 rounded-full transition-colors hover:bg-olive-100 dark:hover:bg-olive-800"
+            className="p-2 rounded-full transition-colors bg-white/90 hover:bg-white shadow-md"
           >
             {isDarkMode ? (
               <Sun className="h-5 w-5 text-yellow-500" />
@@ -108,8 +108,8 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
 
           {/* Center - App Title */}
           <h1 className="text-lg font-bold" style={{ 
-            color: isDarkMode ? '#F9F6F2' : '#3E3E3E',
-            textShadow: '0 2px 4px rgba(125, 90, 124, 0.3)',
+            color: '#3E3E3E',
+            textShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
             fontFamily: 'Tajawal, sans-serif'
           }}>محفظة الأطفال</h1>
 
