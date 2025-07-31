@@ -29,6 +29,35 @@ import {
   Lock
 } from "lucide-react";
 
+interface UserData {
+  id?: string;
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+  points?: number;
+  pin?: string;
+  profileImageUrl?: string;
+}
+
+interface Achievement {
+  id: string;
+  title: string;
+  description: string;
+  earned: boolean;
+}
+
+interface SavingsGoal {
+  id: string;
+  title: string;
+  targetAmount: string;
+  currentAmount: string;
+}
+
+interface UserProgress {
+  id: string;
+  completed: boolean;
+}
+
 export default function Profile() {
   const { theme, toggleTheme } = useTheme();
   const { toast } = useToast();
@@ -39,395 +68,317 @@ export default function Profile() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
 
-  const { data: user, isLoading } = useQuery({
+  const { data: user, isLoading } = useQuery<UserData>({
     queryKey: ["/api/auth/user"],
     retry: false,
   });
 
-  const { data: userAchievements = [] } = useQuery({
+  const { data: userAchievements = [] } = useQuery<Achievement[]>({
     queryKey: ["/api/user-achievements"],
   });
 
-  const { data: savingsGoals = [] } = useQuery({
+  const { data: savingsGoals = [] } = useQuery<SavingsGoal[]>({
     queryKey: ["/api/savings-goals"],
   });
 
-  const { data: userProgress = [] } = useQuery({
+  const { data: userProgress = [] } = useQuery<UserProgress[]>({
     queryKey: ["/api/education/progress"],
   });
 
-  // Initialize form values when user data loads
+  // Safe data handling
+  const safeUser = user || {} as UserData;
+  const safeUserAchievements = Array.isArray(userAchievements) ? userAchievements : [];
+  const safeSavingsGoals = Array.isArray(savingsGoals) ? savingsGoals : [];
+  const safeUserProgress = Array.isArray(userProgress) ? userProgress : [];
+
   useEffect(() => {
-    if (user) {
-      setFirstName(user.firstName || "");
-      setLastName(user.lastName || "");
+    if (safeUser.firstName) {
+      setFirstName(safeUser.firstName);
     }
-  }, [user]);
+    if (safeUser.lastName) {
+      setLastName(safeUser.lastName);
+    }
+  }, [safeUser.firstName, safeUser.lastName]);
+
+  const updatePinMutation = useMutation({
+    mutationFn: async (pin: string) => {
+      await apiRequest("PATCH", "/api/auth/user/pin", { pin });
+    },
+    onSuccess: () => {
+      toast({
+        title: "تم تحديث الرقم السري",
+        description: "تم تغيير رقمك السري بنجاح",
+      });
+      setIsPinDialogOpen(false);
+      setNewPin("");
+    },
+    onError: (error) => {
+      toast({
+        title: "خطأ في تحديث الرقم السري",
+        description: "حدث خطأ أثناء تغيير الرقم السري",
+        variant: "destructive",
+      });
+    },
+  });
 
   const updateProfileMutation = useMutation({
     mutationFn: async (data: { firstName: string; lastName: string }) => {
-      await apiRequest("PATCH", "/api/user/profile", data);
+      await apiRequest("PATCH", "/api/auth/user/profile", data);
     },
     onSuccess: () => {
       toast({
         title: "تم تحديث الملف الشخصي",
-        description: "تم حفظ التغييرات بنجاح",
+        description: "تم حفظ بياناتك بنجاح",
       });
       setIsEditingProfile(false);
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
     },
     onError: (error) => {
-      if (isUnauthorizedError(error)) {
-        toast({
-          title: "Unauthorized",
-          description: "You are logged out. Logging in again...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
-      }
       toast({
-        title: "خطأ في التحديث",
-        description: "حدث خطأ أثناء تحديث الملف الشخصي",
+        title: "خطأ في تحديث الملف الشخصي",
+        description: "حدث خطأ أثناء حفظ البيانات",
         variant: "destructive",
       });
     },
   });
 
-  const updatePinMutation = useMutation({
-    mutationFn: async (pin: string) => {
-      await apiRequest("PATCH", "/api/user/pin", { pin });
-    },
-    onSuccess: () => {
+  const handlePinUpdate = () => {
+    if (!newPin || newPin.length < 4) {
       toast({
-        title: "تم تحديث الرقم السري",
-        description: "تم تغيير الرقم السري بنجاح",
-      });
-      setIsPinDialogOpen(false);
-      setNewPin("");
-      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
-    },
-    onError: (error) => {
-      if (isUnauthorizedError(error)) {
-        toast({
-          title: "Unauthorized",
-          description: "You are logged out. Logging in again...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
-      }
-      toast({
-        title: "خطأ في التحديث",
-        description: "حدث خطأ أثناء تحديث الرقم السري",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const handleLogout = () => {
-    toast({
-      title: "جاري تسجيل الخروج",
-      description: "سيتم تسجيل خروجك من التطبيق...",
-    });
-    setTimeout(() => {
-      window.location.href = "/api/logout";
-    }, 1000);
-  };
-
-  const handleSaveProfile = () => {
-    if (!firstName.trim() || !lastName.trim()) {
-      toast({
-        title: "بيانات ناقصة",
-        description: "يرجى إدخال الاسم الأول واسم العائلة",
+        title: "رقم سري غير صالح",
+        description: "يجب أن يكون الرقم السري 4 أرقام على الأقل",
         variant: "destructive",
       });
       return;
     }
-
-    updateProfileMutation.mutate({ firstName: firstName.trim(), lastName: lastName.trim() });
-  };
-
-  const handleUpdatePin = () => {
-    if (newPin.length !== 4 || !/^\d+$/.test(newPin)) {
-      toast({
-        title: "رقم سري غير صحيح",
-        description: "يجب أن يكون الرقم السري مكوناً من 4 أرقام",
-        variant: "destructive",
-      });
-      return;
-    }
-
     updatePinMutation.mutate(newPin);
   };
 
+  const handleProfileUpdate = () => {
+    if (!firstName.trim() || !lastName.trim()) {
+      toast({
+        title: "بيانات غير مكتملة",
+        description: "يرجى إدخال الاسم الأول والأخير",
+        variant: "destructive",
+      });
+      return;
+    }
+    updateProfileMutation.mutate({ firstName: firstName.trim(), lastName: lastName.trim() });
+  };
+
+  const logoutMutation = useMutation({
+    mutationFn: async () => {
+      await apiRequest("POST", "/api/auth/logout", {});
+    },
+    onSuccess: () => {
+      queryClient.clear();
+      window.location.href = "/";
+    },
+    onError: (error) => {
+      if (isUnauthorizedError(error)) {
+        queryClient.clear();
+        window.location.href = "/";
+      }
+    },
+  });
+
+  // Calculate stats
+  const totalGoals = safeSavingsGoals.length;
+  const completedLessons = safeUserProgress.filter((p) => p.completed).length;
+  const totalAchievements = safeUserAchievements.length;
+
   if (isLoading) {
     return (
-      <Layout>
-        <div className="p-6 space-y-4">
-          <div className="h-32 bg-gray-200 dark:bg-gray-700 rounded-3xl animate-pulse" />
-          <div className="h-48 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse" />
+      <Layout 
+        showTopBar={true} 
+        topBarTitle="الملف الشخصي" 
+        topBarVariant="gradient"
+      >
+        <div className="p-6 space-y-6">
           <div className="h-32 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse" />
+          <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse" />
         </div>
       </Layout>
     );
   }
 
-  const completedLessons = userProgress.filter(p => p.isCompleted).length;
-  const completedGoals = savingsGoals.filter(g => g.isCompleted).length;
-
   return (
     <Layout 
       showTopBar={true} 
       topBarTitle="الملف الشخصي" 
-      topBarVariant="default"
+      topBarVariant="gradient"
     >
-      <div className="p-6 space-y-6">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Profile Header */}
-        <Card className="bg-gradient-to-r from-primary to-purple-600 dark:from-primary-700 dark:to-purple-800 text-white border-0">
-          <CardContent className="p-6">
-            <div className="flex items-center space-x-4 space-x-reverse">
-              <Avatar className="w-16 h-16">
-                <AvatarImage src={user?.profileImageUrl} alt="Profile" />
-                <AvatarFallback className="bg-white/20 text-white text-xl">
-                  {user?.firstName?.[0] || user?.email?.[0] || "U"}
-                </AvatarFallback>
-              </Avatar>
-              <div className="flex-1">
-                <h2 className="text-xl font-bold">
-                  {user?.firstName && user?.lastName 
-                    ? `${user.firstName} ${user.lastName}`
-                    : user?.email || "المستخدم"
-                  }
-                </h2>
-                <p className="text-sm opacity-90">{user?.email}</p>
-                <div className="flex items-center mt-2">
-                  <Star className="w-4 h-4 ml-1" />
-                  <span className="text-sm">{user?.points || 0} نقطة</span>
-                </div>
+        <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 rounded-b-3xl">
+          <div className="flex items-center gap-4 mb-4">
+            <Avatar className="h-16 w-16">
+              <AvatarImage src={safeUser.profileImageUrl} />
+              <AvatarFallback className="bg-white/20 text-white text-xl">
+                {safeUser.firstName?.[0] || safeUser.email?.[0] || 'U'}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex-1">
+              <h1 className="text-xl font-bold">
+                {safeUser.firstName && safeUser.lastName ? 
+                  `${safeUser.firstName} ${safeUser.lastName}` : 
+                  safeUser.firstName || safeUser.email || 'مستخدم نمو'
+                }
+              </h1>
+              <p className="text-blue-100 text-sm">{safeUser.email || 'demo@smartfi.app'}</p>
+              <div className="flex items-center gap-2 mt-2">
+                <Star className="h-4 w-4 text-yellow-300" />
+                <span className="text-sm">{safeUser.points || 150} نقطة</span>
               </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setIsEditingProfile(true)}
-                className="bg-white/20 text-white hover:bg-white/30"
-              >
-                <Edit className="w-5 h-5" />
-              </Button>
             </div>
-          </CardContent>
-        </Card>
+            <Dialog open={isEditingProfile} onOpenChange={setIsEditingProfile}>
+              <DialogTrigger asChild>
+                <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">
+                  <Edit className="h-4 w-4" />
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>تحديث الملف الشخصي</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <div>
+                    <Label htmlFor="firstName">الاسم الأول</Label>
+                    <Input
+                      id="firstName"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      placeholder="أدخل الاسم الأول"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="lastName">الاسم الأخير</Label>
+                    <Input
+                      id="lastName"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                      placeholder="أدخل الاسم الأخير"
+                    />
+                  </div>
+                  <Button 
+                    onClick={handleProfileUpdate}
+                    disabled={updateProfileMutation.isPending}
+                    className="w-full"
+                  >
+                    {updateProfileMutation.isPending ? "جاري الحفظ..." : "حفظ التغييرات"}
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
 
-        {/* Stats Overview */}
-        <div className="grid grid-cols-3 gap-4">
-          <Card className="border-0 shadow-md">
-            <CardContent className="p-4 text-center">
-              <div className="w-12 h-12 bg-amber-100 dark:bg-amber-900/20 rounded-full flex items-center justify-center mx-auto mb-2">
-                <Trophy className="w-6 h-6 text-amber-600" />
-              </div>
-              <p className="text-xl font-bold text-gray-900 dark:text-white">{userAchievements.length}</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400">الإنجازات</p>
-            </CardContent>
-          </Card>
-          
-          <Card className="border-0 shadow-md">
-            <CardContent className="p-4 text-center">
-              <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/20 rounded-full flex items-center justify-center mx-auto mb-2">
-                <Target className="w-6 h-6 text-emerald-600" />
-              </div>
-              <p className="text-xl font-bold text-gray-900 dark:text-white">{completedGoals}</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400">أهداف مكتملة</p>
-            </CardContent>
-          </Card>
-          
-          <Card className="border-0 shadow-md">
-            <CardContent className="p-4 text-center">
-              <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900/20 rounded-full flex items-center justify-center mx-auto mb-2">
-                <GraduationCap className="w-6 h-6 text-primary" />
-              </div>
-              <p className="text-xl font-bold text-gray-900 dark:text-white">{completedLessons}</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400">دروس مكتملة</p>
-            </CardContent>
-          </Card>
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-4">
+            <div className="text-center">
+              <div className="text-lg font-bold">{totalAchievements}</div>
+              <div className="text-xs text-blue-100">الإنجازات</div>
+            </div>
+            <div className="text-center">
+              <div className="text-lg font-bold">{totalGoals}</div>
+              <div className="text-xs text-blue-100">الأهداف</div>
+            </div>
+            <div className="text-center">
+              <div className="text-lg font-bold">{completedLessons}</div>
+              <div className="text-xs text-blue-100">الدروس</div>
+            </div>
+          </div>
         </div>
 
-        {/* Account Settings */}
-        <Card className="border-0 shadow-md">
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <Settings className="w-5 h-5 ml-2" />
-              إعدادات الحساب
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {/* Theme Toggle */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3 space-x-reverse">
-                {theme === "light" ? (
-                  <Sun className="w-5 h-5 text-gray-600" />
-                ) : (
-                  <Moon className="w-5 h-5 text-gray-600" />
-                )}
-                <div>
-                  <p className="font-medium text-gray-900 dark:text-white">المظهر</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    {theme === "light" ? "المظهر الفاتح" : "المظهر الداكن"}
-                  </p>
+        {/* Settings */}
+        <div className="p-6 space-y-4">
+          <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">الإعدادات</h2>
+          
+          {/* Theme Toggle */}
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  {theme === 'dark' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+                  <div>
+                    <div className="font-medium">المظهر</div>
+                    <div className="text-sm text-gray-500">
+                      {theme === 'dark' ? 'المظهر الداكن' : 'المظهر الفاتح'}
+                    </div>
+                  </div>
                 </div>
+                <Switch
+                  checked={theme === 'dark'}
+                  onCheckedChange={toggleTheme}
+                />
               </div>
-              <Switch
-                checked={theme === "dark"}
-                onCheckedChange={toggleTheme}
-                className="peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input ml-[-10px] mr-[-10px]"
-              />
-            </div>
+            </CardContent>
+          </Card>
 
-            {/* Language Settings */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3 space-x-reverse">
-                <Globe className="w-5 h-5 text-gray-600" />
-                <div>
-                  <p className="font-medium text-gray-900 dark:text-white">اللغة</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">العربية</p>
-                </div>
-              </div>
-              <Button variant="outline" size="sm">تغيير</Button>
-            </div>
-
-            {/* Notifications */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3 space-x-reverse">
-                <Bell className="w-5 h-5 text-gray-600" />
-                <div>
-                  <p className="font-medium text-gray-900 dark:text-white">الإشعارات</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">تفعيل الإشعارات</p>
-                </div>
-              </div>
-              <Switch 
-                defaultChecked 
-                className="peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input ml-[-10px] mr-[-10px]"
-              />
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Security Settings */}
-        <Card className="border-0 shadow-md">
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <Shield className="w-5 h-5 ml-2" />
-              الأمان والخصوصية
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3 space-x-reverse">
-                <Lock className="w-5 h-5 text-gray-600" />
-                <div>
-                  <p className="font-medium text-gray-900 dark:text-white">الرقم السري</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    {user?.pin ? "تم تعيين الرقم السري" : "لم يتم تعيين رقم سري"}
-                  </p>
-                </div>
-              </div>
+          {/* Security Settings */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Shield className="h-5 w-5" />
+                الأمان والخصوصية
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
               <Dialog open={isPinDialogOpen} onOpenChange={setIsPinDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button variant="outline" size="sm">
-                    {user?.pin ? "تغيير" : "تعيين"}
-                  </Button>
+                  <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <div className="flex items-center gap-3">
+                      <Lock className="h-4 w-4" />
+                      <span className="text-sm">تغيير الرقم السري</span>
+                    </div>
+                    <span className="text-sm text-gray-500">
+                      {safeUser.pin ? '••••' : 'غير محدد'}
+                    </span>
+                  </div>
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
-                    <DialogTitle>تعيين الرقم السري</DialogTitle>
+                    <DialogTitle>تغيير الرقم السري</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-4">
                     <div>
-                      <Label htmlFor="pin">الرقم السري (4 أرقام)</Label>
+                      <Label htmlFor="newPin">الرقم السري الجديد</Label>
                       <Input
-                        id="pin"
+                        id="newPin"
                         type="password"
-                        maxLength={4}
-                        placeholder="0000"
                         value={newPin}
-                        onChange={(e) => setNewPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                        onChange={(e) => setNewPin(e.target.value)}
+                        placeholder="أدخل رقم سري من 4 أرقام"
+                        maxLength={6}
                       />
                     </div>
                     <Button 
-                      onClick={handleUpdatePin}
-                      className="w-full"
+                      onClick={handlePinUpdate}
                       disabled={updatePinMutation.isPending}
+                      className="w-full"
                     >
-                      {updatePinMutation.isPending ? "جاري الحفظ..." : "حفظ الرقم السري"}
+                      {updatePinMutation.isPending ? "جاري التحديث..." : "تحديث الرقم السري"}
                     </Button>
                   </div>
                 </DialogContent>
               </Dialog>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
 
-        {/* Edit Profile Dialog */}
-        <Dialog open={isEditingProfile} onOpenChange={setIsEditingProfile}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>تحرير الملف الشخصي</DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div>
-                <Label htmlFor="firstName">الاسم الأول</Label>
-                <Input
-                  id="firstName"
-                  placeholder="الاسم الأول"
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
-                />
-              </div>
-              <div>
-                <Label htmlFor="lastName">اسم العائلة</Label>
-                <Input
-                  id="lastName"
-                  placeholder="اسم العائلة"
-                  value={lastName}
-                  onChange={(e) => setLastName(e.target.value)}
-                />
-              </div>
-              <div className="flex space-x-2 space-x-reverse">
-                <Button 
-                  onClick={handleSaveProfile}
-                  className="flex-1"
-                  disabled={updateProfileMutation.isPending}
-                >
-                  {updateProfileMutation.isPending ? "جاري الحفظ..." : "حفظ التغييرات"}
-                </Button>
-                <Button 
-                  variant="outline" 
-                  onClick={() => setIsEditingProfile(false)}
-                  className="flex-1"
-                >
-                  إلغاء
-                </Button>
-              </div>
-            </div>
-          </DialogContent>
-        </Dialog>
-
-        {/* Logout */}
-        <Card className="border-red-200 dark:border-red-800">
-          <CardContent className="p-4">
-            <Button
-              variant="destructive"
-              onClick={handleLogout}
-              className="w-full"
-            >
-              <LogOut className="w-5 h-5 ml-2" />
-              تسجيل الخروج
-            </Button>
-          </CardContent>
-        </Card>
+          {/* Logout Button */}
+          <Card>
+            <CardContent className="p-4">
+              <Button
+                variant="destructive"
+                onClick={() => logoutMutation.mutate()}
+                disabled={logoutMutation.isPending}
+                className="w-full"
+              >
+                <LogOut className="h-4 w-4 mr-2" />
+                {logoutMutation.isPending ? "جاري تسجيل الخروج..." : "تسجيل الخروج"}
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </Layout>
   );
