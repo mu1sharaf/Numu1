@@ -69,7 +69,7 @@ export default function WalletType() {
             <Card className="bg-white dark:bg-slate-800 backdrop-blur-lg shadow-2xl border border-gray-100 dark:border-slate-700 hover:shadow-3xl transition-all duration-300 cursor-pointer group">
               <CardContent className="p-8">
                 <div className="text-center space-y-6">
-                  <div className="w-20 h-20 bg-yellow-100 dark:bg-yellow-900/30 rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform">
+                  <div className="w-20 h-20 dark:bg-yellow-900/30 rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform bg-[#f3f4f6]">
                     <Users className="w-10 h-10 text-yellow-600 dark:text-yellow-400" />
                   </div>
                   

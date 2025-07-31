@@ -1,26 +1,35 @@
-import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Languages } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-export default function LanguageToggle() {
-  const [isArabic, setIsArabic] = useState(true);
+interface LanguageToggleProps {
+  variant?: "default" | "header" | "mobile";
+  size?: "sm" | "md" | "lg";
+}
 
-  useEffect(() => {
-    // Set document direction and language
-    document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
-    document.documentElement.lang = isArabic ? 'ar' : 'en';
-  }, [isArabic]);
+export default function LanguageToggle({ variant = "default", size = "sm" }: LanguageToggleProps) {
+  const { language, toggleLanguage } = useLanguage();
 
-  const toggleLanguage = () => {
-    const newLang = !isArabic;
-    setIsArabic(newLang);
-    // Store preference in localStorage
-    localStorage.setItem('language', newLang ? 'ar' : 'en');
-    // Apply immediately
-    document.documentElement.dir = newLang ? 'rtl' : 'ltr';
-    document.documentElement.lang = newLang ? 'ar' : 'en';
-    // Force page refresh for complete language change
-    window.location.reload();
+  const getButtonClasses = () => {
+    switch (variant) {
+      case "header":
+        return "bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-slate-700 rounded-xl shadow-md transition-all duration-200 border border-white/20 dark:border-slate-600/30";
+      case "mobile":
+        return "bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 rounded-lg shadow-md transition-all duration-200";
+      default:
+        return "bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 rounded-lg shadow-sm transition-all duration-200";
+    }
+  };
+
+  const getSizeClasses = () => {
+    switch (size) {
+      case "lg":
+        return "p-3";
+      case "md":
+        return "p-2.5";
+      default:
+        return "p-2";
+    }
   };
 
   return (
@@ -28,37 +37,15 @@ export default function LanguageToggle() {
       variant="ghost"
       size="sm"
       onClick={toggleLanguage}
-      className="fixed top-4 right-4 z-50 bg-white/90 backdrop-blur-lg border-0 hover:bg-white transition-all duration-200 shadow-lg"
-      style={{ 
-        background: '#FFFFFF',
-        color: '#00B5A5'
-      }}
+      className={`${getButtonClasses()} ${getSizeClasses()}`}
+      title={language === "ar" ? "Switch to English" : "التبديل إلى العربية"}
     >
-      <Languages className="h-4 w-4 mr-2" style={{ color: '#00B5A5' }} />
-      <span className="text-sm font-medium">
-        {isArabic ? 'EN' : 'عربي'}
-      </span>
+      <div className="flex items-center gap-1.5">
+        <Languages className="h-4 w-4" />
+        <span className="text-xs font-semibold">
+          {language === "ar" ? "EN" : "ع"}
+        </span>
+      </div>
     </Button>
   );
-}
-
-// Export the language state hook for use in other components
-export function useLanguage() {
-  const [isArabic, setIsArabic] = useState(() => {
-    const saved = localStorage.getItem('language');
-    return saved === 'en' ? false : true;
-  });
-
-  useEffect(() => {
-    document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
-    document.documentElement.lang = isArabic ? 'ar' : 'en';
-  }, [isArabic]);
-
-  const toggleLanguage = () => {
-    const newLang = !isArabic;
-    setIsArabic(newLang);
-    localStorage.setItem('language', newLang ? 'ar' : 'en');
-  };
-
-  return { isArabic, toggleLanguage };
 }
