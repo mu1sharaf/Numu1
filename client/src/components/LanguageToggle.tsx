@@ -32,27 +32,5 @@ export default function LanguageToggle({ variant = "default", size = "sm" }: Lan
     }
   };
 
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={toggleLanguage}
-      className={`${getSizeClasses()} ${getButtonClasses()}`}
-      title={isArabic ? "Switch to English" : "التبديل إلى العربية"}
-    >
-      <div className="flex flex-col items-center justify-center">
-        {language === "ar" ? (
-          <>
-            <span className="text-xs font-bold leading-tight">EN</span>
-            {variant === "mobile" && <div className="w-3 h-0.5 bg-white/70 rounded-full mt-0.5"></div>}
-          </>
-        ) : (
-          <>
-            <span className="text-xs font-bold leading-tight">عر</span>
-            {variant === "mobile" && <div className="w-3 h-0.5 bg-white/70 rounded-full mt-0.5"></div>}
-          </>
-        )}
-      </div>
-    </Button>
-  );
+  return null;
 }
