@@ -111,17 +111,17 @@ export default function Home() {
                 />
               </div>
               <div>
-                <p className="text-sm opacity-90">مرحباً في نمو،</p>
+                <p className="text-sm opacity-90">{t("home.title")},</p>
                 <p className="font-bold text-lg">
                   {dashboardUser?.firstName && dashboardUser?.lastName 
                     ? `${dashboardUser.firstName} ${dashboardUser.lastName}` 
-                    : "العضو المميز"
+                    : t("common.demo")
                   }
                 </p>
               </div>
             </div>
-            <div className="flex items-center space-x-3 space-x-reverse">
-              <LanguageToggle variant="header" size="md" />
+            <div className="flex items-center space-x-2 space-x-reverse">
+              <LanguageToggle />
               <Button
                 variant="ghost"
                 size="icon"
@@ -139,10 +139,10 @@ export default function Home() {
               <div className="flex items-center justify-between mb-3">
                 <p className="text-sm opacity-90 flex items-center">
                   <Wallet className="w-4 h-4 ml-2" />
-                  {t("home.walletBalance")}
+                  {t("common.balance")}
                 </p>
                 <div className="text-xs bg-white/20 px-2 py-1 rounded-full">
-                  {t("home.adultWallet")}
+                  {t("walletType.adult")}
                 </div>
               </div>
               <p className="text-4xl font-bold mb-3" dir="ltr" style={{ textAlign: 'left' }}>
@@ -151,7 +151,7 @@ export default function Home() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
                   <div className="w-2 h-2 bg-[hsl(142,76%,46%)] rounded-full ml-2"></div>
-                  <span className="text-sm opacity-90">+{formatNumber(25)}٪ {t("home.growthThisMonth")}</span>
+                  <span className="text-sm opacity-90">+{formatNumber(25)}٪ {t("home.monthlyGrowth")}</span>
                 </div>
                 <TrendingUp className="w-5 h-5 text-[hsl(142,76%,46%)]" />
               </div>
@@ -195,8 +195,8 @@ export default function Home() {
           {/* Children's Wallets Section */}
           <div className="mt-6">
             <div className="text-center mb-4">
-              <h3 className="text-white text-lg font-semibold mb-2">محافظ الأطفال</h3>
-              <p className="text-white/80 text-sm">إدارة محفظة الأطفال المشتركة</p>
+              <h3 className="text-white text-lg font-semibold mb-2">{t("home.childrenWallets")}</h3>
+              <p className="text-white/80 text-sm">{t("home.parentalOversight")}</p>
             </div>
             
             <div className="grid grid-cols-2 gap-3 mb-4">
@@ -211,9 +211,9 @@ export default function Home() {
                     <Baby className="w-6 h-6 text-white" />
                   </div>
                   <div className="text-center">
-                    <div className="font-medium text-sm">محفظة سارة</div>
+                    <div className="font-medium text-sm">{t("home.childWallet")}</div>
                     <div className="text-xs opacity-80 flex items-center justify-center gap-1">
-                      150 <RiyalSymbol size="sm" />
+                      {formatCurrency(150)}
                     </div>
                   </div>
                 </div>
@@ -230,8 +230,8 @@ export default function Home() {
                     <Plus className="w-6 h-6 text-white" />
                   </div>
                   <div className="text-center">
-                    <div className="font-medium text-sm">إضافة طفل</div>
-                    <div className="text-xs opacity-80">محفظة جديدة</div>
+                    <div className="font-medium text-sm">{t("home.addChild")}</div>
+                    <div className="text-xs opacity-80">{t("home.newWallet")}</div>
                   </div>
                 </div>
               </Button>
@@ -245,7 +245,7 @@ export default function Home() {
             >
               <div className="flex items-center justify-center space-x-2 space-x-reverse">
                 <Shield className="w-5 h-5" />
-                <span className="font-medium text-sm">الرقابة الأبوية - مراقبة محافظ الأطفال</span>
+                <span className="font-medium text-sm">{t("home.parentalOversight")} - {t("home.viewReports")}</span>
               </div>
             </Button>
           </div>

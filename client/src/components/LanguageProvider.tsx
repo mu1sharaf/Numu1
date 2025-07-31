@@ -23,7 +23,7 @@ const translations = {
     "nav.calculator": "الحاسبة",
     
     // Home Page
-    "home.title": "مرحباً بك في نمو",
+    "home.title": "مرحباً في نمو",
     "home.balance": "الرصيد الحالي",
     "home.monthlyGrowth": "النمو الشهري",
     "home.quickActions": "الإجراءات السريعة",
