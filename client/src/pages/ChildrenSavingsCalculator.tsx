@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Calculator, Wallet, Star, Gift, Heart, Sparkles, Trophy, Coins } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
-import LanguageToggle from "@/components/LanguageToggle";
 
 
 export default function ChildrenSavingsCalculator() {
@@ -67,7 +66,6 @@ export default function ChildrenSavingsCalculator() {
       background: '#FFFFFF',
       position: 'relative'
     }}>
-      <LanguageToggle />
       {/* Header Card */}
       <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
         background: 'rgba(255, 255, 255, 0.95)',
