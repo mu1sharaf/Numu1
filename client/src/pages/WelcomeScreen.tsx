@@ -64,7 +64,7 @@ export default function WelcomeScreen() {
           <div className="absolute top-1/3 left-1/4 w-16 h-16 border border-[#D4AF37] rounded-full"></div>
         </div>
 
-        <div className="relative z-10 p-8 flex flex-col items-center justify-center min-h-screen text-center">
+        <div className="relative z-10 p-8 flex flex-col items-center justify-center min-h-screen text-center text-[#323b48]">
           {/* Logo */}
           <div className="mb-8 transform hover:scale-105 transition-transform duration-300">
             <div className="w-24 h-24 bg-white rounded-3xl shadow-xl flex items-center justify-center p-4 border-4 border-[#8B4513]/10">
@@ -165,8 +165,6 @@ export default function WelcomeScreen() {
           </div>
         </div>
       </div>
-
-
     </div>
   );
 }
