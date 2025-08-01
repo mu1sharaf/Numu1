@@ -145,55 +145,31 @@ export default function ChildrenProfile() {
       <ChildrenTopBar />
       
       <div className="p-3 space-y-4 max-w-md mx-auto">
-        {/* Digital Wallet Card */}
-        <div className="relative mx-auto" style={{
-          width: '320px', // 3.37 inch converted to pixels (approx. 320px)
-          height: '200px', // 2.125 inch converted to pixels (approx. 200px)
-          perspective: '1000px'
-        }}>
-          <div className="relative w-full h-full transition-transform duration-700 cursor-pointer group" style={{ transformStyle: 'preserve-3d' }}>
-            
-
-            {/* Back of Card */}
-            <div className="absolute inset-0 w-full h-full" style={{
-              backfaceVisibility: 'hidden',
-              background: 'linear-gradient(135deg, #14B8A6 0%, #0F766E 50%, #134E4A 100%)',
-              borderRadius: '8px',
-              boxShadow: '0 8px 25px rgba(0, 181, 165, 0.4)',
-              transform: 'rotateY(180deg)'
-            }}>
-              <div className="absolute inset-0 p-5 text-white flex flex-col justify-between">
-                {/* Magnetic Strip */}
-                <div className="bg-black h-10 w-full rounded-md mt-4"></div>
-
-                {/* Card Info */}
-                <div className="space-y-4">
-                  <div className="bg-white/10 p-3 rounded-lg backdrop-blur-sm">
-                    <div className="text-xs opacity-80 mb-2">رصيد البطاقة</div>
-                    <div className="text-2xl font-bold">{profileData.totalSavings} ر.س</div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div className="bg-white/10 p-2 rounded text-center">
-                      <div className="opacity-80">النقاط</div>
-                      <div className="font-bold text-sm">{profileData.totalPoints}</div>
-                    </div>
-                    <div className="bg-white/10 p-2 rounded text-center">
-                      <div className="opacity-80">المستوى</div>
-                      <div className="font-bold text-sm">{profileData.currentLevel}</div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Support Info */}
-                <div className="text-xs text-center opacity-70">
-                  <div>للدعم الفني: 8001234567</div>
-                  <div className="mt-1">العضوية رقم: 12345</div>
-                </div>
-              </div>
+        {/* Profile Stats */}
+        <Card className="p-4 border border-gray-200 rounded-xl">
+          <div className="text-center mb-4">
+            <div className="w-16 h-16 rounded-full mx-auto bg-teal-100 flex items-center justify-center text-2xl mb-2">
+              👦
+            </div>
+            <h2 className="text-xl font-bold text-gray-800">{CHILD_NAME}</h2>
+            <p className="text-sm text-gray-600">{profileData.age} سنة • المستوى {profileData.currentLevel}</p>
+          </div>
+          
+          <div className="grid grid-cols-3 gap-4 text-center">
+            <div>
+              <div className="text-lg font-bold text-teal-600">{profileData.totalPoints}</div>
+              <div className="text-xs text-gray-600">نقطة</div>
+            </div>
+            <div>
+              <div className="text-lg font-bold text-teal-600">{profileData.completedLessons}</div>
+              <div className="text-xs text-gray-600">درس مكتمل</div>
+            </div>
+            <div>
+              <div className="text-lg font-bold text-teal-600">{profileData.totalSavings}</div>
+              <div className="text-xs text-gray-600">ريال مدخر</div>
             </div>
           </div>
-        </div>
+        </Card>
 
         {/* Edit Button */}
         <div className="text-center mt-4">
@@ -233,32 +209,6 @@ export default function ChildrenProfile() {
             </div>
           </Card>
         )}
-
-        {/* Profile Stats */}
-        <Card className="p-4 border border-gray-200 rounded-xl">
-          <div className="text-center mb-4">
-            <div className="w-16 h-16 rounded-full mx-auto bg-teal-100 flex items-center justify-center text-2xl mb-2">
-              👦
-            </div>
-            <h2 className="text-xl font-bold text-gray-800">{CHILD_NAME}</h2>
-            <p className="text-sm text-gray-600">{profileData.age} سنة • المستوى {profileData.currentLevel}</p>
-          </div>
-          
-          <div className="grid grid-cols-3 gap-4 text-center">
-            <div>
-              <div className="text-lg font-bold text-teal-600">{profileData.totalPoints}</div>
-              <div className="text-xs text-gray-600">نقطة</div>
-            </div>
-            <div>
-              <div className="text-lg font-bold text-teal-600">{profileData.completedLessons}</div>
-              <div className="text-xs text-gray-600">درس مكتمل</div>
-            </div>
-            <div>
-              <div className="text-lg font-bold text-teal-600">{profileData.totalSavings}</div>
-              <div className="text-xs text-gray-600">ريال مدخر</div>
-            </div>
-          </div>
-        </Card>
 
         {/* Level Progress */}
         <Card className="border-0" style={{
