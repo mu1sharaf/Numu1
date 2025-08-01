@@ -1228,10 +1228,10 @@ export default function ChildrenLearn() {
     },
     {
       id: 'digital-police-game',
-      title: 'دروس الأمان الرقمي',
-      titleEn: 'Digital Security Lessons',
+      title: 'لعبة الشرطي الرقمي',
+      titleEn: 'Digital Police Game',
       description: 'احم نفسك من المحتالين والمخاطر الرقمية مع الشرطي الرقمي',
-      icon: Wallet,
+      icon: Shield,
       color: 'from-blue-400 to-indigo-600',
       totalLessons: 3,
       completedLessons: learningData.categoryProgress?.['digital-police-game']?.completed || 0,
