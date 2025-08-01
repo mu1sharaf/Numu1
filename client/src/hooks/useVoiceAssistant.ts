@@ -22,10 +22,26 @@ export const useVoiceAssistant = (options: VoiceAssistantOptions = {}) => {
     options.volume
   ]);
 
-  // Initialize support check on mount
+  // Initialize support check on mount and set up global speech tracking
   useEffect(() => {
-    setIsSupported('speechSynthesis' in window);
-  }, []);
+    const supported = 'speechSynthesis' in window;
+    setIsSupported(supported);
+    
+    if (supported) {
+      // Check speaking state periodically to catch external stops
+      const checkSpeakingState = () => {
+        const actuallySpaking = window.speechSynthesis.speaking;
+        if (!actuallySpaking && isSpeaking) {
+          console.debug('[VoiceAssistant] Speech stopped externally, updating state');
+          setIsSpeaking(false);
+          setIsLoading(false);
+        }
+      };
+      
+      const interval = setInterval(checkSpeakingState, 100);
+      return () => clearInterval(interval);
+    }
+  }, [isSpeaking]);
 
   // Check if speech synthesis is supported
   const checkSupport = useCallback(() => {
@@ -41,8 +57,21 @@ export const useVoiceAssistant = (options: VoiceAssistantOptions = {}) => {
   // Stop any current speech
   const stop = useCallback(() => {
     if (window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
+      try {
+        // Force stop any current speech
+        window.speechSynthesis.cancel();
+        
+        // Immediately update state
+        setIsSpeaking(false);
+        setIsLoading(false);
+        
+        console.debug('[VoiceAssistant] Speech stopped manually');
+      } catch (error) {
+        console.error('[VoiceAssistant] Error stopping speech:', error);
+        // Still update state even if cancel fails
+        setIsSpeaking(false);
+        setIsLoading(false);
+      }
     }
   }, []);
 
@@ -77,20 +106,34 @@ export const useVoiceAssistant = (options: VoiceAssistantOptions = {}) => {
 
       // Set up event handlers
       utterance.onstart = () => {
+        console.debug('[VoiceAssistant] Speech started');
         setIsSpeaking(true);
         setIsLoading(false);
       };
 
       utterance.onend = () => {
+        console.debug('[VoiceAssistant] Speech completed naturally');
         setIsSpeaking(false);
         setIsLoading(false);
         resolve();
       };
 
       utterance.onerror = (event) => {
+        console.error('[VoiceAssistant] Speech error:', event.error);
         setIsSpeaking(false);
         setIsLoading(false);
         reject(new Error(`Speech synthesis error: ${event.error}`));
+      };
+
+      // Also handle interruption/cancellation
+      utterance.onpause = () => {
+        console.debug('[VoiceAssistant] Speech paused');
+        setIsSpeaking(false);
+      };
+
+      utterance.onresume = () => {
+        console.debug('[VoiceAssistant] Speech resumed');
+        setIsSpeaking(true);
       };
 
       // Find Arabic voice if available
