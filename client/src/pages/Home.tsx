@@ -46,7 +46,7 @@ import CentralChatAssistant from "@/components/CentralChatAssistant";
 import RiyalSymbol from "@/components/RiyalSymbol";
 import LanguageToggle from "@/components/LanguageToggle";
 import GlobalComparisonWidget from "@/components/GlobalComparisonWidget";
-import WalletSeparationInfo from "@/components/WalletSeparationInfo";
+
 
 
 
@@ -623,8 +623,7 @@ export default function Home() {
           </Card>
         )}
 
-        {/* Wallet Separation Information */}
-        <WalletSeparationInfo />
+
         
       </div>
       </div>

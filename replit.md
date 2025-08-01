@@ -12,7 +12,7 @@ Preferred communication style: Simple, everyday language.
 - Updated children's dashboard API to properly fetch child-specific goals (`getSavingsGoalsByUser(userId, "child")`)
 - Enhanced children's savings endpoint to use actual child data instead of hardcoded values
 - Added dedicated children transactions endpoint for complete independence
-- Added WalletSeparationInfo component to visually demonstrate the independence
+
 - Each wallet type now has completely independent: goals, transactions, balance, and financial data
 - Parents can only monitor children's data through oversight interface, cannot directly modify child wallets
 
