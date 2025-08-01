@@ -979,7 +979,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error in AI calculator:", error);
       res.status(500).json({ 
         message: "حدث خطأ في عملية الحساب", 
-        error: error.message 
+        error: (error as Error).message 
       });
     }
   });

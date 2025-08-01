@@ -803,7 +803,7 @@ export class DatabaseStorage implements IStorage {
         titleAr: row.title_ar,
         description: row.description,
         descriptionAr: row.description_ar,
-        rewardAmount: parseFloat(row.reward_amount),
+        rewardAmount: row.reward_amount.toString(),
         requiredCount: row.required_count,
         currentCount: row.current_count,
         isCompleted: row.is_completed,
@@ -816,7 +816,6 @@ export class DatabaseStorage implements IStorage {
       })) as ParentalTask[];
     } catch (error) {
       console.error('Error in getParentalTasksByChild:', error);
-      console.error('Query was:', query);
       return [];
     }
   }
@@ -850,8 +849,8 @@ export class DatabaseStorage implements IStorage {
       .where(eq(parentalTasks.id, taskId));
 
     if (task) {
-      const newCurrentCount = task.currentCount + 1;
-      const isCompleted = newCurrentCount >= task.requiredCount;
+      const newCurrentCount = (task.currentCount || 0) + 1;
+      const isCompleted = newCurrentCount >= (task.requiredCount || 1);
       
       await db
         .update(parentalTasks)
