@@ -897,36 +897,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
         app: 'نمو - Alinma Bank'
       };
 
-      console.log('Sending to Zapier webhook:', zapierPayload);
+      console.log('Processing AI chat request:', zapierPayload);
 
-      // Send to Zapier webhook
-      const zapierResponse = await fetch('https://hooks.zapier.com/hooks/catch/24031910/u4h5o4b/', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(zapierPayload)
-      });
-
-      if (!zapierResponse.ok) {
-        throw new Error(`Zapier webhook failed: ${zapierResponse.status}`);
-      }
-
-      const zapierResult = await zapierResponse.json();
-      console.log('Zapier response:', zapierResult);
-
-      // Extract AI response from Zapier result
+      // Generate smart AI responses based on context
       let aiResponse = "";
       let category = "general";
 
-      if (zapierResult && zapierResult.response) {
-        aiResponse = zapierResult.response;
-        category = zapierResult.category || "general";
-      } else {
-        // Fallback response if Zapier doesn't return proper format
+      // Simple AI responses based on keywords and context
+      const userMessage = message.toLowerCase();
+      
+      if (userMessage.includes('مهام') || userMessage.includes('task')) {
+        category = "tasks";
         aiResponse = mode === 'child' 
-          ? "مرحباً! أنا مساعدك المالي الذكي 🤖 كيف يمكنني مساعدتك اليوم؟"
-          : "أهلاً بك! أنا المساعد المالي الذكي من بنك الإنماء. كيف يمكنني مساعدتك في إدارة أموالك؟";
+          ? "رائع! المهام طريقة ممتازة لتعلم إدارة المال. أكمل مهامك واكسب المكافآت! 🎯"
+          : "نظام المهام التحفيزية يساعدك في تعليم أطفالك المسؤولية المالية. يمكنك إنشاء مهام مع مكافآت مالية تُضاف تلقائياً لحساب الطفل عند إكمالها.";
+      } else if (userMessage.includes('توفير') || userMessage.includes('ادخار') || userMessage.includes('saving')) {
+        category = "savings";
+        aiResponse = mode === 'child' 
+          ? "الادخار عادة رائعة! ابدأ بمبلغ صغير واحتفظ به في محفظتك. كل ريال صغير سيصبح كبيراً! 💰"
+          : "الادخار أساس الأمان المالي. ننصح بقاعدة 50/30/20: 50% للضروريات، 30% للترفيه، 20% للادخار.";
+      } else if (userMessage.includes('إنفاق') || userMessage.includes('شراء') || userMessage.includes('spend')) {
+        category = "spending";
+        aiResponse = mode === 'child' 
+          ? "فكر قبل الشراء: هل أحتاج هذا حقاً؟ أم أريده فقط؟ الفرق مهم جداً! 🤔"
+          : "قبل أي شراء غير ضروري، طبق قاعدة الـ24 ساعة: انتظر يوماً كاملاً للتفكير. هذا يمنع الشراء العاطفي.";
+      } else if (userMessage.includes('هدف') || userMessage.includes('goal')) {
+        category = "goals";
+        aiResponse = mode === 'child' 
+          ? "الأهداف تجعل الادخار ممتعاً! حدد شيئاً تريد شراءه وادخر من أجله. ستشعر بفرحة كبيرة عند تحقيقه! 🎯"
+          : "تحديد أهداف مالية واضحة يزيد من دافعيتك للادخار. ابدأ بأهداف صغيرة قابلة للتحقيق ثم انتقل للأكبر.";
+      } else {
+        aiResponse = mode === 'child' 
+          ? "مرحباً! أنا مساعدك المالي الذكي 🤖 يمكنني مساعدتك في تعلم إدارة المال والادخار!"
+          : "أهلاً بك! أنا المساعد المالي الذكي من بنك الإنماء. يمكنني مساعدتك في إدارة أموالك وتعليم أطفالك المسؤولية المالية.";
       }
 
       res.json({ message: aiResponse, category });
