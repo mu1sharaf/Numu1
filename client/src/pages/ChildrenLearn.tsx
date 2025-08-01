@@ -292,7 +292,7 @@ export default function ChildrenLearn() {
           category: 'investment-lessons',
           type: 'video',
           content: {
-            videoUrl: "https://youtu.be/j0_P6q92NCg?si=g5RzkO6Zu-9XVOUn",
+            videoUrl: "https://youtu.be/j0_P6q92NCg?si=7cQ8L6dnoz7bm7Zb",
             sections: [
               "ما هو الاستثمار؟",
               "كيف تعمل الأسهم؟",
@@ -314,7 +314,7 @@ export default function ChildrenLearn() {
           category: 'investment-lessons',
           type: 'video',
           content: {
-            videoUrl: "https://youtu.be/BrMPLJbd90Y?si=-xZKqeb6X5Sj0oDP",
+            videoUrl: "https://youtu.be/BrMPLJbd90Y?si=lUCppLULmShZ0EWB",
             sections: [
               "قصة نجاح حقيقية",
               "البداية المبكرة في الاستثمار",
@@ -389,7 +389,7 @@ export default function ChildrenLearn() {
           category: 'investment-lessons',
           type: 'video',
           content: {
-            videoUrl: "https://youtu.be/gTypkFMzQlQ?si=Xa_EsiktCWFyVICG",
+            videoUrl: "https://youtu.be/gTypkFMzQlQ?si=MkyDJnCEkozwIWk2",
             sections: [
               "مقدمة في الاستثمار",
               "الأساسيات المهمة",
