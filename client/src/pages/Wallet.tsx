@@ -73,16 +73,23 @@ export default function Wallet() {
 
   const topUpMutation = useMutation({
     mutationFn: async (amount: string) => {
-      const response = await apiRequest("POST", "/api/transactions", {
-        amount,
-        type: "income",
-        walletType: "adult",
-        description: "Top up",
-        descriptionAr: "شحن الرصيد",
-        merchant: "SmartFi",
-        merchantAr: "سمارت فاي",
-      });
-      return response;
+      console.log('Attempting top-up with amount:', amount);
+      try {
+        const response = await apiRequest("POST", "/api/transactions", {
+          amount,
+          type: "income",
+          walletType: "adult",
+          description: "Top up",
+          descriptionAr: "شحن الرصيد",
+          merchant: "SmartFi",
+          merchantAr: "سمارت فاي",
+        });
+        console.log('Top-up response:', response);
+        return response;
+      } catch (error) {
+        console.error('Top-up API error:', error);
+        throw error;
+      }
     },
     onSuccess: (data) => {
       toast({
