@@ -295,9 +295,7 @@ export default function ChildrenGoals() {
                       </div>
                       <Progress 
                         value={Math.min(progress, 100)} 
-                        className={`h-3 rounded-full ${
-                          isCompleted ? "bg-green-200" : "bg-purple-200"
-                        }`}
+                        className="relative w-full overflow-hidden h-3 rounded-full bg-[#ffffff]"
                       />
                     </div>
 
