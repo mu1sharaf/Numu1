@@ -137,7 +137,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
         style={{ 
           boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.1)'
         }}>
-        <div className="grid grid-cols-5 gap-1 p-2">
+        <div className="grid grid-cols-5 gap-1 p-2 pl-[24px] pr-[24px] pt-[8px] pb-[8px]">
           {childTabItems.map((item) => {
             const isActive = location === item.path;
             return (
