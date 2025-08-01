@@ -15,7 +15,10 @@ import {
   RotateCcw,
   Heart,
   Sparkles,
-  Gift
+  Gift,
+  TrendingUp,
+  TrendingDown,
+  Minus
 } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
 
@@ -35,6 +38,16 @@ export default function ChildrenGames() {
   const [savingsGoal, setSavingsGoal] = useState(100);
   const [currentSavings, setCurrentSavings] = useState(0);
   const [savingsChoices, setSavingsChoices] = useState<Array<{text: string, amount: number}>>([]);
+  
+  // Investment Game State
+  const [gamePhase, setGamePhase] = useState<'intro' | 'learning' | 'investing' | 'results'>('intro');
+  const [playerMoney, setPlayerMoney] = useState(100);
+  const [portfolio, setPortfolio] = useState<Array<{id: string, name: string, shares: number, buyPrice: number, currentPrice: number, icon: string}>>([]);
+  const [availableStocks, setAvailableStocks] = useState<Array<{id: string, name: string, price: number, trend: 'up' | 'down' | 'stable', icon: string, risk: 'low' | 'medium' | 'high', description: string}>>([]);
+  const [gameRound, setGameRound] = useState(1);
+  const [maxRounds] = useState(5);
+  const [investmentTip, setInvestmentTip] = useState<string>('');
+  const [showTip, setShowTip] = useState(false);
 
   const games = [
     {
@@ -45,6 +58,15 @@ export default function ChildrenGames() {
       color: 'bg-yellow-500',
       difficulty: 'سهل',
       pointsReward: 50
+    },
+    {
+      id: 'investment-game',
+      title: 'لعبة الاستثمار',
+      description: 'تعلم الاستثمار من خلال لعبة ممتعة وآمنة!',
+      icon: '📈',
+      color: 'bg-emerald-500',
+      difficulty: 'متوسط',
+      pointsReward: 120
     },
     {
       id: 'savings-challenge',
@@ -113,6 +135,8 @@ export default function ChildrenGames() {
     
     if (gameId === 'savings-challenge') {
       generateSavingsScenario();
+    } else if (gameId === 'investment-game') {
+      initializeInvestmentGame();
     }
   };
 
@@ -134,6 +158,15 @@ export default function ChildrenGames() {
     setCurrentSavings(0);
     setTimeLeft(30);
     setIsPlaying(false);
+    
+    // Reset investment game state
+    setGamePhase('intro');
+    setPlayerMoney(100);
+    setPortfolio([]);
+    setAvailableStocks([]);
+    setGameRound(1);
+    setInvestmentTip('');
+    setShowTip(false);
   };
 
   const catchCoin = (coinId: number) => {
@@ -173,6 +206,184 @@ export default function ChildrenGames() {
     setTimeout(() => {
       generateSavingsScenario();
     }, 2000);
+  };
+
+  // Investment Game Functions
+  const initializeInvestmentGame = () => {
+    setGamePhase('intro');
+    setPlayerMoney(100);
+    setPortfolio([]);
+    setGameRound(1);
+    setGameScore(0);
+    
+    // Initialize child-friendly stocks
+    const stocks = [
+      {
+        id: 'sweets',
+        name: 'شركة الحلويات السعيدة',
+        price: 10,
+        trend: 'up' as const,
+        icon: '🍭',
+        risk: 'low' as const,
+        description: 'شركة تصنع الحلوى اللذيذة للأطفال'
+      },
+      {
+        id: 'toys',
+        name: 'مصنع الألعاب الممتعة',
+        price: 15,
+        trend: 'stable' as const,
+        icon: '🧸',
+        risk: 'low' as const,
+        description: 'شركة تصنع ألعاب آمنة ومسلية'
+      },
+      {
+        id: 'books',
+        name: 'دار الكتب التعليمية',
+        price: 8,
+        trend: 'up' as const,
+        icon: '📚',
+        risk: 'low' as const,
+        description: 'تنشر كتب تعليمية مفيدة'
+      },
+      {
+        id: 'games',
+        name: 'استوديو الألعاب الرقمية',
+        price: 20,
+        trend: 'down' as const,
+        icon: '🎮',
+        risk: 'medium' as const,
+        description: 'يطور ألعاب فيديو تعليمية'
+      },
+      {
+        id: 'sports',
+        name: 'أكاديمية الرياضة',
+        price: 12,
+        trend: 'stable' as const,
+        icon: '⚽',
+        risk: 'low' as const,
+        description: 'تدريب الأطفال على الرياضة'
+      }
+    ];
+    
+    setAvailableStocks(stocks);
+  };
+
+  const nextRound = () => {
+    if (gameRound < maxRounds) {
+      setGameRound(prev => prev + 1);
+      // Simulate market changes
+      updateStockPrices();
+      showRandomTip();
+    } else {
+      endInvestmentGame();
+    }
+  };
+
+  const updateStockPrices = () => {
+    setAvailableStocks(prev => prev.map(stock => {
+      const change = Math.random() * 0.3 - 0.15; // -15% to +15%
+      const newPrice = Math.max(5, Math.round(stock.price * (1 + change)));
+      
+      let newTrend: 'up' | 'down' | 'stable' = 'stable';
+      if (change > 0.05) newTrend = 'up';
+      else if (change < -0.05) newTrend = 'down';
+      
+      return { ...stock, price: newPrice, trend: newTrend };
+    }));
+
+    // Update portfolio current prices
+    setPortfolio(prev => prev.map(holding => {
+      const stock = availableStocks.find(s => s.id === holding.id);
+      return stock ? { ...holding, currentPrice: stock.price } : holding;
+    }));
+  };
+
+  const buyStock = (stockId: string, shares: number) => {
+    const stock = availableStocks.find(s => s.id === stockId);
+    if (!stock || shares <= 0) return;
+    
+    const totalCost = stock.price * shares;
+    if (totalCost > playerMoney) {
+      setInvestmentTip('لا يكفي المال لشراء هذا العدد من الأسهم!');
+      setShowTip(true);
+      return;
+    }
+    
+    setPlayerMoney(prev => prev - totalCost);
+    
+    const existingHolding = portfolio.find(p => p.id === stockId);
+    if (existingHolding) {
+      setPortfolio(prev => prev.map(p => 
+        p.id === stockId 
+          ? { ...p, shares: p.shares + shares, buyPrice: ((p.buyPrice * p.shares) + (stock.price * shares)) / (p.shares + shares) }
+          : p
+      ));
+    } else {
+      setPortfolio(prev => [...prev, {
+        id: stockId,
+        name: stock.name,
+        shares,
+        buyPrice: stock.price,
+        currentPrice: stock.price,
+        icon: stock.icon
+      }]);
+    }
+    
+    setGameScore(prev => prev + shares * 5); // Reward for investing
+  };
+
+  const sellStock = (stockId: string, shares: number) => {
+    const holding = portfolio.find(p => p.id === stockId);
+    if (!holding || shares <= 0 || shares > holding.shares) return;
+    
+    const stock = availableStocks.find(s => s.id === stockId);
+    if (!stock) return;
+    
+    const totalValue = stock.price * shares;
+    setPlayerMoney(prev => prev + totalValue);
+    
+    if (shares === holding.shares) {
+      setPortfolio(prev => prev.filter(p => p.id !== stockId));
+    } else {
+      setPortfolio(prev => prev.map(p => 
+        p.id === stockId 
+          ? { ...p, shares: p.shares - shares }
+          : p
+      ));
+    }
+    
+    const profit = (stock.price - holding.buyPrice) * shares;
+    if (profit > 0) {
+      setGameScore(prev => prev + Math.round(profit));
+    }
+  };
+
+  const endInvestmentGame = () => {
+    setGamePhase('results');
+    setIsPlaying(false);
+    
+    const totalValue = playerMoney + portfolio.reduce((sum, holding) => {
+      const stock = availableStocks.find(s => s.id === holding.id);
+      return sum + (stock ? stock.price * holding.shares : 0);
+    }, 0);
+    
+    const finalScore = Math.round(totalValue + gameScore);
+    setGameScore(finalScore);
+  };
+
+  const showRandomTip = () => {
+    const tips = [
+      'الاستثمار طويل المدى أكثر أماناً من المضاربة السريعة!',
+      'لا تضع كل أموالك في شركة واحدة، وزع استثماراتك!',
+      'الشركات المستقرة أقل مخاطرة من الشركات الجديدة!',
+      'راقب أداء استثماراتك بانتظام ولكن لا تتسرع في البيع!',
+      'تعلم عن الشركة قبل الاستثمار فيها!'
+    ];
+    
+    setInvestmentTip(tips[Math.floor(Math.random() * tips.length)]);
+    setShowTip(true);
+    
+    setTimeout(() => setShowTip(false), 4000);
   };
 
   return (
@@ -343,6 +554,273 @@ export default function ChildrenGames() {
                 </div>
               </CardContent>
             </Card>
+          )}
+
+          {/* Investment Game */}
+          {selectedGame === 'investment-game' && (
+            <div className="space-y-4">
+              {/* Game Phase: Intro */}
+              {gamePhase === 'intro' && (
+                <Card className="border-4 border-emerald-400 bg-gradient-to-r from-emerald-50 to-green-50 dark:from-emerald-900/20 dark:to-green-900/20">
+                  <CardContent className="p-6 text-center">
+                    <div className="text-4xl mb-4">📈</div>
+                    <h3 className="text-xl font-bold text-emerald-700 dark:text-emerald-300 mb-3">
+                      مرحباً بك في لعبة الاستثمار!
+                    </h3>
+                    <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300 mb-4">
+                      <p>🎯 ستبدأ بـ100 ريال لتتعلم الاستثمار</p>
+                      <p>🏢 اختر الشركات التي تريد الاستثمار فيها</p>
+                      <p>📊 راقب أسعار الأسهم واتخذ قرارات ذكية</p>
+                      <p>💰 الهدف هو زيادة أموالك بنهاية اللعبة</p>
+                    </div>
+                    <Button 
+                      onClick={() => setGamePhase('investing')}
+                      className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-2"
+                    >
+                      ابدأ الاستثمار! 🚀
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Game Phase: Investing */}
+              {gamePhase === 'investing' && (
+                <>
+                  {/* Player Stats */}
+                  <Card>
+                    <CardContent className="p-4">
+                      <div className="grid grid-cols-3 gap-4 text-center">
+                        <div>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">أموالك</p>
+                          <div className="flex items-center justify-center gap-1 font-bold text-green-600">
+                            {playerMoney} <RiyalSymbol size="sm" />
+                          </div>
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">الجولة</p>
+                          <p className="font-bold text-blue-600">{gameRound}/{maxRounds}</p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">النقاط</p>
+                          <p className="font-bold text-purple-600">{gameScore}</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Investment Tip */}
+                  {showTip && (
+                    <Card className="border-2 border-yellow-400 bg-yellow-50 dark:bg-yellow-900/20">
+                      <CardContent className="p-3">
+                        <div className="flex items-center gap-2">
+                          <div className="text-xl">💡</div>
+                          <p className="text-sm font-medium text-yellow-800 dark:text-yellow-200">
+                            {investmentTip}
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+
+                  {/* Available Stocks */}
+                  <Card>
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-base flex items-center gap-2">
+                        <div className="text-lg">🏪</div>
+                        الشركات المتاحة للاستثمار
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-3">
+                      <div className="grid gap-3">
+                        {availableStocks.map((stock) => (
+                          <div
+                            key={stock.id}
+                            className="border-2 rounded-lg p-3 hover:border-emerald-300 transition-colors"
+                          >
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center gap-2">
+                                <div className="text-2xl">{stock.icon}</div>
+                                <div>
+                                  <h4 className="font-semibold text-sm">{stock.name}</h4>
+                                  <p className="text-xs text-gray-600 dark:text-gray-400">
+                                    {stock.description}
+                                  </p>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="flex items-center gap-1 font-bold">
+                                  {stock.price} <RiyalSymbol size="sm" />
+                                  {stock.trend === 'up' && <span className="text-green-500">↗️</span>}
+                                  {stock.trend === 'down' && <span className="text-red-500">↘️</span>}
+                                  {stock.trend === 'stable' && <span className="text-gray-500">➡️</span>}
+                                </div>
+                                <Badge 
+                                  variant={stock.risk === 'low' ? 'default' : stock.risk === 'medium' ? 'secondary' : 'destructive'}
+                                  className="text-xs"
+                                >
+                                  {stock.risk === 'low' ? 'مخاطرة قليلة' : stock.risk === 'medium' ? 'مخاطرة متوسطة' : 'مخاطرة عالية'}
+                                </Badge>
+                              </div>
+                            </div>
+                            <div className="flex gap-2">
+                              <Button 
+                                size="sm" 
+                                onClick={() => buyStock(stock.id, 1)}
+                                disabled={playerMoney < stock.price}
+                                className="bg-green-500 hover:bg-green-600 text-xs"
+                              >
+                                اشتري سهم واحد
+                              </Button>
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                onClick={() => buyStock(stock.id, Math.floor(playerMoney / stock.price / 2))}
+                                disabled={playerMoney < stock.price * 2}
+                                className="text-xs"
+                              >
+                                اشتري عدة أسهم
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Portfolio */}
+                  {portfolio.length > 0 && (
+                    <Card>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-base flex items-center gap-2">
+                          <div className="text-lg">💼</div>
+                          محفظة استثماراتك
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-3">
+                        <div className="grid gap-3">
+                          {portfolio.map((holding) => {
+                            const stock = availableStocks.find(s => s.id === holding.id);
+                            const profit = stock ? (stock.price - holding.buyPrice) * holding.shares : 0;
+                            const profitPercent = holding.buyPrice ? ((stock?.price || 0) - holding.buyPrice) / holding.buyPrice * 100 : 0;
+                            
+                            return (
+                              <div
+                                key={holding.id}
+                                className="border-2 rounded-lg p-3 bg-gray-50 dark:bg-gray-800"
+                              >
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center gap-2">
+                                    <div className="text-lg">{holding.icon}</div>
+                                    <div>
+                                      <h4 className="font-semibold text-sm">{holding.name}</h4>
+                                      <p className="text-xs text-gray-600 dark:text-gray-400">
+                                        {holding.shares} سهم • اشتريت بـ{holding.buyPrice} ريال
+                                      </p>
+                                    </div>
+                                  </div>
+                                  <div className="text-right">
+                                    <div className="flex items-center gap-1 font-bold">
+                                      {stock?.price || 0} <RiyalSymbol size="sm" />
+                                    </div>
+                                    <div className={`text-xs font-medium ${profit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                                      {profit >= 0 ? '+' : ''}{profit.toFixed(1)} ({profitPercent.toFixed(1)}%)
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="flex gap-2">
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline"
+                                    onClick={() => sellStock(holding.id, 1)}
+                                    disabled={holding.shares < 1}
+                                    className="bg-red-50 hover:bg-red-100 text-red-600 border-red-200 text-xs"
+                                  >
+                                    بيع سهم واحد
+                                  </Button>
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline"
+                                    onClick={() => sellStock(holding.id, holding.shares)}
+                                    className="bg-red-50 hover:bg-red-100 text-red-600 border-red-200 text-xs"
+                                  >
+                                    بيع كل الأسهم
+                                  </Button>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+
+                  {/* Next Round Button */}
+                  <Card>
+                    <CardContent className="p-4 text-center">
+                      <Button 
+                        onClick={nextRound}
+                        className="bg-blue-500 hover:bg-blue-600 text-white px-6"
+                      >
+                        {gameRound < maxRounds ? `الجولة التالية (${gameRound + 1}/${maxRounds})` : 'إنهاء اللعبة'}
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </>
+              )}
+
+              {/* Game Phase: Results */}
+              {gamePhase === 'results' && (
+                <Card className="border-4 border-yellow-400 bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20">
+                  <CardContent className="p-6 text-center">
+                    <Trophy className="h-16 w-16 mx-auto mb-4 text-yellow-500" />
+                    <h3 className="text-xl font-bold text-yellow-700 dark:text-yellow-300 mb-3">
+                      انتهت اللعبة! 🎉
+                    </h3>
+                    
+                    <div className="space-y-3 mb-6">
+                      <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div className="bg-white dark:bg-gray-800 p-3 rounded-lg">
+                          <p className="text-gray-600 dark:text-gray-400">أموالك النقدية</p>
+                          <div className="flex items-center justify-center gap-1 font-bold text-green-600">
+                            {playerMoney} <RiyalSymbol size="sm" />
+                          </div>
+                        </div>
+                        <div className="bg-white dark:bg-gray-800 p-3 rounded-lg">
+                          <p className="text-gray-600 dark:text-gray-400">قيمة الاستثمارات</p>
+                          <div className="flex items-center justify-center gap-1 font-bold text-blue-600">
+                            {portfolio.reduce((sum, holding) => {
+                              const stock = availableStocks.find(s => s.id === holding.id);
+                              return sum + (stock ? stock.price * holding.shares : 0);
+                            }, 0)} <RiyalSymbol size="sm" />
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-emerald-100 dark:bg-emerald-900/30 p-4 rounded-lg">
+                        <p className="text-emerald-800 dark:text-emerald-200 font-bold text-lg">
+                          إجمالي النقاط: {gameScore} نقطة! 🌟
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2 justify-center">
+                      <Button 
+                        onClick={() => initializeInvestmentGame()}
+                        className="bg-green-500 hover:bg-green-600"
+                      >
+                        العب مرة أخرى
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        onClick={resetGame}
+                      >
+                        اختر لعبة أخرى
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
           )}
 
           {/* Game Complete Modal */}
