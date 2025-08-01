@@ -171,18 +171,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/transactions', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      console.log('Creating transaction for user:', userId, 'with data:', req.body);
+      
       const validatedData = insertTransactionSchema.parse({
         ...req.body,
         userId,
       });
 
       const transaction = await storage.createTransaction(validatedData);
+      console.log('Transaction created:', transaction);
       
       // Update user balance based on transaction type and wallet
       const user = await storage.getUser(userId);
       if (user) {
         const walletType = transaction.walletType || "adult";
         const currentBalance = walletType === "child" ? user.childBalance : user.balance;
+        
+        console.log(`Current ${walletType} balance:`, currentBalance);
+        console.log('Transaction type:', transaction.type, 'Amount:', transaction.amount);
         
         let newBalance: string;
         if (transaction.type === 'expense') {
@@ -193,19 +199,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
           newBalance = currentBalance || "0"; // For transfer type, no balance change
         }
         
+        console.log('New balance calculated:', newBalance);
+        
         if (transaction.type === 'expense' || transaction.type === 'income') {
+          let updatedUser;
           if (walletType === "child") {
-            await storage.updateUserChildBalance(userId, newBalance);
+            updatedUser = await storage.updateUserChildBalance(userId, newBalance);
           } else {
-            await storage.updateUserBalance(userId, newBalance);
+            updatedUser = await storage.updateUserBalance(userId, newBalance);
           }
+          console.log('Balance updated successfully:', updatedUser?.balance || updatedUser?.childBalance);
         }
+      } else {
+        console.error('User not found:', userId);
       }
 
       res.json(transaction);
     } catch (error) {
       console.error("Error creating transaction:", error);
-      res.status(500).json({ message: "Failed to create transaction" });
+      res.status(500).json({ 
+        message: "Failed to create transaction", 
+        error: error instanceof Error ? error.message : "Unknown error" 
+      });
     }
   });
 

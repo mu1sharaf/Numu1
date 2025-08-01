@@ -73,28 +73,34 @@ export default function Wallet() {
 
   const topUpMutation = useMutation({
     mutationFn: async (amount: string) => {
-      await apiRequest("POST", "/api/transactions", {
+      const response = await apiRequest("POST", "/api/transactions", {
         amount,
         type: "income",
+        walletType: "adult",
         description: "Top up",
         descriptionAr: "شحن الرصيد",
         merchant: "SmartFi",
         merchantAr: "سمارت فاي",
       });
+      return response;
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       toast({
         title: "تم شحن الرصيد",
         description: "تم إضافة المبلغ إلى محفظتك بنجاح",
       });
       setIsTopUpOpen(false);
       setTopUpAmount("");
+      // Force refresh balance after successful top-up
       refreshBalance();
     },
     onError: (error) => {
+      console.error("Top-up error:", error);
+      // Reset optimistic update on error
+      refreshBalance();
       toast({
         title: "خطأ في الشحن",
-        description: "حدث خطأ أثناء شحن الرصيد",
+        description: "حدث خطأ أثناء شحن الرصيد. يرجى المحاولة مرة أخرى.",
         variant: "destructive",
       });
     },
