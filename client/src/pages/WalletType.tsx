@@ -5,6 +5,8 @@ import { useLocation } from "wouter";
 import Layout from "@/components/Layout";
 import { useLanguage } from "@/components/LanguageProvider";
 import LanguageToggle from "@/components/LanguageToggle";
+import VoiceAssistantButton from "@/components/VoiceAssistantButton";
+import { voiceExplanations } from "@/data/voiceExplanations";
 import childrenWalletIcon from "@assets/ChatGPT Image 1 أغسطس 2025، 03_54_16 م_1754052938119.png";
 
 export default function WalletType() {
@@ -93,17 +95,35 @@ export default function WalletType() {
                   </div>
 
                   <div className="space-y-3 text-sm">
-                    <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                      <Shield className="w-4 h-4" />
-                      <span>{t("walletType.childFeature1")}</span>
+                    <div className="flex items-center justify-between text-gray-700 dark:text-gray-300">
+                      <div className="flex items-center gap-3">
+                        <Shield className="w-4 h-4" />
+                        <span>{t("walletType.childFeature1")}</span>
+                      </div>
+                      <VoiceAssistantButton 
+                        text={voiceExplanations.saving.simple}
+                        size="sm"
+                      />
                     </div>
-                    <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                      <Settings className="w-4 h-4" />
-                      <span>{t("walletType.childFeature2")}</span>
+                    <div className="flex items-center justify-between text-gray-700 dark:text-gray-300">
+                      <div className="flex items-center gap-3">
+                        <Settings className="w-4 h-4" />
+                        <span>{t("walletType.childFeature2")}</span>
+                      </div>
+                      <VoiceAssistantButton 
+                        text={voiceExplanations.financial_planning.simple}
+                        size="sm"
+                      />
                     </div>
-                    <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                      <Users className="w-4 h-4" />
-                      <span>{t("walletType.childFeature3")}</span>
+                    <div className="flex items-center justify-between text-gray-700 dark:text-gray-300">
+                      <div className="flex items-center gap-3">
+                        <Users className="w-4 h-4" />
+                        <span>{t("walletType.childFeature3")}</span>
+                      </div>
+                      <VoiceAssistantButton 
+                        text={voiceExplanations.budget.simple}
+                        size="sm"
+                      />
                     </div>
                   </div>
 

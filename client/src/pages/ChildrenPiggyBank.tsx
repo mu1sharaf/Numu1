@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import VoiceAssistantButton from "@/components/VoiceAssistantButton";
+import { voiceExplanations } from "@/data/voiceExplanations";
 import { 
   Wallet, 
   Coins, 
@@ -169,7 +171,13 @@ export default function ChildrenPiggyBank() {
       }}>
         <CardContent className="p-3">
           <div className="text-center">
-            <CircleDollarSign className="h-12 w-12 mx-auto mb-2" style={{ color: '#00B5A5' }} />
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <CircleDollarSign className="h-12 w-12" style={{ color: '#00B5A5' }} />
+              <VoiceAssistantButton 
+                text={voiceExplanations.saving.detailed}
+                size="md"
+              />
+            </div>
             <h1 className="text-lg font-bold mb-1">حصالتي الذكية</h1>
             <p className="text-sm opacity-90 flex items-center justify-center gap-1">كل <RiyalSymbol size="sm" /> مهم!</p>
           </div>

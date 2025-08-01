@@ -7,6 +7,8 @@ import { Progress } from "@/components/ui/progress";
 import ChildrenLayout from "@/components/ChildrenLayout";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useBalance } from "@/hooks/useBalance";
+import VoiceAssistantButton from "@/components/VoiceAssistantButton";
+import { voiceExplanations, getTipOfTheDay } from "@/data/voiceExplanations";
 import { 
   Send, 
   Plus,
@@ -166,13 +168,45 @@ export default function ChildrenMode() {
         }}>
           <CardContent className="p-3">
             <div className="text-center">
-              <Coins className="h-6 w-6 mx-auto mb-2" />
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <Coins className="h-6 w-6" />
+                <VoiceAssistantButton 
+                  text={voiceExplanations.saving.detailed}
+                  size="sm"
+                />
+              </div>
               <div className="text-xl font-bold mb-1 flex items-center justify-center gap-2">
                 <RiyalSymbol size="lg" color="dark" />
                 {childData.balance.toFixed(2)}
               </div>
               <p className="text-sm opacity-90">رصيدي الحالي</p>
             </div>
+          </CardContent>
+        </Card>
+
+        {/* Daily Tip Card */}
+        <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+          background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+          border: '1px solid rgba(59, 130, 246, 0.2)',
+          fontFamily: 'Tajawal, sans-serif',
+          color: '#1B263B',
+          backdropFilter: 'blur(16px)'
+        }}>
+          <CardContent className="p-3">
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <Star className="h-5 w-5 text-yellow-500" />
+                <h3 className="font-bold text-sm">نصيحة اليوم</h3>
+              </div>
+              <VoiceAssistantButton 
+                text={getTipOfTheDay()}
+                size="sm"
+              />
+            </div>
+            <p className="text-sm opacity-90 leading-relaxed">
+              {getTipOfTheDay()}
+            </p>
           </CardContent>
         </Card>
 
@@ -192,6 +226,10 @@ export default function ChildrenMode() {
               <div className="flex items-center gap-2">
                 <Gamepad2 className="h-4 w-4 text-purple-500" />
                 تقدمي هذا الأسبوع
+                <VoiceAssistantButton 
+                  text={voiceExplanations.budget.detailed}
+                  size="sm"
+                />
               </div>
               <div className="flex items-center">
                 {expandedSections.weeklyProgress ? 
@@ -205,11 +243,23 @@ export default function ChildrenMode() {
             <CardContent className="space-y-2 pt-0">
               <div className="grid grid-cols-2 gap-2">
                 <div className="text-center p-2 bg-red-50 dark:bg-red-900/20 rounded-lg">
-                  <div className="text-base font-bold text-red-600">{weeklyProgress.spent}</div>
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="text-base font-bold text-red-600">{weeklyProgress.spent}</div>
+                    <VoiceAssistantButton 
+                      text={voiceExplanations.spending.simple}
+                      size="sm"
+                    />
+                  </div>
                   <div className="text-xs">صرفت</div>
                 </div>
                 <div className="text-center p-2 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                  <div className="text-base font-bold text-green-600">{weeklyProgress.saved}</div>
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="text-base font-bold text-green-600">{weeklyProgress.saved}</div>
+                    <VoiceAssistantButton 
+                      text={voiceExplanations.saving.simple}
+                      size="sm"
+                    />
+                  </div>
                   <div className="text-xs">وفرت</div>
                 </div>
               </div>
@@ -322,6 +372,10 @@ export default function ChildrenMode() {
               <div className="flex items-center gap-2">
                 <Target className="h-4 w-4 text-blue-500" />
                 أهدافي للادخار
+                <VoiceAssistantButton 
+                  text={voiceExplanations.goals.detailed}
+                  size="sm"
+                />
               </div>
               <div className="flex items-center">
                 {expandedSections.savingsGoals ? 
