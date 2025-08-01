@@ -79,7 +79,7 @@ export default function WelcomeScreen() {
           {/* Main Title */}
           <div className="mb-6">
             <h1 className="text-5xl font-bold text-[#16a34a] mt-[3px] mb-[3px]" style={{ 
-              color: '#22c55e',
+              color: '#16a34a',
               fontFamily: 'Tajawal, sans-serif',
               textShadow: '0 2px 4px rgba(0,0,0,0.1)'
             }}>
