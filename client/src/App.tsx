@@ -87,7 +87,11 @@ function Router() {
           <ChildrenSecurityGame />
         </ChildrenLayout>
       )} />
-      <Route path="/children/digital-police" component={DigitalPoliceGame} />
+      <Route path="/children/digital-police" component={() => (
+        <ChildrenLayout>
+          <DigitalPoliceGame />
+        </ChildrenLayout>
+      )} />
       
       {/* Authentication Routes */}
       <Route path="/login" component={Login} />
