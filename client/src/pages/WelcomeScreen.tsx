@@ -148,7 +148,7 @@ export default function WelcomeScreen() {
               className="w-full py-3 text-base font-medium rounded-2xl border-2 transition-all duration-300 hover:bg-[#8B4513]/5 text-[#00ad9e]"
               style={{
                 borderColor: '#8B4513',
-                color: '#8B4513',
+                color: '#00ad9e',
                 fontFamily: 'Tajawal, sans-serif'
               }}
             >
