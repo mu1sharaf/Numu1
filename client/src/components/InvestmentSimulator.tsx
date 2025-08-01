@@ -159,7 +159,7 @@ export default function InvestmentSimulator() {
       fontFamily: 'Tajawal, sans-serif',
       color: 'white'
     }}>
-      <CardHeader className="pb-2">
+      <CardHeader className="pb-2 bg-[#1ab4a6]">
         <CardTitle className="flex items-center justify-between text-base text-white">
           <div className="flex items-center gap-2">
             <TrendingUp className="h-5 w-5" />
