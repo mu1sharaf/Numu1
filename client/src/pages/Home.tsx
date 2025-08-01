@@ -363,7 +363,7 @@ export default function Home() {
 
         {/* Parental Tasks System */}
         <Card className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 border border-purple-200 dark:border-purple-800 shadow-lg">
-          <CardContent className="p-6">
+          <CardContent className="p-6 bg-[#fefefe]">
             <Button
               variant="ghost"
               onClick={() => setLocation('/parental-tasks')}
