@@ -158,12 +158,15 @@ export default function ChildrenGoals() {
               إضافة هدف جديد
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-md mx-auto rounded-3xl">
+          <DialogContent className="max-w-md mx-auto rounded-3xl" aria-describedby="add-goal-description">
             <DialogHeader>
               <DialogTitle className="text-center text-2xl text-purple-600">
                 🎯 هدف جديد
               </DialogTitle>
             </DialogHeader>
+            <p id="add-goal-description" className="sr-only">
+              أضف هدفاً جديداً لتوفير المال من أجله
+            </p>
             <div className="space-y-4">
               <div>
                 <Label htmlFor="goalTitle" className="text-lg font-medium">اسم الهدف</Label>

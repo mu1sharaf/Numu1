@@ -185,10 +185,13 @@ export default function Goals() {
               إضافة هدف جديد
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent aria-describedby="create-goal-description">
             <DialogHeader>
               <DialogTitle>إنشاء هدف ادخار جديد</DialogTitle>
             </DialogHeader>
+            <p id="create-goal-description" className="sr-only">
+              أنشئ هدف ادخار جديد مع تحديد المبلغ والوقت المطلوب
+            </p>
             <div className="space-y-4">
               <div>
                 <Label htmlFor="goal-title-ar">عنوان الهدف (بالعربية)</Label>

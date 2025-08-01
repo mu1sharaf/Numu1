@@ -79,7 +79,7 @@ export default function PasswordProtection({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md" dir="rtl">
+      <DialogContent className="sm:max-w-md" dir="rtl" aria-describedby="password-protection-description">
         <DialogHeader>
           <div className="flex items-center gap-3 mb-4">
             <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
@@ -87,7 +87,7 @@ export default function PasswordProtection({
             </div>
             <div>
               <DialogTitle className="text-xl text-right">{title}</DialogTitle>
-              <p className="text-sm text-gray-600 text-right mt-1">{description}</p>
+              <p id="password-protection-description" className="text-sm text-gray-600 text-right mt-1">{description}</p>
             </div>
           </div>
         </DialogHeader>

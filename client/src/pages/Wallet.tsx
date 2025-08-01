@@ -303,10 +303,13 @@ export default function Wallet() {
                 <span className="text-sm font-medium">تحويل</span>
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent aria-describedby="transfer-dialog-description">
               <DialogHeader>
                 <DialogTitle>إجراء تحويل</DialogTitle>
               </DialogHeader>
+              <p id="transfer-dialog-description" className="sr-only">
+                أدخل تفاصيل التحويل والمبلغ المطلوب
+              </p>
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="amount">المبلغ</Label>
@@ -351,10 +354,13 @@ export default function Wallet() {
                 <span className="text-sm font-medium">شحن</span>
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent aria-describedby="topup-dialog-description">
               <DialogHeader>
                 <DialogTitle>شحن الرصيد</DialogTitle>
               </DialogHeader>
+              <p id="topup-dialog-description" className="sr-only">
+                اختر مبلغ الشحن لإضافته إلى رصيدك
+              </p>
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="topup-amount">المبلغ</Label>

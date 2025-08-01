@@ -40,7 +40,7 @@ export default function Profile() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
 
-  const { data: user, isLoading } = useQuery({
+  const { data: user = {}, isLoading } = useQuery({
     queryKey: ["/api/auth/user"],
     retry: false,
   });
@@ -60,8 +60,8 @@ export default function Profile() {
   // Initialize form values when user data loads
   useEffect(() => {
     if (user) {
-      setFirstName(user.firstName || "");
-      setLastName(user.lastName || "");
+      setFirstName((user as any).firstName || "");
+      setLastName((user as any).lastName || "");
     }
   }, [user]);
 
@@ -178,8 +178,8 @@ export default function Profile() {
     );
   }
 
-  const completedLessons = userProgress.filter(p => p.isCompleted).length;
-  const completedGoals = savingsGoals.filter(g => g.isCompleted).length;
+  const completedLessons = (userProgress as any[]).filter((p: any) => p.isCompleted).length;
+  const completedGoals = (savingsGoals as any[]).filter((g: any) => g.isCompleted).length;
 
   return (
     <Layout>
@@ -194,22 +194,22 @@ export default function Profile() {
           <CardContent className="p-6 bg-[#14b8a6]">
             <div className="flex items-center space-x-4 space-x-reverse">
               <Avatar className="w-16 h-16">
-                <AvatarImage src={user?.profileImageUrl} alt="Profile" />
+                <AvatarImage src={(user as any)?.profileImageUrl} alt="Profile" />
                 <AvatarFallback className="bg-white/20 text-white text-xl">
-                  {user?.firstName?.[0] || user?.email?.[0] || "U"}
+                  {(user as any)?.firstName?.[0] || (user as any)?.email?.[0] || "U"}
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1">
                 <h2 className="text-xl font-bold">
-                  {user?.firstName && user?.lastName 
-                    ? `${user.firstName} ${user.lastName}`
-                    : user?.email || "المستخدم"
+                  {(user as any)?.firstName && (user as any)?.lastName 
+                    ? `${(user as any).firstName} ${(user as any).lastName}`
+                    : (user as any)?.email || "المستخدم"
                   }
                 </h2>
-                <p className="text-sm opacity-90">{user?.email}</p>
+                <p className="text-sm opacity-90">{(user as any)?.email}</p>
                 <div className="flex items-center mt-2">
                   <Star className="w-4 h-4 ml-1" />
-                  <span className="text-sm">{user?.points || 0} نقطة</span>
+                  <span className="text-sm">{(user as any)?.points || 0} نقطة</span>
                 </div>
               </div>
               <Button
@@ -231,7 +231,7 @@ export default function Profile() {
               <div className="w-12 h-12 bg-amber-100 dark:bg-amber-900/20 rounded-full flex items-center justify-center mx-auto mb-2">
                 <Trophy className="w-6 h-6 text-amber-600" />
               </div>
-              <p className="text-xl font-bold text-gray-900 dark:text-white">{userAchievements.length}</p>
+              <p className="text-xl font-bold text-gray-900 dark:text-white">{(userAchievements as any[]).length}</p>
               <p className="text-xs text-gray-600 dark:text-gray-400">الإنجازات</p>
             </CardContent>
           </Card>
@@ -332,20 +332,23 @@ export default function Profile() {
                 <div>
                   <p className="font-medium text-gray-900 dark:text-white">الرقم السري</p>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
-                    {user?.pin ? "تم تعيين الرقم السري" : "لم يتم تعيين رقم سري"}
+                    {(user as any)?.pin ? "تم تعيين الرقم السري" : "لم يتم تعيين رقم سري"}
                   </p>
                 </div>
               </div>
               <Dialog open={isPinDialogOpen} onOpenChange={setIsPinDialogOpen}>
                 <DialogTrigger asChild>
                   <Button variant="outline" size="sm">
-                    {user?.pin ? "تغيير" : "تعيين"}
+                    {(user as any)?.pin ? "تغيير" : "تعيين"}
                   </Button>
                 </DialogTrigger>
-                <DialogContent>
+                <DialogContent aria-describedby="pin-dialog-description">
                   <DialogHeader>
                     <DialogTitle>تعيين الرقم السري</DialogTitle>
                   </DialogHeader>
+                  <p id="pin-dialog-description" className="sr-only">
+                    اختر رقماً سرياً مكوناً من 4 أرقام لحماية حسابك
+                  </p>
                   <div className="space-y-4">
                     <div>
                       <Label htmlFor="pin">الرقم السري (4 أرقام)</Label>
@@ -374,10 +377,13 @@ export default function Profile() {
 
         {/* Edit Profile Dialog */}
         <Dialog open={isEditingProfile} onOpenChange={setIsEditingProfile}>
-          <DialogContent>
+          <DialogContent aria-describedby="profile-edit-description">
             <DialogHeader>
               <DialogTitle>تحرير الملف الشخصي</DialogTitle>
             </DialogHeader>
+            <p id="profile-edit-description" className="sr-only">
+              قم بتحديث بياناتك الشخصية
+            </p>
             <div className="space-y-4">
               <div>
                 <Label htmlFor="firstName">الاسم الأول</Label>

@@ -278,10 +278,13 @@ export default function InvestmentSimulator() {
             </Button>
           </DialogTrigger>
           
-          <DialogContent className="max-w-sm">
+          <DialogContent className="max-w-sm" aria-describedby="investment-simulator-description">
             <DialogHeader>
               <DialogTitle>محاكي الاستثمار</DialogTitle>
             </DialogHeader>
+            <p id="investment-simulator-description" className="sr-only">
+              اختر سهماً واستثمر مبلغاً لتجربة الاستثمار بطريقة آمنة
+            </p>
             
             <div className="space-y-4">
               <div>
