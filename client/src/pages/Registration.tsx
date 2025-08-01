@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowLeft, User, Phone, Calendar, IdCard, Building2, Shield } from "lucide-react";
 import Layout from "@/components/Layout";
-import alinmaLogo from "@assets/Untitled design_1754045161029.png";
+import alinmaLogo from "@assets/Untitled design (1)_1754045968241.png";
 import { useLocation } from "wouter";
 
 interface RegistrationData {

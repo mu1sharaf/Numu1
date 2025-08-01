@@ -10,7 +10,7 @@ import {
   ArrowLeft,
   Sparkles
 } from "lucide-react";
-import alinmaLogo from "@assets/Untitled design_1754045161029.png";
+import alinmaLogo from "@assets/Untitled design (1)_1754045968241.png";
 
 export default function WelcomeScreen() {
   const [, setLocation] = useLocation();
