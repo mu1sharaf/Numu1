@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,20 @@ export default function Wallet() {
   const queryClient = useQueryClient();
   const { user, balance, refreshBalance, updateBalanceOptimistically } = useBalance();
   const [, setLocation] = useLocation();
+
+  // Check for URL parameters and auto-open corresponding dialogs
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('topup') === 'true') {
+      setIsTopUpOpen(true);
+      // Clean up URL parameter after opening dialog
+      window.history.replaceState({}, '', window.location.pathname);
+    } else if (params.get('transfer') === 'true') {
+      setIsTransferOpen(true);
+      // Clean up URL parameter after opening dialog
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  }, []);
 
   const { data: transactions = [] } = useQuery<any[]>({
     queryKey: ["/api/transactions"],

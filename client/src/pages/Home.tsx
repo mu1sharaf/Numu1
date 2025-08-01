@@ -169,7 +169,7 @@ export default function Home() {
           <div className="grid grid-cols-3 gap-3">
             <Button
               variant="ghost"
-              onClick={() => setLocation('/wallet')}
+              onClick={() => setLocation('/wallet?topup=true')}
               className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
             >
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
@@ -179,7 +179,7 @@ export default function Home() {
             </Button>
             <Button
               variant="ghost"
-              onClick={() => setLocation('/transfer')}
+              onClick={() => setLocation('/wallet?transfer=true')}
               className="bg-white/15 backdrop-blur-sm rounded-2xl p-4 h-auto flex-col text-white hover:bg-white/25 transition-all duration-200 shadow-lg"
             >
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-2">
