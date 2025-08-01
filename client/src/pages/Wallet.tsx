@@ -154,9 +154,10 @@ export default function Wallet() {
           height: '214px', // 2.125 inch converted to pixels
           perspective: '1000px'
         }}>
-          <div className="relative w-full h-full transition-transform duration-700 transform-style-preserve-3d hover:rotateY-180 cursor-pointer group">
+          <div className="relative w-full h-full transition-transform duration-700 cursor-pointer group" style={{ transformStyle: 'preserve-3d' }}>
             {/* Front of Card */}
-            <div className="absolute inset-0 w-full h-full backface-hidden" style={{
+            <div className="absolute inset-0 w-full h-full" style={{
+              backfaceVisibility: 'hidden',
               background: 'linear-gradient(135deg, #00B5A5 0%, #14B8A6 50%, #0F766E 100%)',
               borderRadius: '16px', // Standard credit card corner radius
               boxShadow: '0 8px 32px rgba(0, 181, 165, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1)',
@@ -231,7 +232,8 @@ export default function Wallet() {
             </div>
 
             {/* Back of Card */}
-            <div className="absolute inset-0 w-full h-full backface-hidden" style={{
+            <div className="absolute inset-0 w-full h-full" style={{
+              backfaceVisibility: 'hidden',
               background: 'linear-gradient(135deg, #0F766E 0%, #134E4A 50%, #064E3B 100%)',
               borderRadius: '16px',
               boxShadow: '0 8px 32px rgba(0, 181, 165, 0.4)',
