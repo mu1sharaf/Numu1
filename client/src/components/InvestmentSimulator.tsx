@@ -171,7 +171,7 @@ export default function InvestmentSimulator() {
         </CardTitle>
       </CardHeader>
       
-      <CardContent className="space-y-3">
+      <CardContent className="space-y-3 bg-[#00ab9c]">
         {/* Portfolio Summary */}
         <div className="bg-white/10 backdrop-blur-sm rounded-lg p-3">
           <div className="flex justify-between items-center mb-2">
