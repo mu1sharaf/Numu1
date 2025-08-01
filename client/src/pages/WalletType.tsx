@@ -34,14 +34,14 @@ export default function WalletType() {
   return (
     <Layout showNavigation={false}>
       <div className="min-h-screen bg-white dark:bg-slate-900 flex items-center justify-center p-6 relative">
-        {/* Language Toggle - positioned prominently */}
+        {/* Voice Stop Button - positioned in right corner */}
         <div className="absolute top-6 right-6 z-50">
-          <LanguageToggle />
+          <VoiceStopButton size="sm" />
         </div>
         
-        {/* Voice Stop Button */}
-        <div className="absolute top-6 right-24 z-50">
-          <VoiceStopButton size="sm" />
+        {/* Language Toggle */}
+        <div className="absolute top-6 right-16 z-50">
+          <LanguageToggle />
         </div>
         
         {/* Back Button */}

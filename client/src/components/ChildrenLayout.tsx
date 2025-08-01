@@ -89,12 +89,8 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
         boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)'
       }}>
         <div className="flex items-center justify-between px-4 py-3">
-          {/* Left side - Theme toggle, Language toggle, and Voice Stop */}
+          {/* Left side - Theme toggle and Language toggle */}
           <div className="flex items-center gap-2">
-            <VoiceStopButton 
-              className="relative"
-              size="sm"
-            />
             <Button
               variant="ghost"
               size="sm"
@@ -116,15 +112,21 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
             fontFamily: 'Tajawal, sans-serif'
           }}>محفظة أحمد</h1>
 
-          {/* Right side - Parent mode button */}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setLocation('/home')}
-            className="p-2 rounded-full transition-colors hover:bg-olive-100 dark:hover:bg-olive-800"
-          >
-            <User className="h-5 w-5" style={{ color: isDarkMode ? '#7D9A6E' : '#6E8A5F' }} />
-          </Button>
+          {/* Right side - Voice Stop and Parent mode button */}
+          <div className="flex items-center gap-2">
+            <VoiceStopButton 
+              className="relative"
+              size="sm"
+            />
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setLocation('/home')}
+              className="p-2 rounded-full transition-colors hover:bg-olive-100 dark:hover:bg-olive-800"
+            >
+              <User className="h-5 w-5" style={{ color: isDarkMode ? '#7D9A6E' : '#6E8A5F' }} />
+            </Button>
+          </div>
         </div>
       </div>
       {/* Main Content */}
