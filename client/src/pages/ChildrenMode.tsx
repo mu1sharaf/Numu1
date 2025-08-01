@@ -20,7 +20,8 @@ import {
   Gift,
   ChevronDown,
   ChevronUp,
-  Gamepad2
+  Gamepad2,
+  ClipboardCheck
 } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
 import FinancialIQMeter from "@/components/FinancialIQMeter";
@@ -37,7 +38,8 @@ export default function ChildrenMode() {
   const [expandedSections, setExpandedSections] = useState({
     weeklyProgress: false,
     savingsGoals: false,
-    achievements: false
+    achievements: false,
+    parentalTasks: false
   });
   const [, setLocation] = useLocation();
   const { user, isLoading: isBalanceLoading } = useBalance();
@@ -50,6 +52,11 @@ export default function ChildrenMode() {
 
   const { data: weeklyProgressData } = useQuery({
     queryKey: ["/api/children/weekly-progress"],
+    enabled: !!user,
+  });
+
+  const { data: parentalTasks = [] } = useQuery<any[]>({
+    queryKey: ["/api/parental-tasks/child"],
     enabled: !!user,
   });
 
@@ -216,6 +223,91 @@ export default function ChildrenMode() {
                   className="h-2"
                 />
               </div>
+            </CardContent>
+          )}
+        </Card>
+
+        {/* Parental Tasks - Compact Collapsible */}
+        <Card>
+          <CardHeader 
+            className="pb-2 cursor-pointer"
+            onClick={() => toggleSection('parentalTasks')}
+          >
+            <CardTitle className="flex items-center justify-between text-base">
+              <div className="flex items-center gap-2">
+                <ClipboardCheck className="h-4 w-4 text-orange-500" />
+                مهامي التحفيزية
+                {parentalTasks.length > 0 && (
+                  <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 text-xs">
+                    {parentalTasks.filter((task: any) => !task.is_completed).length}
+                  </Badge>
+                )}
+              </div>
+              <div className="flex items-center">
+                {expandedSections.parentalTasks ? 
+                  <ChevronUp className="h-4 w-4" /> : 
+                  <ChevronDown className="h-4 w-4" />
+                }
+              </div>
+            </CardTitle>
+          </CardHeader>
+          {expandedSections.parentalTasks && (
+            <CardContent className="space-y-2 pt-0">
+              {parentalTasks.length === 0 ? (
+                <div className="text-center py-4 text-gray-500 dark:text-gray-400">
+                  <ClipboardCheck className="h-8 w-8 mx-auto mb-2 opacity-50" />
+                  <p className="text-sm">لا توجد مهام جديدة</p>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {parentalTasks.slice(0, 3).map((task: any) => (
+                    <div key={task.id} className="p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg border border-orange-200 dark:border-orange-800">
+                      <div className="flex items-center justify-between">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-lg">{task.emoji}</span>
+                            <h4 className="font-bold text-sm">{task.title_ar}</h4>
+                            {task.is_completed && (
+                              <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 text-xs">
+                                مكتملة
+                              </Badge>
+                            )}
+                          </div>
+                          <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                            {task.description_ar}
+                          </p>
+                          <div className="flex items-center justify-between">
+                            <div className="text-xs text-orange-600 dark:text-orange-400">
+                              المكافأة: {task.reward_amount} ريال
+                            </div>
+                            {task.required_count > 1 && (
+                              <div className="text-xs text-gray-500">
+                                {task.current_count || 0}/{task.required_count}
+                              </div>
+                            )}
+                          </div>
+                          {task.required_count > 1 && (
+                            <Progress 
+                              value={((task.current_count || 0) / task.required_count) * 100} 
+                              className="h-1 mt-1"
+                            />
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                  {parentalTasks.length > 3 && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setLocation('/children-tasks')}
+                      className="w-full mt-2 text-xs"
+                    >
+                      عرض جميع المهام ({parentalTasks.length})
+                    </Button>
+                  )}
+                </div>
+              )}
             </CardContent>
           )}
         </Card>

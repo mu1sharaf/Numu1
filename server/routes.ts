@@ -875,6 +875,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get('/api/parental-tasks/child', demoMiddleware, async (req: any, res) => {
+    try {
+      const childId = 'ahmad'; // Child ID for demo
+      const tasks = await storage.getParentalTasksByChild(childId);
+      res.json(tasks);
+    } catch (error) {
+      console.error("Error fetching child tasks:", error);
+      res.status(500).json({ message: "فشل في جلب المهام" });
+    }
+  });
+
   // AI Assistant endpoints - Zapier Integration
   app.post('/api/ai-chat', demoMiddleware, async (req: any, res) => {
     try {
