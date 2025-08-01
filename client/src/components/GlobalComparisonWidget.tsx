@@ -66,7 +66,7 @@ export default function GlobalComparisonWidget({
                 <savingsStatus.icon className={`w-5 h-5 ${savingsStatus.color}`} />
                 <span className="font-medium text-gray-800 dark:text-white">الادخار الأسبوعي</span>
               </div>
-              <span className={`text-xs px-3 py-1 rounded-full ${savingsStatus.bg} ${savingsStatus.color} font-medium`}>
+              <span className="text-xs px-3 py-1 rounded-full bg-blue-50 font-medium text-[#3e4755]">
                 {savingsStatus.text}
               </span>
             </div>
