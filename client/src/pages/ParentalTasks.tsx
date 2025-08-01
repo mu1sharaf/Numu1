@@ -114,7 +114,7 @@ export default function ParentalTasks() {
           
           {/* Header */}
           <Card className="border-0 bg-gradient-to-r from-orange-500 to-amber-500 text-white">
-            <CardContent className="p-6">
+            <CardContent className="p-6 bg-[#009488]">
               <div className="flex items-center gap-4">
                 <div className="p-3 bg-white/20 rounded-full">
                   <Baby className="h-8 w-8" />

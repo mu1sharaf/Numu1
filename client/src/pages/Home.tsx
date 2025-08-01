@@ -372,7 +372,7 @@ export default function Home() {
               <div className="flex items-center justify-between w-full">
                 <div className="flex items-center">
                   <div className="w-10 h-10 dark:bg-purple-800 rounded-xl flex items-center justify-center ml-3 bg-[#14b8a6cc]">
-                    <ClipboardCheck className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                    <ClipboardCheck className="w-5 h-5 text-white dark:text-white" />
                   </div>
                   <div className="text-right">
                     <h3 className="font-bold text-lg dark:text-purple-100 text-[#000000]">نظام المهام التحفيزية</h3>
