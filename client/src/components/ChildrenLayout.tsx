@@ -82,11 +82,9 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-beige-50 dark:bg-slate-900 transition-all duration-300" style={{ 
-      position: 'relative'
-    }}>
+    <div className="max-w-md mx-auto bg-white dark:bg-gray-900 min-h-screen shadow-lg">
       {/* Top Taskbar - Dark Mode Support */}
-      <div className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b bg-white/30 dark:bg-slate-900/30 border-white/10 dark:border-slate-700/30" style={{ 
+      <div className="fixed top-0 left-1/2 transform -translate-x-1/2 w-full max-w-md z-50 backdrop-blur-lg border-b bg-white/30 dark:bg-slate-900/30 border-white/10 dark:border-slate-700/30" style={{ 
         boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)'
       }}>
         <div className="flex items-center justify-between px-4 py-3">
@@ -135,11 +133,11 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
         </div>
       </div>
       {/* Bottom Tab Bar for Children - Dark Mode Support */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t bg-white/30 dark:bg-slate-900/30 border-white/10 dark:border-slate-700/30 shadow-lg"
+      <div className="fixed bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-md z-40 backdrop-blur-lg border-t bg-white/30 dark:bg-slate-900/30 border-white/10 dark:border-slate-700/30 shadow-lg"
         style={{ 
           boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.1)'
         }}>
-        <div className="grid grid-cols-5 gap-1 p-2 max-w-md mx-auto">
+        <div className="grid grid-cols-5 gap-1 p-2">
           {childTabItems.map((item) => {
             const isActive = location === item.path;
             return (
