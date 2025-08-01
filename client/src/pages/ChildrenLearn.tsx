@@ -275,7 +275,7 @@ export default function ChildrenLearn() {
       description: 'تعلم مفاهيم الاستثمار البسيطة والآمنة للأطفال',
       icon: TrendingUp,
       color: 'from-green-400 to-blue-500',
-      totalLessons: 8,
+      totalLessons: 11,
       completedLessons: learningData.categoryProgress?.['investment-lessons']?.completed || 0,
       lessons: [
         {
@@ -372,6 +372,72 @@ export default function ChildrenLearn() {
                 options: ["القراءة فقط", "النصائح من الأصدقاء", "التعلم التدريجي والممارسة الآمنة", "المخاطرة مباشرة"],
                 correct: 2
               }
+            ]
+          }
+        },
+        {
+          id: 105,
+          title: "تعلم الاستثمار من الصفر",
+          titleEn: "Learn Investment from Scratch",
+          description: "دليل شامل لتعلم الاستثمار للمبتدئين",
+          icon: BookOpen,
+          color: "bg-emerald-500",
+          difficulty: "سهل",
+          points: 20,
+          duration: "10 دقائق",
+          category: 'investment-lessons',
+          type: 'video',
+          content: {
+            videoUrl: "https://youtu.be/gTypkFMzQlQ?si=Xa_EsiktCWFyVICG",
+            sections: [
+              "مقدمة في الاستثمار",
+              "الأساسيات المهمة",
+              "البداية الصحيحة",
+              "نصائح للمبتدئين"
+            ]
+          }
+        },
+        {
+          id: 106,
+          title: "استراتيجيات الاستثمار للشباب",
+          titleEn: "Investment Strategies for Youth",
+          description: "تعلم أفضل الاستراتيجيات المناسبة للشباب",
+          icon: Target,
+          color: "bg-cyan-500",
+          difficulty: "متوسط",
+          points: 25,
+          duration: "12 دقيقة",
+          category: 'investment-lessons',
+          type: 'video',
+          content: {
+            videoUrl: "https://youtu.be/j0_P6q92NCg?si=7glTZo0nGn7N-jHa",
+            sections: [
+              "استراتيجيات مناسبة للشباب",
+              "التخطيط المالي",
+              "إدارة المخاطر",
+              "بناء الثروة تدريجياً"
+            ]
+          }
+        },
+        {
+          id: 107,
+          title: "قصص نجاح في الاستثمار",
+          titleEn: "Investment Success Stories",
+          description: "تعرف على قصص نجاح ملهمة في عالم الاستثمار",
+          icon: Star,
+          color: "bg-amber-500",
+          difficulty: "متوسط",
+          points: 30,
+          duration: "15 دقيقة",
+          category: 'investment-lessons',
+          type: 'video',
+          content: {
+            videoUrl: "https://youtu.be/BrMPLJbd90Y?si=zYxpnrGDEte15D7r",
+            sections: [
+              "قصص نجاح حقيقية",
+              "الدروس المستفادة",
+              "كيف بدأوا؟",
+              "نصائح من الناجحين"
             ]
           }
         }
@@ -1708,7 +1774,7 @@ export default function ChildrenLearn() {
                       
                       <div className="mt-3 space-y-2">
                         <Progress value={(category.completedLessons / category.totalLessons) * 100} className="h-2 bg-white/20" />
-                        <div className="text-xs">{category.completedLessons}/{category.totalLessons} دروس مكتملة</div>
+                        <div className="text-xs text-[#23252f]">{category.completedLessons}/{category.totalLessons} دروس مكتملة</div>
                       </div>
                     </CardContent>
                   </Card>
