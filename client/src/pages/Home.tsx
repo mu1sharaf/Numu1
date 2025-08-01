@@ -138,131 +138,31 @@ export default function Home() {
             </div>
           </div>
           
-          {/* Professional Adult Credit Card */}
-          <div className="relative mx-auto mb-6" style={{
-            width: '340px', // 3.37 inch converted to pixels
-            height: '214px', // 2.125 inch converted to pixels
-            perspective: '1000px'
-          }}>
-            <div className="relative w-full h-full transition-transform duration-700 transform-style-preserve-3d hover:rotateY-180 cursor-pointer group">
-              {/* Front of Card */}
-              <div className="absolute inset-0 w-full h-full backface-hidden" style={{
-                background: 'linear-gradient(135deg, #00B5A5 0%, #14B8A6 50%, #0F766E 100%)',
-                borderRadius: '16px', // Standard credit card corner radius
-                boxShadow: '0 8px 32px rgba(0, 181, 165, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1)',
-                border: '2px solid rgba(255, 255, 255, 0.15)'
-              }}>
-                <div className="absolute inset-0 p-6 text-white flex flex-col justify-between">
-                  {/* Top Row - Bank Name and Payment Network */}
-                  <div className="flex justify-between items-start">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-white rounded-lg p-1.5 shadow-md">
-                        <img 
-                          src={alinmaLogo} 
-                          alt="نمو" 
-                          className="w-full h-full object-contain"
-                        />
-                      </div>
-                      <div className="text-right">
-                        <div className="text-lg font-bold">بنك نمو</div>
-                        <div className="text-xs opacity-80">NUMU BANK</div>
-                      </div>
-                    </div>
-                    <div className="bg-white/20 rounded-lg p-2 backdrop-blur-sm">
-                      <div className="w-12 h-8 bg-white rounded-sm flex items-center justify-center">
-                        <span className="text-teal-600 text-xs font-bold">مدى</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Middle - Chip and Account Type */}
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="w-14 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center shadow-lg">
-                        <div className="w-10 h-7 bg-black/20 rounded-sm grid grid-cols-2 gap-px p-1">
-                          <div className="bg-yellow-300 rounded-sm"></div>
-                          <div className="bg-yellow-300 rounded-sm"></div>
-                          <div className="bg-yellow-300 rounded-sm"></div>
-                          <div className="bg-yellow-300 rounded-sm"></div>
-                        </div>
-                      </div>
-                      <div className="text-sm opacity-80 bg-white/10 px-3 py-1 rounded-full">
-                        حساب جاري
-                      </div>
-                    </div>
-                    
-                    {/* Card Number */}
-                    <div className="font-mono text-xl tracking-widest">
-                      4521 **** **** 1234
-                    </div>
-                  </div>
-
-                  {/* Bottom Row - Cardholder and Expiry */}
-                  <div className="flex justify-between items-end">
-                    <div>
-                      <div className="text-xs opacity-70 mb-1">اسم حامل البطاقة</div>
-                      <div className="text-sm font-semibold">
-                        {dashboardUser?.firstName && dashboardUser?.lastName 
-                          ? `${dashboardUser.firstName} ${dashboardUser.lastName}`.toUpperCase()
-                          : 'عميل تجريبي'
-                        }
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-xs opacity-70 mb-1">تاريخ الانتهاء</div>
-                      <div className="text-sm font-mono">12/28</div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Decorative Elements */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-12 translate-x-12"></div>
-                <div className="absolute bottom-0 left-0 w-20 h-20 bg-white/5 rounded-full translate-y-6 -translate-x-6"></div>
-              </div>
-
-              {/* Back of Card */}
-              <div className="absolute inset-0 w-full h-full backface-hidden" style={{
-                background: 'linear-gradient(135deg, #0F766E 0%, #134E4A 50%, #064E3B 100%)',
-                borderRadius: '16px',
-                boxShadow: '0 8px 32px rgba(0, 181, 165, 0.4)',
-                transform: 'rotateY(180deg)'
-              }}>
-                <div className="absolute inset-0 p-6 text-white flex flex-col justify-between">
-                  {/* Magnetic Strip */}
-                  <div className="bg-black h-12 w-full rounded-lg mt-6"></div>
-
-                  {/* Balance and Account Info */}
-                  <div className="space-y-4">
-                    <div className="bg-white/10 p-4 rounded-xl backdrop-blur-sm">
-                      <div className="text-xs opacity-80 mb-2">الرصيد المتاح</div>
-                      <div className="flex items-center gap-2 text-3xl font-bold">
-                        <RiyalSymbol size="xl" color="white" className="opacity-90" />
-                        <span>{parseFloat(balance || "1500").toLocaleString('en-US')}</span>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 text-xs">
-                      <div className="bg-white/10 p-3 rounded-lg text-center">
-                        <div className="opacity-80">نوع الحساب</div>
-                        <div className="font-bold text-sm">{t("walletType.adult")}</div>
-                      </div>
-                      <div className="bg-white/10 p-3 rounded-lg text-center">
-                        <div className="opacity-80">رقم العضوية</div>
-                        <div className="font-bold text-sm">45210001</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Support and Security */}
-                  <div className="text-xs text-center opacity-70 space-y-1">
-                    <div>للدعم الفني: 8001160000</div>
-                    <div>www.numubank.com | نمو للخدمات المصرفية</div>
-                    <div className="text-xs opacity-50">معتمد من البنك المركزي السعودي</div>
-                  </div>
+          {/* Balance Card - Enhanced Design matching the screenshots */}
+          <Card className="bg-white/15 backdrop-blur-md border-0 mb-6 shadow-xl rounded-3xl">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-sm opacity-90 flex items-center">
+                  <Wallet className="w-4 h-4 ml-2" />
+                  {t("common.balance")}
+                </p>
+                <div className="text-xs bg-white/20 px-2 py-1 rounded-full">
+                  {t("walletType.adult")}
                 </div>
               </div>
-            </div>
-          </div>
+              <div className="flex items-center justify-center gap-3 text-5xl font-bold">
+                <RiyalSymbol size="xxl" color="white" className="opacity-90" />
+                <span className="tracking-tight">{parseFloat(balance || "1500").toLocaleString('en-US')}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <div className="w-2 h-2 bg-[hsl(142,76%,46%)] rounded-full ml-2"></div>
+                  <span className="text-sm opacity-90">+{formatNumber(25)}٪ {t("home.monthlyGrowth")}</span>
+                </div>
+                <TrendingUp className="w-5 h-5 text-[hsl(142,76%,46%)]" />
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Quick Actions */}
           <div className="grid grid-cols-3 gap-3">
