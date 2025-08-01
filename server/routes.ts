@@ -902,6 +902,90 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Investment Simulator API Routes
+  app.get('/api/stocks/prices', demoMiddleware, async (req: any, res) => {
+    try {
+      const stockPrices = await storage.getStockPrices();
+      res.json(stockPrices);
+    } catch (error) {
+      console.error("Error fetching stock prices:", error);
+      res.status(500).json({ message: "Failed to fetch stock prices" });
+    }
+  });
+
+  app.get('/api/investments', demoMiddleware, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const investments = await storage.getUserInvestments(userId);
+      res.json(investments);
+    } catch (error) {
+      console.error("Error fetching user investments:", error);
+      res.status(500).json({ message: "Failed to fetch investments" });
+    }
+  });
+
+  app.post('/api/investments', demoMiddleware, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { symbol, shares } = req.body;
+
+      if (!symbol || !shares || shares <= 0) {
+        return res.status(400).json({ message: "Invalid investment data" });
+      }
+
+      // Get current stock price
+      const stockPrices = await storage.getStockPrices();
+      const stockPrice = stockPrices.find(p => p.symbol === symbol);
+      
+      if (!stockPrice) {
+        return res.status(404).json({ message: "Stock not found" });
+      }
+
+      const totalCost = shares * parseFloat(stockPrice.price);
+      
+      // Check if user has enough balance (for children's wallet)
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      const childBalance = parseFloat(user.childBalance || "0");
+      if (childBalance < totalCost) {
+        return res.status(400).json({ message: "Insufficient balance" });
+      }
+
+      // Create investment record
+      const investment = await storage.createInvestment({
+        userId,
+        symbol,
+        shares,
+        totalInvested: totalCost.toString(),
+        currentValue: totalCost.toString()
+      });
+
+      // Deduct from child balance
+      await storage.updateUserChildBalance(userId, (childBalance - totalCost).toString());
+
+      // Create transaction record
+      await storage.createTransaction({
+        userId,
+        walletType: 'child',
+        amount: (-totalCost).toString(),
+        type: 'expense',
+        description: `Investment in ${symbol}`,
+        descriptionAr: `استثمار في ${symbol}`,
+        merchant: 'Investment Simulator',
+        merchantAr: 'محاكي الاستثمار',
+        status: 'completed'
+      });
+
+      res.json(investment);
+    } catch (error) {
+      console.error("Error creating investment:", error);
+      res.status(500).json({ message: "Failed to create investment" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
 import FinancialIQMeter from "@/components/FinancialIQMeter";
+import InvestmentSimulator from "@/components/InvestmentSimulator";
 import { useLocation } from "wouter";
 
 export default function ChildrenMode() {
@@ -167,43 +168,8 @@ export default function ChildrenMode() {
           </CardContent>
         </Card>
 
-        {/* Kids Bank Card - Compact Size */}
-        <Card className="bg-gradient-to-br from-pink-400 via-purple-400 to-blue-400 dark:from-purple-600 dark:via-indigo-600 dark:to-blue-700 border-0 text-white overflow-hidden relative transition-all duration-500 ease-in-out shadow-md">
-          <CardContent className="p-3 bg-[#009286]">
-            <div className="flex justify-between items-start mb-2">
-              <div>
-                <p className="text-sm font-medium opacity-90">بطاقة الأطفال</p>
-                <p className="text-xs opacity-75">بنك الإنماء</p>
-              </div>
-              <div className="text-right">
-                <div className="w-8 h-5 bg-white/20 rounded flex items-center justify-center">
-                  <div className="w-4 h-3 bg-white/40 rounded-sm"></div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="mb-2">
-              <div className="text-base font-bold tracking-wider">
-                •••• •••• •••• 1234
-              </div>
-            </div>
-            
-            <div className="flex justify-between items-end">
-              <div>
-                <p className="text-xs opacity-75">اسم الطفل</p>
-                <p className="text-sm font-semibold">{(user as any)?.firstName || "طفلي العزيز"}</p>
-              </div>
-              <div className="text-right">
-                <p className="text-xs opacity-75">تاريخ الانتهاء</p>
-                <p className="text-sm font-semibold">12/28</p>
-              </div>
-            </div>
-            
-            {/* Decorative elements */}
-            <div className="absolute -top-4 -right-4 w-16 h-16 bg-white/10 rounded-full"></div>
-            <div className="absolute -bottom-3 -left-3 w-12 h-12 bg-white/10 rounded-full"></div>
-          </CardContent>
-        </Card>
+        {/* Investment Simulator */}
+        <InvestmentSimulator />
 
         {/* Weekly Progress - Compact Collapsible */}
         <Card>

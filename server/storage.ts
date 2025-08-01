@@ -11,6 +11,8 @@ import {
   parentalReports,
   aiTrainingData,
   parentalControls,
+  investmentSimulator,
+  stockPrices,
   type User,
   type UpsertUser,
   type Transaction,
@@ -31,6 +33,10 @@ import {
   type InsertAITrainingData,
   type ParentalControls,
   type InsertParentalControls,
+  type InvestmentSimulator,
+  type InsertInvestmentSimulator,
+  type StockPrice,
+  type InsertStockPrice,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, sum, count, gte, lte } from "drizzle-orm";
@@ -92,6 +98,13 @@ export interface IStorage {
   // Child user operations
   getChildrenByParent(parentId: string): Promise<User[]>;
   createChildUser(childData: any): Promise<User>;
+  
+  // Investment Simulator operations
+  getStockPrices(): Promise<StockPrice[]>;
+  updateStockPrice(symbol: string, price: number, change: number, changePercent: number): Promise<StockPrice>;
+  getUserInvestments(userId: string): Promise<InvestmentSimulator[]>;
+  createInvestment(investment: InsertInvestmentSimulator): Promise<InvestmentSimulator>;
+  updateInvestment(userId: string, symbol: string, updates: Partial<InvestmentSimulator>): Promise<InvestmentSimulator>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -622,6 +635,100 @@ export class DatabaseStorage implements IStorage {
       .where(eq(aiInsights.id, id))
       .returning();
     return insight;
+  }
+
+  // Investment Simulator operations
+  async getStockPrices(): Promise<StockPrice[]> {
+    const prices = await db
+      .select()
+      .from(stockPrices)
+      .orderBy(stockPrices.symbol);
+    
+    // If no prices exist, initialize with default values
+    if (prices.length === 0) {
+      const defaultPrices = [
+        { symbol: 'ARAMCO', price: '35.40', change: '0.50', changePercent: '1.43' },
+        { symbol: 'ALINMA', price: '28.75', change: '-0.25', changePercent: '-0.86' },
+        { symbol: 'SABIC', price: '89.60', change: '1.20', changePercent: '1.36' }
+      ];
+      
+      for (const price of defaultPrices) {
+        await db.insert(stockPrices).values(price);
+      }
+      
+      return await db.select().from(stockPrices).orderBy(stockPrices.symbol);
+    }
+    
+    return prices;
+  }
+
+  async updateStockPrice(symbol: string, price: number, change: number, changePercent: number): Promise<StockPrice> {
+    const [updated] = await db
+      .update(stockPrices)
+      .set({ 
+        price: price.toString(), 
+        change: change.toString(), 
+        changePercent: changePercent.toString(),
+        updatedAt: new Date()
+      })
+      .where(eq(stockPrices.symbol, symbol))
+      .returning();
+    return updated;
+  }
+
+  async getUserInvestments(userId: string): Promise<InvestmentSimulator[]> {
+    return await db
+      .select()
+      .from(investmentSimulator)
+      .where(eq(investmentSimulator.userId, userId))
+      .orderBy(investmentSimulator.symbol);
+  }
+
+  async createInvestment(investment: InsertInvestmentSimulator): Promise<InvestmentSimulator> {
+    // Check if user already has investment in this stock
+    const existing = await db
+      .select()
+      .from(investmentSimulator)
+      .where(and(
+        eq(investmentSimulator.userId, investment.userId),
+        eq(investmentSimulator.symbol, investment.symbol)
+      ));
+
+    if (existing.length > 0) {
+      // Update existing investment
+      const newShares = (existing[0].shares || 0) + (investment.shares || 0);
+      const newTotalInvested = parseFloat(existing[0].totalInvested || "0") + parseFloat(investment.totalInvested || "0");
+      
+      const [updated] = await db
+        .update(investmentSimulator)
+        .set({
+          shares: newShares,
+          totalInvested: newTotalInvested.toString(),
+          lastUpdated: new Date()
+        })
+        .where(eq(investmentSimulator.id, existing[0].id))
+        .returning();
+      return updated;
+    } else {
+      // Create new investment
+      const [newInvestment] = await db
+        .insert(investmentSimulator)
+        .values(investment)
+        .returning();
+      return newInvestment;
+    }
+  }
+
+  async updateInvestment(userId: string, symbol: string, updates: Partial<InvestmentSimulator>): Promise<InvestmentSimulator> {
+    const [updated] = await db
+      .update(investmentSimulator)
+      .set({ ...updates, lastUpdated: new Date() })
+      .where(and(
+        eq(investmentSimulator.userId, userId),
+        eq(investmentSimulator.symbol, symbol)
+      ))
+      .returning();
+    return updated;
   }
 }
 

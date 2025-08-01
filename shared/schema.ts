@@ -329,3 +329,41 @@ export const insertParentalControlsSchema = createInsertSchema(parentalControls)
   createdAt: true,
   updatedAt: true,
 });
+
+// جدول محاكي الاستثمار للأطفال
+export const investmentSimulator = pgTable("investment_simulator", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: varchar("user_id").notNull(),
+  symbol: varchar("symbol").notNull(), // ARAMCO, ALINMA, SABIC
+  shares: integer("shares").default(0),
+  totalInvested: decimal("total_invested", { precision: 10, scale: 2 }).default("0.00"),
+  currentValue: decimal("current_value", { precision: 10, scale: 2 }).default("0.00"),
+  lastUpdated: timestamp("last_updated").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// جدول أسعار الأسهم الافتراضية
+export const stockPrices = pgTable("stock_prices", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  symbol: varchar("symbol").notNull(),
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(),
+  change: decimal("change", { precision: 10, scale: 2 }).default("0.00"),
+  changePercent: decimal("change_percent", { precision: 5, scale: 2 }).default("0.00"),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertInvestmentSimulatorSchema = createInsertSchema(investmentSimulator).omit({
+  id: true,
+  createdAt: true,
+  lastUpdated: true,
+});
+
+export const insertStockPricesSchema = createInsertSchema(stockPrices).omit({
+  id: true,
+  updatedAt: true,
+});
+
+export type InvestmentSimulator = typeof investmentSimulator.$inferSelect;
+export type InsertInvestmentSimulator = z.infer<typeof insertInvestmentSimulatorSchema>;
+export type StockPrice = typeof stockPrices.$inferSelect;
+export type InsertStockPrice = z.infer<typeof insertStockPricesSchema>;
