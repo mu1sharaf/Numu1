@@ -763,11 +763,62 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getParentalTasksByChild(childId: string): Promise<ParentalTask[]> {
-    return await db
-      .select()
-      .from(parentalTasks)
-      .where(eq(parentalTasks.childId, childId))
-      .orderBy(desc(parentalTasks.createdAt));
+    console.log('getParentalTasksByChild called with childId:', childId);
+    try {
+      // Use simple sql query instead of parameterized since Neon has issues with it
+      const query = `
+        SELECT 
+          id,
+          parent_id,
+          child_id,
+          title,
+          title_ar,
+          description,
+          description_ar,
+          reward_amount,
+          required_count,
+          current_count,
+          is_completed,
+          is_reward_paid,
+          emoji,
+          due_date,
+          completed_at,
+          created_at,
+          updated_at
+        FROM parental_tasks 
+        WHERE child_id = '${childId}'
+        ORDER BY created_at DESC
+      `;
+      
+      const result = await db.execute(query);
+      console.log('Query result rows count:', result.rows.length);
+      console.log('Sample row:', result.rows[0]);
+      
+      // Format the response to match frontend expectations
+      return result.rows.map((row: any) => ({
+        id: row.id,
+        parentId: row.parent_id,
+        childId: row.child_id,
+        title: row.title,
+        titleAr: row.title_ar,
+        description: row.description,
+        descriptionAr: row.description_ar,
+        rewardAmount: parseFloat(row.reward_amount),
+        requiredCount: row.required_count,
+        currentCount: row.current_count,
+        isCompleted: row.is_completed,
+        isRewardPaid: row.is_reward_paid,
+        emoji: row.emoji,
+        dueDate: row.due_date,
+        completedAt: row.completed_at,
+        createdAt: row.created_at,
+        updatedAt: row.updated_at
+      })) as ParentalTask[];
+    } catch (error) {
+      console.error('Error in getParentalTasksByChild:', error);
+      console.error('Query was:', query);
+      return [];
+    }
   }
 
   async updateParentalTask(taskId: string, updates: Partial<ParentalTask>): Promise<ParentalTask> {

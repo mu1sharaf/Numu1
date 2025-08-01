@@ -839,8 +839,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/parental-tasks/child', demoMiddleware, async (req: any, res) => {
     try {
-      const childId = req.user.claims.sub;
+      const childId = 'ahmad'; // Child ID for demo
+      console.log('Route called, fetching tasks for child:', childId);
       const tasks = await storage.getParentalTasksByChild(childId);
+      console.log('Tasks fetched:', tasks.length);
       res.json(tasks);
     } catch (error) {
       console.error("Error fetching child tasks:", error);
@@ -872,17 +874,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating task:", error);
       res.status(500).json({ message: "فشل في تحديث المهمة" });
-    }
-  });
-
-  app.get('/api/parental-tasks/child', demoMiddleware, async (req: any, res) => {
-    try {
-      const childId = 'ahmad'; // Child ID for demo
-      const tasks = await storage.getParentalTasksByChild(childId);
-      res.json(tasks);
-    } catch (error) {
-      console.error("Error fetching child tasks:", error);
-      res.status(500).json({ message: "فشل في جلب المهام" });
     }
   });
 
