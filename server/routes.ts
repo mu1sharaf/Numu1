@@ -877,7 +877,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // AI Assistant endpoints - Zapier Integration
+  // AI Assistant endpoints - OpenAI GPT-4o Integration
   app.post('/api/ai-chat', demoMiddleware, async (req: any, res) => {
     try {
       const { message, mode, context } = req.body;
@@ -885,58 +885,57 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Get user info for context
       const user = await storage.getUser(userId);
-      
-      // Prepare payload for Zapier webhook
-      const zapierPayload = {
-        message: message,
-        mode: mode || 'adult', // 'child' or 'adult'
-        context: context || {},
-        userId: userId,
-        userName: user?.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : 'مستخدم',
-        userBalance: mode === 'child' ? user?.childBalance : user?.balance,
-        timestamp: new Date().toISOString(),
-        language: 'ar', // Arabic language
-        app: 'نمو - Alinma Bank'
-      };
-
-      console.log('Processing AI chat request:', zapierPayload);
-
-      // Generate smart AI responses based on context
-      let aiResponse = "";
-      let category = "general";
-
-      // Simple AI responses based on keywords and context
-      const userMessage = message.toLowerCase();
-      
-      if (userMessage.includes('مهام') || userMessage.includes('task')) {
-        category = "tasks";
-        aiResponse = mode === 'child' 
-          ? "رائع! المهام طريقة ممتازة لتعلم إدارة المال. أكمل مهامك واكسب المكافآت! 🎯"
-          : "نظام المهام التحفيزية يساعدك في تعليم أطفالك المسؤولية المالية. يمكنك إنشاء مهام مع مكافآت مالية تُضاف تلقائياً لحساب الطفل عند إكمالها.";
-      } else if (userMessage.includes('توفير') || userMessage.includes('ادخار') || userMessage.includes('saving')) {
-        category = "savings";
-        aiResponse = mode === 'child' 
-          ? "الادخار عادة رائعة! ابدأ بمبلغ صغير واحتفظ به في محفظتك. كل ريال صغير سيصبح كبيراً! 💰"
-          : "الادخار أساس الأمان المالي. ننصح بقاعدة 50/30/20: 50% للضروريات، 30% للترفيه، 20% للادخار.";
-      } else if (userMessage.includes('إنفاق') || userMessage.includes('شراء') || userMessage.includes('spend')) {
-        category = "spending";
-        aiResponse = mode === 'child' 
-          ? "فكر قبل الشراء: هل أحتاج هذا حقاً؟ أم أريده فقط؟ الفرق مهم جداً! 🤔"
-          : "قبل أي شراء غير ضروري، طبق قاعدة الـ24 ساعة: انتظر يوماً كاملاً للتفكير. هذا يمنع الشراء العاطفي.";
-      } else if (userMessage.includes('هدف') || userMessage.includes('goal')) {
-        category = "goals";
-        aiResponse = mode === 'child' 
-          ? "الأهداف تجعل الادخار ممتعاً! حدد شيئاً تريد شراءه وادخر من أجله. ستشعر بفرحة كبيرة عند تحقيقه! 🎯"
-          : "تحديد أهداف مالية واضحة يزيد من دافعيتك للادخار. ابدأ بأهداف صغيرة قابلة للتحقيق ثم انتقل للأكبر.";
-      } else {
-        aiResponse = mode === 'child' 
-          ? "مرحباً! أنا مساعدك المالي الذكي 🤖 يمكنني مساعدتك في تعلم إدارة المال والادخار!"
-          : "أهلاً بك! أنا المساعد المالي الذكي من بنك الإنماء. يمكنني مساعدتك في إدارة أموالك وتعليم أطفالك المسؤولية المالية.";
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
       }
 
-      res.json({ message: aiResponse, category });
+      // Get additional context for AI
+      const recentTransactions = await storage.getTransactionsByUser(userId, mode === 'child' ? 'child' : 'adult', 10);
+      const savingsGoals = await storage.getSavingsGoalsByUser(userId, mode === 'child' ? 'child' : 'adult');
+
+      const aiContext = {
+        user,
+        userMode: (mode === 'child' ? 'child' : 'parent') as 'child' | 'parent',
+        recentTransactions,
+        savingsGoals,
+        balance: user.balance,
+        childBalance: user.childBalance
+      };
+
+      console.log('=== AI Assistant Request ===');
+      console.log('User Mode:', mode);
+      console.log('User:', user.firstName, user.lastName);
+      console.log('Message:', message);
+      console.log('Balance:', mode === 'child' ? user.childBalance : user.balance);
+      console.log('============================');
+
+      // Import AI assistant dynamically
+      const { aiAssistant } = await import('./ai-assistant.js');
+      
+      let response;
+      if (mode === 'child') {
+        response = await aiAssistant.getChildResponse(message, aiContext);
+      } else {
+        response = await aiAssistant.getParentResponse(message, aiContext);
+      }
+
+      // Log the response to console as requested
+      console.log('=== AI Assistant Response ===');
+      console.log('User Mode:', mode);
+      console.log('Original Message:', message);
+      console.log('AI Response:', response.message);
+      console.log('Category:', response.category);
+      if (response.suggestions && response.suggestions.length > 0) {
+        console.log('Suggestions:', response.suggestions);
+      }
+      if (response.calculatorResult) {
+        console.log('Calculator Result:', response.calculatorResult);
+      }
+      console.log('==============================');
+
+      res.json(response);
     } catch (error) {
-      console.error("Error in Zapier AI chat:", error);
+      console.error("Error in OpenAI AI chat:", error);
       
       // Fallback response in case of error
       const fallbackMessage = req.body.mode === 'child'
@@ -946,6 +945,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ 
         message: fallbackMessage, 
         category: "error" 
+      });
+    }
+  });
+
+  // AI Calculator endpoint
+  app.post('/api/ai-calculator', demoMiddleware, async (req: any, res) => {
+    try {
+      const { type, params } = req.body;
+      
+      if (!type || !params) {
+        return res.status(400).json({ message: "Missing required parameters" });
+      }
+
+      console.log('=== AI Calculator Request ===');
+      console.log('Type:', type);
+      console.log('Params:', params);
+      console.log('=============================');
+
+      // Import AI assistant dynamically
+      const { aiAssistant } = await import('./ai-assistant.js');
+      
+      const calculatorResult = await aiAssistant.performCalculation(type, params);
+
+      console.log('=== AI Calculator Response ===');
+      console.log('Result:', calculatorResult.result);
+      console.log('Explanation:', calculatorResult.explanation);
+      console.log('Recommendations:', calculatorResult.recommendations);
+      console.log('==============================');
+
+      res.json(calculatorResult);
+    } catch (error) {
+      console.error("Error in AI calculator:", error);
+      res.status(500).json({ 
+        message: "حدث خطأ في عملية الحساب", 
+        error: error.message 
       });
     }
   });
