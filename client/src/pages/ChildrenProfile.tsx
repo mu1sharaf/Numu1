@@ -146,7 +146,7 @@ export default function ChildrenProfile() {
       
       <div className="p-3 space-y-4 max-w-md mx-auto">
         {/* Profile Header */}
-        <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+        <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02] rounded-3xl" style={{
           background: 'linear-gradient(135deg, #00B5A5 0%, #4FC3F7 100%)',
           boxShadow: '0 8px 32px rgba(0, 181, 165, 0.3)',
           border: '1px solid rgba(255, 255, 255, 0.2)',
