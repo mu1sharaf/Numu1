@@ -100,6 +100,11 @@ function Router() {
           <DigitalPoliceTest />
         </ChildrenLayout>
       )} />
+      <Route path="/children/calculator" component={() => (
+        <ChildrenLayout>
+          <ChildrenSavingsCalculator />
+        </ChildrenLayout>
+      )} />
       
       {/* Authentication Routes */}
       <Route path="/login" component={Login} />
