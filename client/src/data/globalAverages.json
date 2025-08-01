@@ -1,0 +1,23 @@
+{
+  "ageGroups": {
+    "6-9": {
+      "weeklyAllowance": 15,
+      "weeklySavings": 8,
+      "weeklySpending": 7,
+      "savingsRate": 53
+    },
+    "10-14": {
+      "weeklyAllowance": 35,
+      "weeklySavings": 25,
+      "weeklySpending": 10,
+      "savingsRate": 71
+    },
+    "15-18": {
+      "weeklyAllowance": 60,
+      "weeklySavings": 35,
+      "weeklySpending": 25,
+      "savingsRate": 58
+    }
+  },
+  "currency": "ر.س"
+}
