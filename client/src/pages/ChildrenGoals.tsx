@@ -141,7 +141,7 @@ export default function ChildrenGoals() {
         <div className="text-center space-y-2">
           <div className="flex items-center justify-center space-x-2">
             <Target className="w-8 h-8 text-purple-500" />
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <h1 className="text-3xl font-bold from-purple-600 to-pink-600 bg-clip-text bg-[#00ae9f] text-[#00ac9d]">
               أهدافي المالية
             </h1>
           </div>
