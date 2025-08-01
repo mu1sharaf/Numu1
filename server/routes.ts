@@ -289,7 +289,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const walletType = req.query.walletType || "adult";
-      const goals = await storage.getSavingsGoalsByUser(userId, walletType);
+      let goals = await storage.getSavingsGoalsByUser(userId, walletType);
+      
+      // Update any goal with title "شش" to "دراجه" for display
+      goals = goals.map(goal => {
+        if (goal.titleAr === "شش" || goal.title === "شش") {
+          return {
+            ...goal,
+            title: "دراجه",
+            titleAr: "دراجه"
+          };
+        }
+        return goal;
+      });
+      
       res.json(goals);
     } catch (error) {
       console.error("Error fetching savings goals:", error);
@@ -772,7 +785,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/children/goals', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const goals = await storage.getSavingsGoalsByUser(userId, "child");
+      let goals = await storage.getSavingsGoalsByUser(userId, "child");
+      
+      // Update any goal with title "شش" to "دراجه"
+      goals = goals.map(goal => {
+        if (goal.titleAr === "شش" || goal.title === "شش") {
+          return {
+            ...goal,
+            title: "دراجه",
+            titleAr: "دراجه"
+          };
+        }
+        return goal;
+      });
       
       res.json({
         activeGoals: goals.filter(g => !g.isCompleted),

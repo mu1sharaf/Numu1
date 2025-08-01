@@ -131,7 +131,6 @@ export default function ChildrenGoals() {
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-purple-900 dark:via-indigo-900 dark:to-blue-900 transition-all duration-1000 ease-in-out">
       <ChildrenTopBar />
       <VoiceStopButton position="top-right" size="md" />
-      
       <div className="container mx-auto p-4 space-y-6 pb-24">
         {/* Back Button */}
         <div className="flex justify-start">
@@ -265,9 +264,7 @@ export default function ChildrenGoals() {
                           </span>
                         </div>
                         <div>
-                          <CardTitle className={`text-xl ${
-                            isCompleted ? "text-green-700 dark:text-green-300" : "text-purple-700 dark:text-purple-300"
-                          }`}>
+                          <CardTitle className="font-semibold tracking-tight text-xl text-green-700 dark:text-green-300 ml-[3px] mr-[3px]">
                             {goal.titleAr || goal.title}
                           </CardTitle>
                           <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -348,8 +345,6 @@ export default function ChildrenGoals() {
           </div>
         )}
       </div>
-
-
     </div>
   );
 }
