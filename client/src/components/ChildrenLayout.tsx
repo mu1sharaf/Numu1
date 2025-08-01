@@ -133,7 +133,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
         </div>
       </div>
       {/* Bottom Tab Bar for Children - Resized to match adult navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/30 backdrop-blur-lg border-t border-white/10 px-6 py-2 z-50 shadow-lg">
+      <nav className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/30 backdrop-blur-lg border-t border-white/10 px-6 py-2 z-50 shadow-lg pt-[0px] pb-[0px]">
         <div className="grid grid-cols-5 gap-1">
           {childTabItems.map((item) => {
             const isActive = location === item.path;
