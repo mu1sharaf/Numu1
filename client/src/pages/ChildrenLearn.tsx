@@ -1704,7 +1704,7 @@ export default function ChildrenLearn() {
                       </Button>
                       <category.icon className="h-8 w-8 mx-auto mb-2 drop-shadow-lg" />
                       <h1 className="text-lg font-bold mb-1">{category.title}</h1>
-                      <p className="text-sm opacity-90 text-[#20222b]">{category.description}</p>
+                      <p className="text-sm opacity-90">{category.description}</p>
                       
                       <div className="mt-3 space-y-2">
                         <Progress value={(category.completedLessons / category.totalLessons) * 100} className="h-2 bg-white/20" />
