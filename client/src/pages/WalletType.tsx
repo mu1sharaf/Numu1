@@ -5,7 +5,7 @@ import { useLocation } from "wouter";
 import Layout from "@/components/Layout";
 import { useLanguage } from "@/components/LanguageProvider";
 import LanguageToggle from "@/components/LanguageToggle";
-import childrenWalletIcon from "@assets/WhatsApp_Image_2025-08-01_at_1.27.25_PM-removebg-preview_1754044509685.png";
+import childrenWalletIcon from "@assets/ChatGPT Image 1 أغسطس 2025، 03_54_16 م_1754052938119.png";
 
 export default function WalletType() {
   const [, setLocation] = useLocation();
