@@ -131,7 +131,7 @@ export default function ChildrenGoals() {
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-purple-900 dark:via-indigo-900 dark:to-blue-900 transition-all duration-1000 ease-in-out">
       <ChildrenTopBar />
       <VoiceStopButton position="top-right" size="md" />
-      <div className="container mx-auto p-4 space-y-6 pb-24">
+      <div className="container mx-auto p-4 space-y-6 pb-24 bg-[#eefdf4]">
         {/* Back Button */}
         <div className="flex justify-start">
           <BackButton to="/children" />
