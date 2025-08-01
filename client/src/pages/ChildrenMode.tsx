@@ -155,74 +155,26 @@ export default function ChildrenMode() {
         {/* Financial IQ Meter - Near Top of Dashboard */}
         <FinancialIQMeter data={financialIQData} />
 
-        {/* Balance Card - Bank Card Design */}
-        <div className="relative perspective-1000">
-          <div className="relative w-full h-52 transition-all duration-500 hover:scale-[1.02]" style={{
-            transformStyle: 'preserve-3d'
-          }}>
-            <div className="absolute inset-0 w-full h-full" style={{
-              background: 'linear-gradient(135deg, #0D9488 0%, #047857 50%, #065F46 100%)',
-              borderRadius: '16px',
-              boxShadow: '0 8px 32px rgba(13, 148, 136, 0.4)',
-              color: 'white',
-              fontFamily: 'Tajawal, sans-serif'
-            }}>
-              <div className="absolute inset-0 p-6 flex flex-col justify-between">
-                {/* Top Row - Logo and Bank Name */}
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-3">
-                    {/* Chip Icon */}
-                    <div className="w-12 h-9 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center shadow-lg">
-                      <div className="grid grid-cols-2 gap-1 w-8 h-6">
-                        <div className="bg-yellow-600 rounded-sm"></div>
-                        <div className="bg-yellow-600 rounded-sm"></div>
-                        <div className="bg-yellow-600 rounded-sm"></div>
-                        <div className="bg-yellow-600 rounded-sm"></div>
-                      </div>
-                    </div>
-                    {/* Mada Logo */}
-                    <div className="bg-white rounded-lg px-3 py-1">
-                      <div className="flex items-center gap-2">
-                        <div className="flex flex-col gap-px">
-                          <div className="w-4 h-1 bg-blue-500 rounded-sm"></div>
-                          <div className="w-4 h-1 bg-green-500 rounded-sm"></div>
-                        </div>
-                        <span className="text-black text-xs font-bold">مدى</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-white font-bold text-lg">بنك نمو</div>
-                    <div className="text-white/80 text-xs">NUMU BANK</div>
-                  </div>
-                </div>
-
-                {/* Middle - Account Type */}
-                <div className="text-right">
-                  <div className="text-white/90 text-sm mb-1">رصيد الحساب</div>
-                  <div className="flex items-center justify-end gap-2 text-3xl font-bold text-white">
-                    <span>{childData.balance.toFixed(2)}</span>
-                    <span className="text-2xl">ر.س</span>
-                  </div>
-                </div>
-
-                {/* Bottom - Card Number and Account Name */}
-                <div className="flex items-end justify-between">
-                  <div className="text-white">
-                    <div className="text-sm font-medium mb-1">حساب الأطفال</div>
-                  </div>
-                  <div className="text-right text-white">
-                    <div className="text-lg font-mono tracking-wider">•••• •••• •••• 5678</div>
-                  </div>
-                </div>
+        {/* Balance Card - Simple Design */}
+        <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+          background: 'rgba(255, 255, 255, 0.95)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
+          fontFamily: 'Tajawal, sans-serif',
+          color: '#1B263B',
+          backdropFilter: 'blur(16px)'
+        }}>
+          <CardContent className="p-3">
+            <div className="text-center">
+              <Coins className="h-6 w-6 mx-auto mb-2" />
+              <div className="text-xl font-bold mb-1 flex items-center justify-center gap-2">
+                <RiyalSymbol size="lg" color="dark" />
+                {childData.balance.toFixed(2)}
               </div>
-
-              {/* Decorative Elements */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-12 translate-x-12"></div>
-              <div className="absolute bottom-0 left-0 w-20 h-20 bg-white/5 rounded-full translate-y-6 -translate-x-6"></div>
+              <p className="text-sm opacity-90">رصيدي الحالي</p>
             </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
         {/* Investment Simulator */}
         <InvestmentSimulator />

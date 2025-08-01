@@ -176,91 +176,73 @@ export default function ChildrenPiggyBank() {
         </CardContent>
       </Card>
 
-      {/* Children's Bank Card - Standard Size */}
-      <div className="relative mx-auto" style={{
-        width: '340px', // Standard credit card width (3.37 inches)
-        height: '214px', // Standard credit card height (2.125 inches)
-      }}>
-        <Card className="relative overflow-hidden border-0 shadow-2xl h-full" style={{
-          borderRadius: '16px' // Standard credit card corner radius
+      {/* Children's Bank Card - New Design */}
+      <div className="relative perspective-1000">
+        <div className="relative w-full h-52 transition-all duration-500 hover:scale-[1.02]" style={{
+          transformStyle: 'preserve-3d'
         }}>
-          <div className="absolute inset-0 bg-gradient-to-br from-[#00B5A5] via-[#14B8A6] to-[#0F766E]"></div>
-          
-          {/* Decorative Elements */}
-          <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-12 translate-x-12"></div>
-          <div className="absolute bottom-0 left-0 w-16 h-16 bg-white/5 rounded-full translate-y-8 -translate-x-8"></div>
-          
-          <CardContent className="relative h-full p-5 text-white flex flex-col justify-between">
-            {/* Top Row - Bank Info, Logo and Chip */}
-            <div className="flex justify-between items-start">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-white rounded-lg p-1.5 shadow-md">
-                  <img 
-                    src="/assets/Untitled design (1)_1754045968241.png" 
-                    alt="نمو" 
-                    className="w-full h-full object-contain"
-                  />
+          <div className="absolute inset-0 w-full h-full" style={{
+            background: 'linear-gradient(135deg, #0D9488 0%, #047857 50%, #065F46 100%)',
+            borderRadius: '16px',
+            boxShadow: '0 8px 32px rgba(13, 148, 136, 0.4)',
+            color: 'white',
+            fontFamily: 'Tajawal, sans-serif'
+          }}>
+            <div className="absolute inset-0 p-6 flex flex-col justify-between">
+              {/* Top Row - Logo and Bank Name */}
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-3">
+                  {/* Chip Icon */}
+                  <div className="w-12 h-9 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center shadow-lg">
+                    <div className="grid grid-cols-2 gap-1 w-8 h-6">
+                      <div className="bg-yellow-600 rounded-sm"></div>
+                      <div className="bg-yellow-600 rounded-sm"></div>
+                      <div className="bg-yellow-600 rounded-sm"></div>
+                      <div className="bg-yellow-600 rounded-sm"></div>
+                    </div>
+                  </div>
+                  {/* Mada Logo */}
+                  <div className="bg-white rounded-lg px-3 py-1">
+                    <div className="flex items-center gap-2">
+                      <div className="flex flex-col gap-px">
+                        <div className="w-4 h-1 bg-blue-500 rounded-sm"></div>
+                        <div className="w-4 h-1 bg-green-500 rounded-sm"></div>
+                      </div>
+                      <span className="text-black text-xs font-bold">مدى</span>
+                    </div>
+                  </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-lg font-bold">بنك نمو</div>
-                  <div className="text-xs opacity-80">NUMU BANK</div>
+                  <div className="text-white font-bold text-lg">بنك نمو</div>
+                  <div className="text-white/80 text-xs">NUMU BANK</div>
                 </div>
               </div>
-              <div className="flex flex-col items-end gap-2">
-                {/* EMV Chip */}
-                <div className="w-14 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center shadow-lg">
-                  <div className="w-10 h-7 bg-black/20 rounded-sm grid grid-cols-2 gap-px p-1">
-                    <div className="bg-yellow-300 rounded-sm"></div>
-                    <div className="bg-yellow-300 rounded-sm"></div>
-                    <div className="bg-yellow-300 rounded-sm"></div>
-                    <div className="bg-yellow-300 rounded-sm"></div>
-                  </div>
-                </div>
-                {/* Payment Network Logo */}
-                <div className="bg-white/20 rounded-lg p-2 backdrop-blur-sm">
-                  <div className="w-12 h-8 bg-white rounded-sm flex items-center justify-center">
-                    <span className="text-teal-600 text-xs font-bold">مدى</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            {/* Middle Section - Balance and Account Type */}
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs text-white/80 mb-1">رصيد الحساب</p>
-                  <div className="text-2xl font-bold tracking-wider flex items-center gap-2">
-                    <RiyalSymbol size="md" color="white" />
-                    <span>{savingsData.balance.toFixed(2)}</span>
-                  </div>
-                </div>
-                <div className="text-sm opacity-80 bg-white/10 px-3 py-1 rounded-full">
-                  حساب الأطفال
-                </div>
-              </div>
-              
-              {/* Card Number */}
-              <div className="font-mono text-xl tracking-widest">
-                5678 •••• •••• ••••
-              </div>
-            </div>
-            
-            {/* Bottom Row - Card Holder and Expiry */}
-            <div className="flex justify-between items-end">
-              <div>
-                <div className="text-xs opacity-70 mb-1">اسم حامل البطاقة</div>
-                <div className="text-sm font-semibold">
-                  {user?.firstName ? user.firstName.toUpperCase() : 'DEMO CHILD'}
-                </div>
-              </div>
+
+              {/* Middle - Account Type */}
               <div className="text-right">
-                <div className="text-xs opacity-70 mb-1">تاريخ الانتهاء</div>
-                <div className="text-sm font-mono">12/28</div>
+                <div className="text-white/90 text-sm mb-1">رصيد الحساب</div>
+                <div className="flex items-center justify-end gap-2 text-3xl font-bold text-white">
+                  <span>{savingsData.balance.toFixed(2)}</span>
+                  <span className="text-2xl">ر.س</span>
+                </div>
+              </div>
+
+              {/* Bottom - Card Number and Account Name */}
+              <div className="flex items-end justify-between">
+                <div className="text-white">
+                  <div className="text-sm font-medium mb-1">حساب الأطفال</div>
+                </div>
+                <div className="text-right text-white">
+                  <div className="text-lg font-mono tracking-wider">•••• •••• •••• 5678</div>
+                </div>
               </div>
             </div>
-          </CardContent>
-        </Card>
+
+            {/* Decorative Elements */}
+            <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-12 translate-x-12"></div>
+            <div className="absolute bottom-0 left-0 w-20 h-20 bg-white/5 rounded-full translate-y-6 -translate-x-6"></div>
+          </div>
+        </div>
       </div>
 
       {/* Streak Display - Outside the card */}
