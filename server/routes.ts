@@ -49,6 +49,71 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Register parental control routes
   registerParentalRoutes(app);
 
+  // Parental oversight API endpoints
+  app.get('/api/parental/child-profile/:childId', demoMiddleware, async (req: any, res) => {
+    try {
+      // Return demo child profile data
+      const childProfile = {
+        id: 'demo-child',
+        name: 'أحمد',
+        age: 10,
+        balance: 200,
+        totalSavings: 150,
+        weeklyAllowance: 50,
+        lastActivity: new Date().toISOString(),
+        avatar: '👦'
+      };
+      res.json(childProfile);
+    } catch (error) {
+      console.error("Error fetching child profile:", error);
+      res.status(500).json({ message: "Failed to fetch child profile" });
+    }
+  });
+
+  app.get('/api/parental/learning-progress/:childId', demoMiddleware, async (req: any, res) => {
+    try {
+      // Return demo learning progress data
+      const learningProgress = {
+        completedLessons: 8,
+        totalLessons: 36,
+        categoriesProgress: {
+          'financial-basics': 3,
+          'savings-planning': 2,
+          'smart-spending': 1,
+          'financial-security': 1,
+          'interactive-stories': 1,
+          'digital-police-game': 0,
+          'interactive-games': 0
+        },
+        recentCompletions: [
+          { lessonId: 1, title: 'مقدمة في المال', completedAt: new Date().toISOString() },
+          { lessonId: 2, title: 'أهمية الادخار', completedAt: new Date().toISOString() }
+        ]
+      };
+      res.json(learningProgress);
+    } catch (error) {
+      console.error("Error fetching learning progress:", error);
+      res.status(500).json({ message: "Failed to fetch learning progress" });
+    }
+  });
+
+  app.get('/api/parental/achievements/:childId', demoMiddleware, async (req: any, res) => {
+    try {
+      // Return demo achievements data
+      const achievements = [
+        { id: 'first-lesson', name: 'بداية التعلم', earned: true, earnedAt: new Date().toISOString() },
+        { id: 'first-save', name: 'أول ادخار', earned: true, earnedAt: new Date().toISOString() },
+        { id: 'quiz-master', name: 'بطل المسابقات', earned: true, earnedAt: new Date().toISOString() },
+        { id: 'saving-goal', name: 'محقق الأهداف', earned: false },
+        { id: 'digital-police', name: 'الشرطي الرقمي', earned: false }
+      ];
+      res.json(achievements);
+    } catch (error) {
+      console.error("Error fetching achievements:", error);
+      res.status(500).json({ message: "Failed to fetch achievements" });
+    }
+  });
+
   // User routes
   app.patch('/api/user/balance', demoMiddleware, async (req: any, res) => {
     try {

@@ -201,7 +201,7 @@ export default function Home() {
             </div>
             
             <div className="grid grid-cols-2 gap-3 mb-4">
-              {/* Child Wallet 1 */}
+              {/* Child Access */}
               <Button
                 variant="ghost"
                 onClick={() => setLocation('/children')}
@@ -212,11 +212,8 @@ export default function Home() {
                     <Baby className="w-7 h-7 text-white" />
                   </div>
                   <div className="text-center">
-                    <div className="font-medium text-sm mb-2">محفظة أحمد</div>
-                    <div className="flex items-center justify-center gap-2 text-2xl font-bold opacity-95">
-                      <RiyalSymbol size="lg" color="white" className="opacity-85" />
-                      <span className="tracking-tight">200</span>
-                    </div>
+                    <div className="font-medium text-sm mb-2">وضع الأطفال</div>
+                    <div className="text-xs opacity-80">محفظة أحمد المستقلة</div>
                   </div>
                 </div>
               </Button>
