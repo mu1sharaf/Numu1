@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -24,6 +25,7 @@ export default function Wallet() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const { user, balance, refreshBalance, updateBalanceOptimistically } = useBalance();
+  const [, setLocation] = useLocation();
 
   const { data: transactions = [] } = useQuery<any[]>({
     queryKey: ["/api/transactions"],
@@ -35,6 +37,16 @@ export default function Wallet() {
 
   const { data: spendingTrends = [] } = useQuery<any[]>({
     queryKey: ["/api/spending/trends", { days: 7 }],
+  });
+
+  // Get children's weekly progress data
+  const { data: childProgress } = useQuery<any>({
+    queryKey: ["/api/children/weekly-progress"],
+  });
+
+  // Get children's dashboard data for balance
+  const { data: childDashboard } = useQuery<any>({
+    queryKey: ["/api/children/dashboard"],
   });
 
   const transferMutation = useMutation({
@@ -417,7 +429,7 @@ export default function Wallet() {
                 <div className="text-right">
                   <div className="flex items-center gap-1 text-2xl font-bold text-green-600 dark:text-green-400">
                     <RiyalSymbol size="lg" color="dark" />
-                    <span>200.00</span>
+                    <span>{childDashboard?.balance?.toFixed(2) || "200.00"}</span>
                   </div>
                   <p className="text-xs text-gray-500 mt-1">محفظة مستقلة</p>
                 </div>
@@ -426,23 +438,29 @@ export default function Wallet() {
               <div className="mt-4 pt-4 border-t border-green-200 dark:border-green-700">
                 <div className="grid grid-cols-3 gap-4 text-center">
                   <div>
-                    <p className="text-lg font-bold text-green-600 dark:text-green-400">25</p>
+                    <p className="text-lg font-bold text-green-600 dark:text-green-400">
+                      {childProgress?.saved || 0}
+                    </p>
                     <p className="text-xs text-gray-600 dark:text-gray-400">مدخر هذا الأسبوع</p>
                   </div>
                   <div>
-                    <p className="text-lg font-bold text-blue-600 dark:text-blue-400">15</p>
+                    <p className="text-lg font-bold text-blue-600 dark:text-blue-400">
+                      {childProgress?.spent || 0}
+                    </p>
                     <p className="text-xs text-gray-600 dark:text-gray-400">مصروف هذا الأسبوع</p>
                   </div>
                   <div>
-                    <p className="text-lg font-bold text-orange-600 dark:text-orange-400">3</p>
-                    <p className="text-xs text-gray-600 dark:text-gray-400">دروس مكتملة</p>
+                    <p className="text-lg font-bold text-orange-600 dark:text-orange-400">
+                      {childProgress?.earned || 0}
+                    </p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">مكتسب هذا الأسبوع</p>
                   </div>
                 </div>
               </div>
               
               <Button 
                 className="w-full mt-4 bg-green-600 hover:bg-green-700 text-white border-0"
-                onClick={() => window.location.href = '/children'}
+                onClick={() => setLocation('/children')}
               >
                 الذهاب إلى وضع الأطفال
               </Button>
