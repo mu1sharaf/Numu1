@@ -54,7 +54,7 @@ export default function GlobalComparisonWidget({
           className="flex items-center gap-3 mb-6 cursor-pointer"
           onClick={() => setIsExpanded(!isExpanded)}
         >
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center shadow-lg" style={{ backgroundColor: '#009488' }}>
+          <div className="w-12 h-12 rounded-xl flex items-center justify-center shadow-lg" style={{ backgroundColor: '#22c55e' }}>
             <Globe className="w-6 h-6 text-white" />
           </div>
           <div className="flex-1">
@@ -77,7 +77,7 @@ export default function GlobalComparisonWidget({
                   <savingsStatus.icon className={`w-5 h-5 ${savingsStatus.color}`} />
                   <span className="font-medium text-gray-800 dark:text-white">الادخار الأسبوعي</span>
                 </div>
-                <span className="text-xs px-3 py-1 rounded-full bg-blue-50 font-medium text-[#009488]">
+                <span className="text-xs px-3 py-1 rounded-full bg-blue-50 font-medium text-green-600">
                   {savingsStatus.text}
                 </span>
               </div>
@@ -135,7 +135,7 @@ export default function GlobalComparisonWidget({
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-2xl font-bold text-[#009488] dark:text-[#009488]">
+                  <p className="text-2xl font-bold text-green-600 dark:text-green-600">
                     {Math.round(savingsComparison)}%
                   </p>
                   <p className="text-xs text-gray-500">من المتوسط</p>

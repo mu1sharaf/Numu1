@@ -28,25 +28,25 @@ export default function WelcomeScreen() {
     {
       icon: TrendingUp,
       title: "أهداف الادخار",
-      bgColor: "bg-[#009488]",
+      bgColor: "bg-green-600",
       iconColor: "text-white"
     },
     {
       icon: BarChart3,
       title: "النمو المالي", 
-      bgColor: "bg-[#009488]",
+      bgColor: "bg-green-600",
       iconColor: "text-white"
     },
     {
       icon: Trophy,
       title: "الإنجازات",
-      bgColor: "bg-[#009488]", 
+      bgColor: "bg-green-600", 
       iconColor: "text-white"
     },
     {
       icon: BookOpen,
       title: "التعليم المالي",
-      bgColor: "bg-[#009488]",
+      bgColor: "bg-green-600",
       iconColor: "text-white"
     }
   ];
