@@ -153,7 +153,7 @@ export default function ChildrenProfile() {
         {/* Profile Stats */}
         <Card className="p-4 border border-gray-200 rounded-xl">
           <div className="text-center mb-4">
-            <div className="w-16 h-16 rounded-full mx-auto bg-teal-100 flex items-center justify-center text-2xl mb-2">
+            <div className="w-16 h-16 rounded-2xl mx-auto bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-2xl mb-2 shadow-lg">
               👦
             </div>
             <h2 className="text-xl font-bold text-gray-800">{CHILD_NAME}</h2>
