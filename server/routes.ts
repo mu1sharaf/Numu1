@@ -575,13 +575,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/children/dashboard', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
+      const [user, childSavingsGoals, childAchievements] = await Promise.all([
+        storage.getUser(userId),
+        storage.getSavingsGoalsByUser(userId, "child"), // Fetch child-specific goals
+        storage.getUserAchievements(userId)
+      ]);
       
       res.json({
-        balance: parseFloat(user?.childBalance || "100.00"), // Use separate child balance
+        balance: parseFloat(user?.childBalance || "200.00"), // Use separate child balance
         weeklyAllowance: 50, // Fixed weekly allowance for children
-        savingsGoals: [], // Simplified for children
-        achievements: [],
+        savingsGoals: childSavingsGoals, // Child-specific savings goals
+        achievements: childAchievements.filter(achievement => achievement.walletType === "child"),
         points: parseInt(user?.points?.toString() || "0"),
         streak: 0,
         completedLessons: 0
@@ -611,19 +615,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/children/savings', demoMiddleware, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
+      const [user, childSavingsGoals, recentTransactions] = await Promise.all([
+        storage.getUser(userId),
+        storage.getSavingsGoalsByUser(userId, "child"),
+        storage.getTransactionsByUser(userId, "child", 10)
+      ]);
+      
+      // Calculate actual savings from child savings goals
+      const totalSavedInGoals = childSavingsGoals.reduce((sum, goal) => 
+        sum + parseFloat(goal.currentAmount || "0"), 0
+      );
       
       res.json({
-        balance: parseFloat(user?.childBalance || "150"),
+        balance: parseFloat(user?.childBalance || "200"),
         todaySavings: 5,
         weekSavings: 25,
         monthSavings: 100,
-        totalSavings: parseFloat(user?.childBalance || "150"),
+        totalSavings: totalSavedInGoals,
+        savingsGoals: childSavingsGoals,
+        recentTransactions: recentTransactions,
         streak: 3
       });
     } catch (error) {
       console.error("Error fetching savings data:", error);
       res.status(500).json({ message: "Failed to fetch savings data" });
+    }
+  });
+
+  // Children-specific transactions endpoint
+  app.get('/api/children/transactions', demoMiddleware, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const limit = parseInt(req.query.limit as string) || 10;
+      
+      const transactions = await storage.getTransactionsByUser(userId, "child", limit);
+      res.json(transactions);
+    } catch (error) {
+      console.error("Error fetching child transactions:", error);
+      res.status(500).json({ message: "Failed to fetch child transactions" });
     }
   });
 
