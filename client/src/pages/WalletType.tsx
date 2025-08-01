@@ -40,7 +40,9 @@ export default function WalletType() {
         </div>
         
         {/* Voice Stop Button */}
-        <VoiceStopButton position="top-left" size="sm" />
+        <div className="absolute top-6 right-24 z-50">
+          <VoiceStopButton size="sm" />
+        </div>
         
         {/* Back Button */}
         <div className="absolute top-6 left-6 z-50">
