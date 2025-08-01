@@ -160,51 +160,7 @@ export default function ChildrenProfile() {
               boxShadow: '0 8px 25px rgba(0, 181, 165, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1)',
               border: '2px solid rgba(255, 255, 255, 0.15)'
             }}>
-              <div className="absolute inset-0 p-5 text-white flex flex-col justify-between">
-                {/* Top Row - Bank Name and Logo */}
-                <div className="flex justify-between items-start">
-                  <div className="text-right">
-                    <div className="text-lg font-bold mb-1">بنك نمو</div>
-                    <div className="text-xs opacity-80">NUMU BANK</div>
-                  </div>
-                  <div className="bg-white/20 rounded-lg p-2 backdrop-blur-sm">
-                    <div className="w-8 h-6 bg-white rounded-sm flex items-center justify-center">
-                      <span className="text-teal-600 text-xs font-bold">مدى</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Middle - Chip and Card Number */}
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="w-12 h-9 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-md flex items-center justify-center">
-                      <div className="w-8 h-6 bg-black/20 rounded-sm grid grid-cols-2 gap-px p-1">
-                        <div className="bg-yellow-300 rounded-sm"></div>
-                        <div className="bg-yellow-300 rounded-sm"></div>
-                        <div className="bg-yellow-300 rounded-sm"></div>
-                        <div className="bg-yellow-300 rounded-sm"></div>
-                      </div>
-                    </div>
-                    <div className="text-xs opacity-70">تجريبي</div>
-                  </div>
-                  
-                  <div className="font-mono text-lg tracking-widest">
-                    5234 **** **** 8791
-                  </div>
-                </div>
-
-                {/* Bottom Row - Name and Expiry */}
-                <div className="flex justify-between items-end">
-                  <div>
-                    <div className="text-xs opacity-70 mb-1">اسم حامل البطاقة</div>
-                    <div className="text-sm font-semibold">{CHILD_NAME}</div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-xs opacity-70 mb-1">تاريخ الانتهاء</div>
-                    <div className="text-sm font-mono">12/29</div>
-                  </div>
-                </div>
-              </div>
+              
 
               {/* Decorative Elements */}
               <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-8 translate-x-8"></div>
