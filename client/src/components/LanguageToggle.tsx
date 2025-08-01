@@ -32,5 +32,16 @@ export default function LanguageToggle({ variant = "default", size = "sm" }: Lan
     }
   };
 
-  return null;
+  return (
+    <Button
+      onClick={toggleLanguage}
+      className={`${getButtonClasses()} ${getSizeClasses()} flex items-center justify-center gap-2`}
+      variant="ghost"
+    >
+      <Globe2 className="w-4 h-4" />
+      <span className="text-sm font-medium">
+        {isArabic ? "EN" : "عربي"}
+      </span>
+    </Button>
+  );
 }
