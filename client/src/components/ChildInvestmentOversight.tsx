@@ -46,7 +46,7 @@ interface ChildInvestmentOversightProps {
 
 export default function ChildInvestmentOversight({ childId }: ChildInvestmentOversightProps) {
   // Fetch child's investments for parental oversight
-  const { data: childInvestments = [], isLoading } = useQuery({
+  const { data: childInvestments = [], isLoading } = useQuery<any[]>({
     queryKey: [`/api/parental/investments/${childId}`],
   });
 
