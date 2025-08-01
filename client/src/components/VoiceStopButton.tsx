@@ -50,13 +50,7 @@ const VoiceStopButton = ({
       variant="ghost"
       size="sm"
       onClick={handleClick}
-      className={cn(
-        positionClasses[position],
-        sizeClasses[size],
-        'rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm shadow-md hover:bg-white dark:hover:bg-slate-800 border border-gray-200 dark:border-slate-700 z-50 transition-all duration-200',
-        isSpeaking ? 'text-red-500 hover:text-red-600' : 'text-blue-500 hover:text-blue-600',
-        className
-      )}
+      className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-3 absolute top-4 right-4 h-8 w-8 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm shadow-md hover:bg-white dark:hover:bg-slate-800 border border-gray-200 dark:border-slate-700 z-50 transition-all duration-200 text-blue-500 hover:text-blue-600 ml-[-85px] mr-[-85px] mt-[-8px] mb-[-8px]"
       title={isSpeaking ? 'إيقاف الصوت' : 'تشغيل الصوت'}
     >
       {isSpeaking ? (
