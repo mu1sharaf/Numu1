@@ -143,17 +143,17 @@ export default function Home() {
           <Card className="bg-white/15 backdrop-blur-md border-0 mb-6 shadow-xl rounded-3xl">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-sm opacity-90 flex items-center">
-                  <Wallet className="w-4 h-4 ml-2" />
-                  {t("common.balance")}
+                <p className="text-sm text-white opacity-90 flex items-center">
+                  <Wallet className="w-4 h-4 ml-2 text-white" />
+                  <span className="text-white">{t("common.balance")}</span>
                 </p>
-                <div className="text-xs bg-white/20 px-2 py-1 rounded-full">
+                <div className="text-xs bg-white/20 px-2 py-1 rounded-full text-white">
                   {t("walletType.adult")}
                 </div>
               </div>
               <div className="flex items-center justify-center gap-3 text-5xl font-bold">
                 <RiyalSymbol size="xxl" color="white" className="opacity-90" />
-                <span className="tracking-tight">{parseFloat(balance || "1500").toLocaleString('en-US')}</span>
+                <span className="tracking-tight text-white">{parseFloat(balance || "1500").toLocaleString('en-US')}</span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
