@@ -127,46 +127,33 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
         {children}
       </main>
       {/* AI Assistant - Fixed position optimized for all devices */}
-      <div className="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-30">
+      <div className="fixed bottom-16 left-1/2 transform -translate-x-1/2 z-30">
         <div className="pb-safe">
           <CentralChatAssistant isChildMode={true} />
         </div>
       </div>
-      {/* Bottom Tab Bar for Children - Dark Mode Support */}
-      <div className="fixed bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-md z-40 backdrop-blur-lg border-t bg-white/30 dark:bg-slate-900/30 border-white/10 dark:border-slate-700/30 shadow-lg"
-        style={{ 
-          boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.1)'
-        }}>
-        <div className="grid grid-cols-5 gap-1 p-2 pl-[24px] pr-[24px] pt-[8px] pb-[8px]">
+      {/* Bottom Tab Bar for Children - Resized to match adult navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/30 backdrop-blur-lg border-t border-white/10 px-6 py-2 z-50 shadow-lg">
+        <div className="grid grid-cols-5 gap-1">
           {childTabItems.map((item) => {
             const isActive = location === item.path;
             return (
               <button
                 key={item.path}
                 onClick={() => setLocation(item.path)}
-                className="flex flex-col items-center space-y-1 p-2 rounded-xl transition-all duration-300 relative transform hover:scale-105"
-              >
-                <div className={`p-1.5 rounded-lg transition-all duration-300 backdrop-blur-lg ${
+                className={`flex flex-col items-center py-2 transition-colors rounded-lg px-2 ${
                   isActive 
-                    ? 'bg-teal-500 shadow-lg border-2 border-white' 
-                    : 'bg-white/90 dark:bg-slate-800/90 shadow-md border border-white/20 dark:border-slate-600/30'
-                }`}>
-                  <item.icon className={`h-5 w-5 ${isActive ? 'text-white' : 'text-gray-600 dark:text-gray-300'}`} />
-                </div>
-                <span className={`text-xs font-medium text-center leading-tight px-1 ${
-                  isActive ? 'text-white' : 'text-gray-600 dark:text-gray-300'
-                }`} style={{ 
-                  fontFamily: 'Tajawal, sans-serif',
-                  textShadow: isActive ? '0 1px 2px rgba(0,0,0,0.3)' : 'none'
-                }}>{item.label}</span>
-                {isActive && (
-                  <div className="absolute -bottom-0.5 w-6 h-0.5 bg-current rounded-full"></div>
-                )}
+                    ? 'text-white bg-teal-500 shadow-lg' 
+                    : 'text-gray-600 dark:text-gray-300 hover:text-teal-500'
+                }`}
+              >
+                <item.icon className="w-5 h-5 mb-1" />
+                <span className="text-xs font-medium" style={{ fontFamily: 'Tajawal, sans-serif' }}>{item.label}</span>
               </button>
             );
           })}
         </div>
-      </div>
+      </nav>
     </div>
   );
 }
