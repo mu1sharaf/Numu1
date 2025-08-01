@@ -11,18 +11,7 @@ export default function ChildrenTopBar({ onModeSwitch }: ChildrenTopBarProps) {
     <>
       {/* Top Header - Transparent White */}
       <div className="sticky top-0 z-50 bg-white/30 dark:bg-white/20 backdrop-blur-lg border-b border-white/10 transition-all duration-500 ease-in-out shadow-lg">
-        <div className="flex items-center justify-between p-4">
-          {/* Left Side Controls */}
-          <div className="flex items-center gap-2">
-            
-          </div>
-
-          {/* App Title - Center */}
-          <h1 className="text-lg font-bold text-gray-800 drop-shadow-sm">محفظة الأطفال</h1>
-
-          {/* Empty space for balance - Right Side */}
-          <div className="w-16"></div>
-        </div>
+        
       </div>
 
 
