@@ -185,7 +185,7 @@ export default function Profile() {
       <div className="p-6 space-y-6">
         {/* Profile Header */}
         <Card className="bg-gradient-to-r from-primary to-purple-600 dark:from-primary-700 dark:to-purple-800 text-white border-0">
-          <CardContent className="p-6">
+          <CardContent className="p-6 bg-[#14b8a6]">
             <div className="flex items-center space-x-4 space-x-reverse">
               <Avatar className="w-16 h-16">
                 <AvatarImage src={user?.profileImageUrl} alt="Profile" />
