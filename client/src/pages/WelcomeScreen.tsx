@@ -143,11 +143,10 @@ export default function WelcomeScreen() {
             </Button>
 
             <Button
-              variant="outline"
+              variant="ghost"
               onClick={() => setLocation('/home')}
-              className="w-full py-3 text-base font-medium rounded-2xl border-2 transition-all duration-300 hover:bg-[#8B4513]/5 text-[#00ad9e] bg-[#00ae9f12]"
+              className="w-full py-3 text-base font-medium rounded-2xl transition-all duration-300 hover:bg-[#00ad9e]/10 text-[#00ad9e] bg-[#00ae9f12]"
               style={{
-                borderColor: '#8B4513',
                 color: '#00ad9e',
                 fontFamily: 'Tajawal, sans-serif'
               }}
