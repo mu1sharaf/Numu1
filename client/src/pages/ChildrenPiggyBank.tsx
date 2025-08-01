@@ -176,27 +176,40 @@ export default function ChildrenPiggyBank() {
         </CardContent>
       </Card>
 
-      {/* Children's Bank Card - Enhanced Design */}
-      <div className="relative mx-auto max-w-sm">
-        <Card className="relative overflow-hidden border-0 shadow-2xl rounded-3xl">
+      {/* Children's Bank Card - Standard Size */}
+      <div className="relative mx-auto" style={{
+        width: '340px', // Standard credit card width (3.37 inches)
+        height: '214px', // Standard credit card height (2.125 inches)
+      }}>
+        <Card className="relative overflow-hidden border-0 shadow-2xl h-full" style={{
+          borderRadius: '16px' // Standard credit card corner radius
+        }}>
           <div className="absolute inset-0 bg-gradient-to-br from-[#00B5A5] via-[#14B8A6] to-[#0F766E]"></div>
           
           {/* Decorative Elements */}
-          <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-16 translate-x-16"></div>
-          <div className="absolute bottom-0 left-0 w-20 h-20 bg-white/5 rounded-full translate-y-10 -translate-x-10"></div>
-          <div className="absolute top-1/2 left-1/2 w-40 h-40 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+          <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-12 translate-x-12"></div>
+          <div className="absolute bottom-0 left-0 w-16 h-16 bg-white/5 rounded-full translate-y-8 -translate-x-8"></div>
           
-          <CardContent className="relative p-6 text-white">
-            {/* Top Row - Bank Info and Chip */}
-            <div className="flex justify-between items-start mb-6">
-              <div className="text-right">
-                <h3 className="text-lg font-bold text-white mb-1">بطاقة الأطفال</h3>
-                <p className="text-xs text-white/80">بنك الإنماء</p>
+          <CardContent className="relative h-full p-5 text-white flex flex-col justify-between">
+            {/* Top Row - Bank Info, Logo and Chip */}
+            <div className="flex justify-between items-start">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-white rounded-lg p-1.5 shadow-md">
+                  <img 
+                    src="/assets/Untitled design (1)_1754045968241.png" 
+                    alt="نمو" 
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="text-right">
+                  <div className="text-lg font-bold">بنك نمو</div>
+                  <div className="text-xs opacity-80">NUMU BANK</div>
+                </div>
               </div>
               <div className="flex flex-col items-end gap-2">
                 {/* EMV Chip */}
-                <div className="w-12 h-9 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center shadow-lg">
-                  <div className="w-9 h-6 bg-black/20 rounded-sm grid grid-cols-2 gap-px p-1">
+                <div className="w-14 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center shadow-lg">
+                  <div className="w-10 h-7 bg-black/20 rounded-sm grid grid-cols-2 gap-px p-1">
                     <div className="bg-yellow-300 rounded-sm"></div>
                     <div className="bg-yellow-300 rounded-sm"></div>
                     <div className="bg-yellow-300 rounded-sm"></div>
@@ -205,67 +218,76 @@ export default function ChildrenPiggyBank() {
                 </div>
                 {/* Payment Network Logo */}
                 <div className="bg-white/20 rounded-lg p-2 backdrop-blur-sm">
-                  <div className="w-8 h-5 bg-white rounded-sm flex items-center justify-center">
+                  <div className="w-12 h-8 bg-white rounded-sm flex items-center justify-center">
                     <span className="text-teal-600 text-xs font-bold">مدى</span>
                   </div>
                 </div>
               </div>
             </div>
             
-            {/* Balance Section */}
-            <div className="mb-6 text-center">
-              <p className="text-sm text-white/80 mb-2">رصيدي</p>
-              <div className="text-3xl font-bold tracking-wider flex items-center justify-center gap-2">
-                <RiyalSymbol size="lg" color="white" />
-                <span>{savingsData.balance.toFixed(2)}</span>
+            {/* Middle Section - Balance and Account Type */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-xs text-white/80 mb-1">رصيد الحساب</p>
+                  <div className="text-2xl font-bold tracking-wider flex items-center gap-2">
+                    <RiyalSymbol size="md" color="white" />
+                    <span>{savingsData.balance.toFixed(2)}</span>
+                  </div>
+                </div>
+                <div className="text-sm opacity-80 bg-white/10 px-3 py-1 rounded-full">
+                  حساب الأطفال
+                </div>
+              </div>
+              
+              {/* Card Number */}
+              <div className="font-mono text-xl tracking-widest">
+                5678 •••• •••• ••••
               </div>
             </div>
             
-            {/* Card Number */}
-            <div className="mb-6 text-center">
-              <p className="text-lg font-mono tracking-[0.3em] text-white/90">5678 •••• •••• ••••</p>
-            </div>
-            
-            {/* Card Holder and Expiry */}
-            <div className="flex justify-between items-end mb-6">
+            {/* Bottom Row - Card Holder and Expiry */}
+            <div className="flex justify-between items-end">
               <div>
-                <p className="text-xs text-white/70 mb-1">حامل البطاقة</p>
-                <p className="text-sm font-semibold">{user?.firstName || 'Demo'}</p>
+                <div className="text-xs opacity-70 mb-1">اسم حامل البطاقة</div>
+                <div className="text-sm font-semibold">
+                  {user?.firstName ? user.firstName.toUpperCase() : 'DEMO CHILD'}
+                </div>
               </div>
               <div className="text-right">
-                <p className="text-xs text-white/70 mb-1">تاريخ الانتهاء</p>
-                <p className="text-sm font-mono">12/28</p>
+                <div className="text-xs opacity-70 mb-1">تاريخ الانتهاء</div>
+                <div className="text-sm font-mono">12/28</div>
               </div>
             </div>
-            
-            {/* Streak Display */}
-            {savingsData.streak > 0 && (
-              <div className="flex items-center justify-center gap-1 mb-6 bg-white/10 rounded-full py-2 px-4 backdrop-blur-sm">
-                <Star className="h-4 w-4 text-yellow-300" />
-                <span className="text-sm font-medium">{savingsData.streak} يوم متتالي!</span>
-                <Star className="h-4 w-4 text-yellow-300" />
-              </div>
-            )}
-            
-            {/* Apple Wallet Button */}
-            <Button 
-              variant="secondary" 
-              className="w-full bg-black/80 hover:bg-black/90 border-0 text-white flex items-center justify-center gap-2 rounded-2xl py-3 transition-all duration-300 hover:scale-105"
-              onClick={() => {
-                toast({
-                  title: "إضافة إلى Apple Wallet",
-                  description: "سيتم إضافة البطاقة قريباً!",
-                });
-              }}
-            >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-              </svg>
-              إضافة إلى Apple Wallet
-            </Button>
           </CardContent>
         </Card>
       </div>
+
+      {/* Streak Display - Outside the card */}
+      {savingsData.streak > 0 && (
+        <div className="flex items-center justify-center gap-1 mt-4 bg-gradient-to-r from-yellow-100 to-orange-100 text-orange-800 rounded-full py-2 px-4 mx-auto w-fit">
+          <Star className="h-4 w-4 text-yellow-500" />
+          <span className="text-sm font-medium">{savingsData.streak} يوم متتالي!</span>
+          <Star className="h-4 w-4 text-yellow-500" />
+        </div>
+      )}
+
+      {/* Apple Wallet Button */}
+      <Button 
+        variant="secondary" 
+        className="w-full max-w-sm mx-auto mt-4 bg-black/80 hover:bg-black/90 border-0 text-white flex items-center justify-center gap-2 rounded-2xl py-3 transition-all duration-300 hover:scale-105"
+        onClick={() => {
+          toast({
+            title: "إضافة إلى Apple Wallet",
+            description: "سيتم إضافة البطاقة قريباً!",
+          });
+        }}
+      >
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+        إضافة إلى Apple Wallet
+      </Button>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 gap-4">
