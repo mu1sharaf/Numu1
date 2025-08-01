@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اختبار الرابط المباشر</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+        .test-link { 
+            display: inline-block; 
+            padding: 20px 40px; 
+            background: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 10px; 
+            font-size: 18px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>اختبار لعبة الشرطي الرقمي</h1>
+    <p>اضغط على الأزرار للاختبار:</p>
+    
+    <a href="/children/digital-police" class="test-link">الرابط المباشر للعبة</a><br>
+    <a href="/children/learn" class="test-link">العودة للتعلم</a><br>
+    <a href="/" class="test-link">الصفحة الرئيسية</a>
+    
+    <script>
+        console.log('Test page loaded');
+        // Test the route programmatically
+        fetch('/children/digital-police')
+            .then(response => console.log('Route response:', response.status))
+            .catch(error => console.error('Route error:', error));
+    </script>
+</body>
+</html>
