@@ -134,6 +134,115 @@ export default function ChildrenLearn() {
   // Learning categories with comprehensive lessons
   const categories: Category[] = [
     {
+      id: 'investment-basics',
+      title: 'أساسيات الاستثمار للأطفال',
+      titleEn: 'Investment Basics for Kids',
+      description: 'تعلم مفاهيم الاستثمار البسيطة والآمنة للأطفال',
+      icon: TrendingUp,
+      color: 'from-green-400 to-blue-500',
+      totalLessons: 4,
+      completedLessons: learningData.categoryProgress?.['investment-basics']?.completed || 0,
+      lessons: [
+        {
+          id: 101,
+          title: "لعبة الإستثمار",
+          titleEn: "Investment Game",
+          description: "تعلم الاستثمار من خلال لعبة ممتعة وتفاعلية",
+          icon: Gamepad2,
+          color: "bg-green-500",
+          difficulty: "سهل",
+          points: 25,
+          duration: "15 دقيقة",
+          category: 'investment-basics',
+          type: 'video',
+          content: {
+            videoUrl: "https://youtu.be/j0_P6q92NCg?si=g5RzkO6Zu-9XVOUn",
+            sections: [
+              "ما هو الاستثمار؟",
+              "كيف تعمل الأسهم؟",
+              "أساسيات الاستثمار للأطفال",
+              "الصبر في الاستثمار"
+            ]
+          }
+        },
+        {
+          id: 102,
+          title: "قصة نجاح في الاستثمار",
+          titleEn: "Investment Success Story",
+          description: "قصة ملهمة عن كيفية البدء في الاستثمار منذ الصغر",
+          icon: Trophy,
+          color: "bg-blue-500",
+          difficulty: "متوسط",
+          points: 30,
+          duration: "12 دقيقة",
+          category: 'investment-basics',
+          type: 'video',
+          content: {
+            videoUrl: "https://youtu.be/BrMPLJbd90Y?si=-xZKqeb6X5Sj0oDP",
+            sections: [
+              "قصة نجاح حقيقية",
+              "البداية المبكرة في الاستثمار",
+              "الدروس المستفادة",
+              "كيف تبدأ رحلتك؟"
+            ]
+          }
+        },
+        {
+          id: 103,
+          title: "محاكي الاستثمار للأطفال",
+          titleEn: "Kids Investment Simulator",
+          description: "لعبة تفاعلية لتعلم الاستثمار بأمان",
+          icon: Calculator,
+          color: "bg-purple-500",
+          difficulty: "متوسط",
+          points: 35,
+          duration: "20 دقيقة",
+          category: 'investment-basics',
+          type: 'interactive',
+          content: {
+            sections: [
+              "إنشاء محفظة استثمارية وهمية",
+              "اختيار الأسهم المناسبة",
+              "متابعة الأداء",
+              "تعلم من النتائج"
+            ]
+          }
+        },
+        {
+          id: 104,
+          title: "الاستثمار الآمن",
+          titleEn: "Safe Investment",
+          description: "تعلم كيفية الاستثمار بأمان وتجنب المخاطر",
+          icon: Shield,
+          color: "bg-indigo-500",
+          difficulty: "متقدم",
+          points: 40,
+          duration: "18 دقيقة",
+          category: 'investment-basics',
+          type: 'quiz',
+          content: {
+            quiz: [
+              {
+                question: "ما هو أهم مبدأ في الاستثمار للأطفال؟",
+                options: ["الحصول على أرباح سريعة", "الاستثمار الآمن والطويل المدى", "المخاطرة بكل المال", "شراء أي سهم"],
+                correct: 1
+              },
+              {
+                question: "متى يجب أن تبدأ في الاستثمار؟",
+                options: ["عندما أكبر", "عندما أملك مالاً كثيراً", "من الآن بمبالغ صغيرة", "لا أحتاج للاستثمار"],
+                correct: 2
+              },
+              {
+                question: "ما هي أفضل طريقة لتعلم الاستثمار؟",
+                options: ["القراءة فقط", "النصائح من الأصدقاء", "التعلم التدريجي والممارسة الآمنة", "المخاطرة مباشرة"],
+                correct: 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       id: 'money-basics',
       title: 'أساسيات إدارة المال',
       titleEn: 'Money Management Basics',

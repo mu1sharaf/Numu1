@@ -392,7 +392,7 @@ export default function Home() {
                   <div className="text-xs text-purple-500 dark:text-purple-400">مع مكافآت مالية</div>
                 </div>
                 <div className="dark:bg-pink-800/50 rounded-xl p-3 bg-[#14b8a6]">
-                  <div className="text-lg font-bold text-pink-600 dark:text-pink-300">متابعة التقدم</div>
+                  <div className="text-lg font-bold dark:text-pink-300 text-[#ffffff]">متابعة التقدم</div>
                   <div className="text-xs text-pink-500 dark:text-pink-400">في الوقت الفعلي</div>
                 </div>
               </div>
