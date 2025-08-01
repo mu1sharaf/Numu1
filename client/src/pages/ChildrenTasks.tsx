@@ -21,6 +21,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import ChildrenLayout from "@/components/ChildrenLayout";
 import VoiceMuteButton from "@/components/VoiceMuteButton";
+import BackButton from "@/components/BackButton";
 import type { ParentalTask } from "@shared/schema";
 
 export default function ChildrenTasks() {
@@ -89,6 +90,10 @@ export default function ChildrenTasks() {
       <VoiceMuteButton position="top-right" size="md" />
       <div className="min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 to-blue-100 dark:from-purple-900 dark:via-pink-900 dark:to-blue-900 p-4">
         <div className="container mx-auto max-w-4xl space-y-6">
+          {/* Back Button */}
+          <div className="flex justify-start">
+            <BackButton to="/children" />
+          </div>
           
           {/* Header */}
           <Card className="border-0 bg-gradient-to-r from-purple-500 to-pink-500 text-white">

@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import Layout from "@/components/Layout";
 import { Calculator, PiggyBank, TrendingUp, Target, ArrowRight, Sparkles } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
+import BackButton from "@/components/BackButton";
 
 export default function SavingsCalculator() {
   const [monthlyIncome, setMonthlyIncome] = useState("");
@@ -47,6 +48,11 @@ export default function SavingsCalculator() {
   return (
     <Layout>
       <div className="p-6 space-y-6">
+        {/* Back Button */}
+        <div className="flex justify-start">
+          <BackButton to="/home" />
+        </div>
+        
         {/* Header */}
         <div className="text-center mb-8">
           <div className="w-20 h-20 mx-auto mb-4 from-[hsl(48,35%,90%)] to-[hsl(30,45%,85%)] rounded-2xl flex items-center justify-center bg-[#fcffff00]">

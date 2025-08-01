@@ -28,6 +28,7 @@ import {
   Bell,
   Lock
 } from "lucide-react";
+import BackButton from "@/components/BackButton";
 
 export default function Profile() {
   const { theme, toggleTheme } = useTheme();
@@ -183,6 +184,11 @@ export default function Profile() {
   return (
     <Layout>
       <div className="p-6 space-y-6">
+        {/* Back Button */}
+        <div className="flex justify-start">
+          <BackButton to="/home" />
+        </div>
+        
         {/* Profile Header */}
         <Card className="bg-gradient-to-r from-primary to-purple-600 dark:from-primary-700 dark:to-purple-800 text-white border-0">
           <CardContent className="p-6 bg-[#14b8a6]">

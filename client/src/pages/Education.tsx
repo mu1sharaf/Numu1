@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
 import { BookOpen, Clock, CheckCircle, Star, Play, ArrowRight, Shield } from "lucide-react";
 import { useLocation } from "wouter";
+import BackButton from "@/components/BackButton";
 
 export default function Education() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -223,6 +224,11 @@ export default function Education() {
   return (
     <Layout>
       <div className="p-6 space-y-6">
+        {/* Back Button */}
+        <div className="flex justify-start">
+          <BackButton to="/home" />
+        </div>
+        
         {/* Header */}
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">

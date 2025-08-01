@@ -7,6 +7,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ArrowLeft, Users, Shield, Link, CheckCircle, AlertCircle } from "lucide-react";
 import Layout from "@/components/Layout";
 import { useLocation } from "wouter";
+import BackButton from "@/components/BackButton";
 
 interface LinkingData {
   childCode: string;
@@ -134,6 +135,11 @@ export default function ChildLinking() {
     <Layout>
       <div className="min-h-screen bg-gradient-to-br from-[hsl(45,30%,92%)] to-[hsl(35,25%,80%)] p-4">
         <div className="max-w-md mx-auto">
+          {/* Back Button */}
+          <div className="flex justify-start mb-4">
+            <BackButton to="/home" />
+          </div>
+          
           {/* Header */}
           <div className="flex items-center gap-4 mb-6">
             <Button

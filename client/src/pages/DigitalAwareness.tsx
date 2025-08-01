@@ -24,6 +24,7 @@ import {
   TrendingUp
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import BackButton from "@/components/BackButton";
 
 interface VideoContent {
   id: number;
@@ -209,6 +210,11 @@ export default function DigitalAwareness() {
   return (
     <Layout>
       <div className="min-h-screen bg-gradient-to-br from-red-50 via-orange-50 to-yellow-50 dark:from-red-950 dark:via-orange-950 dark:to-yellow-950 p-4">
+        {/* Back Button */}
+        <div className="flex justify-start mb-4">
+          <BackButton to="/education" />
+        </div>
+        
         {/* Top Control Bar */}
         <div className="flex justify-between items-center mb-6">
           <Button 

@@ -9,6 +9,7 @@ import { ArrowLeft, User, Phone, Calendar, IdCard, Building2, Shield } from "luc
 import Layout from "@/components/Layout";
 import alinmaLogo from "@assets/Untitled design (1)_1754045968241.png";
 import { useLocation } from "wouter";
+import BackButton from "@/components/BackButton";
 
 interface RegistrationData {
   walletType: 'adult' | 'child';
@@ -85,14 +86,10 @@ export default function Registration() {
   return (
     <Layout showNavigation={false}>
       <div className="min-h-screen bg-gradient-to-br from-[hsl(45,30%,92%)] to-[hsl(35,25%,80%)] flex items-center justify-center p-4 relative">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setLocation('/')}
-          className="absolute top-6 right-6 p-2 bg-white/80 backdrop-blur-sm rounded-xl hover:bg-white shadow-md z-10 ml-[325px] mr-[325px]"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Button>
+        {/* Back Button */}
+        <div className="absolute top-6 left-6 z-50">
+          <BackButton to="/wallet-type" />
+        </div>
         
         <div className="w-full max-w-md">
           {/* Header */}

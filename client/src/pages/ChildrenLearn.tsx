@@ -35,6 +35,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import ChildrenTopBar from "@/components/ChildrenTopBar";
 import VoiceMuteButton from "@/components/VoiceMuteButton";
+import BackButton from "@/components/BackButton";
 
 interface Lesson {
   id: number;
@@ -1505,6 +1506,11 @@ export default function ChildrenLearn() {
     }}>
       <ChildrenTopBar />
       <div className="p-3 space-y-4 max-w-md mx-auto">
+        {/* Back Button */}
+        <div className="flex justify-start">
+          <BackButton to="/children" />
+        </div>
+        
         {!selectedCategory ? (
           <>
             {/* Header */}

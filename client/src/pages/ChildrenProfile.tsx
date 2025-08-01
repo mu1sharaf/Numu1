@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import ChildrenTopBar from "@/components/ChildrenTopBar";
+import BackButton from "@/components/BackButton";
 
 // اسم الطفل الثابت
 const CHILD_NAME = "أحمد";
@@ -145,6 +146,10 @@ export default function ChildrenProfile() {
       <ChildrenTopBar />
       
       <div className="p-3 space-y-4 max-w-md mx-auto">
+        {/* Back Button */}
+        <div className="flex justify-start">
+          <BackButton to="/children" />
+        </div>
         {/* Profile Stats */}
         <Card className="p-4 border border-gray-200 rounded-xl">
           <div className="text-center mb-4">

@@ -21,6 +21,7 @@ import {
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import Layout from "@/components/Layout";
+import BackButton from "@/components/BackButton";
 import type { ParentalTask, InsertParentalTask } from "@shared/schema";
 
 interface CreateTaskData {
@@ -111,6 +112,10 @@ export default function ParentalTasks() {
     <Layout>
       <div className="min-h-screen bg-gradient-to-br from-orange-50 to-amber-50 dark:from-gray-900 dark:to-gray-800 p-4">
         <div className="container mx-auto max-w-6xl space-y-6">
+          {/* Back Button */}
+          <div className="flex justify-start">
+            <BackButton to="/parental" />
+          </div>
           
           {/* Header */}
           <Card className="border-0 bg-gradient-to-r from-orange-500 to-amber-500 text-white">

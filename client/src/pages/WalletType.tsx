@@ -10,6 +10,7 @@ import VoiceMuteButton from "@/components/VoiceMuteButton";
 import { voiceExplanations } from "@/data/voiceExplanations";
 import { useAutoVoice } from "@/hooks/useAutoVoice";
 import childrenWalletIcon from "@assets/family-icon-simple-outline-style-260nw-2385663101_1754065990403.webp";
+import BackButton from "@/components/BackButton";
 
 export default function WalletType() {
   const [, setLocation] = useLocation();
@@ -40,6 +41,12 @@ export default function WalletType() {
         
         {/* Voice Mute Button */}
         <VoiceMuteButton position="top-left" size="sm" />
+        
+        {/* Back Button */}
+        <div className="absolute top-6 left-6 z-50">
+          <BackButton to="/" />
+        </div>
+        
         <div className="w-full max-w-4xl">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-4">{t("walletType.title")}</h1>

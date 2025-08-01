@@ -15,6 +15,7 @@ import { formatCurrency } from "@/lib/utils";
 import { Target, Plus, TrendingUp, Calendar, CheckCircle, Gift, Star, Heart } from "lucide-react";
 import ChildrenTopBar from "@/components/ChildrenTopBar";
 import VoiceMuteButton from "@/components/VoiceMuteButton";
+import BackButton from "@/components/BackButton";
 
 export default function ChildrenGoals() {
   const { user } = useAuth();
@@ -132,6 +133,11 @@ export default function ChildrenGoals() {
       <VoiceMuteButton position="top-right" size="md" />
       
       <div className="container mx-auto p-4 space-y-6 pb-24">
+        {/* Back Button */}
+        <div className="flex justify-start">
+          <BackButton to="/children" />
+        </div>
+        
         {/* Header */}
         <div className="text-center space-y-2">
           <div className="flex items-center justify-center space-x-2">

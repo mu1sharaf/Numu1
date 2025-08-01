@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
 import ChildInvestmentOversight from "@/components/ChildInvestmentOversight";
+import BackButton from "@/components/BackButton";
 
 export default function ParentalOversight() {
   const [selectedChild, setSelectedChild] = useState<string>("demo-child");
@@ -67,6 +68,11 @@ export default function ParentalOversight() {
   return (
     <Layout>
       <div className="p-6 space-y-6">
+        {/* Back Button */}
+        <div className="flex justify-start">
+          <BackButton to="/parental" />
+        </div>
+        
         {/* Header */}
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center justify-center gap-2">

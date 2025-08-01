@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Calendar, TrendingUp, TrendingDown, BarChart3, PieChart, Download, ArrowUp, ArrowDown } from "lucide-react";
 import Layout from "@/components/Layout";
 import RiyalSymbol from "@/components/RiyalSymbol";
+import BackButton from "@/components/BackButton";
 
 interface ReportData {
   period: 'week' | 'month';
@@ -66,6 +67,11 @@ export default function Reports() {
   return (
     <Layout>
       <div className="container mx-auto p-6 space-y-6">
+        {/* Back Button */}
+        <div className="flex justify-start">
+          <BackButton to="/home" />
+        </div>
+        
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>

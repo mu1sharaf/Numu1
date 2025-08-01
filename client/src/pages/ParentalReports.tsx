@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import Layout from "@/components/Layout";
 import RiyalSymbol from "@/components/RiyalSymbol";
+import BackButton from "@/components/BackButton";
 
 
 interface Child {
@@ -416,6 +417,11 @@ export default function ParentalReports() {
   return (
     <Layout>
       <div className="container mx-auto p-6 space-y-6">
+        {/* Back Button */}
+        <div className="flex justify-start">
+          <BackButton to="/parental" />
+        </div>
+        
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold text-[hsl(30,20%,25%)] mb-2">تقارير محافظ الأطفال</h1>
