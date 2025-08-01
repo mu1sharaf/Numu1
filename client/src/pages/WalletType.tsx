@@ -60,8 +60,8 @@ export default function WalletType() {
             <Card className="bg-white dark:bg-slate-800 backdrop-blur-lg shadow-2xl border border-gray-100 dark:border-slate-700 hover:shadow-3xl transition-all duration-300 cursor-pointer group">
               <CardContent className="p-8">
                 <div className="text-center space-y-6">
-                  <div className="w-20 h-20 bg-gray-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform">
-                    <User className="w-10 h-10 text-gray-600 dark:text-gray-300" />
+                  <div className="w-24 h-24 bg-gradient-to-br from-slate-50 to-gray-50 dark:from-slate-700 dark:to-slate-600 rounded-3xl flex items-center justify-center mx-auto shadow-xl border-2 border-slate-100 dark:border-slate-600 group-hover:scale-105 transition-all duration-300">
+                    <User className="w-12 h-12 text-slate-600 dark:text-slate-300 drop-shadow-sm" />
                   </div>
                   
                   <div>
@@ -71,17 +71,23 @@ export default function WalletType() {
                     </p>
                   </div>
 
-                  <div className="space-y-3 text-sm">
-                    <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                      <TrendingUp className="w-4 h-4" />
+                  <div className="space-y-4 text-sm bg-gradient-to-r from-slate-50/50 to-gray-50/50 dark:from-slate-800/50 dark:to-slate-700/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-600">
+                    <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300 py-2">
+                      <div className="w-8 h-8 bg-slate-100 dark:bg-slate-600 rounded-lg flex items-center justify-center">
+                        <TrendingUp className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+                      </div>
                       <span>{t("walletType.adultFeature1")}</span>
                     </div>
-                    <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                      <Users className="w-4 h-4" />
+                    <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300 py-2">
+                      <div className="w-8 h-8 bg-slate-100 dark:bg-slate-600 rounded-lg flex items-center justify-center">
+                        <Users className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+                      </div>
                       <span>{t("walletType.adultFeature2")}</span>
                     </div>
-                    <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                      <BarChart3 className="w-4 h-4" />
+                    <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300 py-2">
+                      <div className="w-8 h-8 bg-slate-100 dark:bg-slate-600 rounded-lg flex items-center justify-center">
+                        <BarChart3 className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+                      </div>
                       <span>{t("walletType.adultFeature3")}</span>
                     </div>
                   </div>
@@ -100,11 +106,11 @@ export default function WalletType() {
             <Card className="bg-white dark:bg-slate-800 backdrop-blur-lg shadow-2xl border border-gray-100 dark:border-slate-700 hover:shadow-3xl transition-all duration-300 cursor-pointer group">
               <CardContent className="p-8">
                 <div className="text-center space-y-6">
-                  <div className="w-20 h-20 dark:bg-yellow-900/30 rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform bg-[#f3f4f6]">
+                  <div className="w-24 h-24 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-3xl flex items-center justify-center mx-auto shadow-xl border-2 border-emerald-100 dark:border-emerald-800 group-hover:scale-105 transition-all duration-300">
                     <img 
                       src={childrenWalletIcon} 
                       alt="محفظة نمو للأطفال" 
-                      className="w-12 h-12 object-contain"
+                      className="w-16 h-16 object-contain filter drop-shadow-sm"
                     />
                   </div>
                   
@@ -115,36 +121,48 @@ export default function WalletType() {
                     </p>
                   </div>
 
-                  <div className="space-y-3 text-sm">
-                    <div className="flex items-center justify-between text-gray-700 dark:text-gray-300">
-                      <div className="flex items-center gap-3">
-                        <Shield className="w-4 h-4" />
-                        <span>{t("walletType.childFeature1")}</span>
+                  <div className="space-y-4 text-sm bg-gradient-to-r from-emerald-50/50 to-teal-50/50 dark:from-emerald-900/10 dark:to-teal-900/10 rounded-2xl p-4 border border-emerald-100 dark:border-emerald-800">
+                    <div className="flex items-center justify-between text-gray-700 dark:text-gray-300 py-2">
+                      <div className="flex items-center gap-3 flex-1">
+                        <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-800 rounded-lg flex items-center justify-center">
+                          <Shield className="w-4 h-4 text-emerald-600 dark:text-emerald-300" />
+                        </div>
+                        <span className="flex-1">{t("walletType.childFeature1")}</span>
                       </div>
-                      <VoiceAssistantButton 
-                        text={voiceExplanations.saving.simple}
-                        size="sm"
-                      />
+                      <div className="ml-3">
+                        <VoiceAssistantButton 
+                          text={voiceExplanations.saving.simple}
+                          size="sm"
+                        />
+                      </div>
                     </div>
-                    <div className="flex items-center justify-between text-gray-700 dark:text-gray-300">
-                      <div className="flex items-center gap-3">
-                        <Settings className="w-4 h-4" />
-                        <span>{t("walletType.childFeature2")}</span>
+                    <div className="flex items-center justify-between text-gray-700 dark:text-gray-300 py-2">
+                      <div className="flex items-center gap-3 flex-1">
+                        <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-800 rounded-lg flex items-center justify-center">
+                          <Settings className="w-4 h-4 text-emerald-600 dark:text-emerald-300" />
+                        </div>
+                        <span className="flex-1">{t("walletType.childFeature2")}</span>
                       </div>
-                      <VoiceAssistantButton 
-                        text={voiceExplanations.financial_planning.simple}
-                        size="sm"
-                      />
+                      <div className="ml-3">
+                        <VoiceAssistantButton 
+                          text={voiceExplanations.financial_planning.simple}
+                          size="sm"
+                        />
+                      </div>
                     </div>
-                    <div className="flex items-center justify-between text-gray-700 dark:text-gray-300">
-                      <div className="flex items-center gap-3">
-                        <Users className="w-4 h-4" />
-                        <span>{t("walletType.childFeature3")}</span>
+                    <div className="flex items-center justify-between text-gray-700 dark:text-gray-300 py-2">
+                      <div className="flex items-center gap-3 flex-1">
+                        <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-800 rounded-lg flex items-center justify-center">
+                          <Users className="w-4 h-4 text-emerald-600 dark:text-emerald-300" />
+                        </div>
+                        <span className="flex-1">{t("walletType.childFeature3")}</span>
                       </div>
-                      <VoiceAssistantButton 
-                        text={voiceExplanations.budget.simple}
-                        size="sm"
-                      />
+                      <div className="ml-3">
+                        <VoiceAssistantButton 
+                          text={voiceExplanations.budget.simple}
+                          size="sm"
+                        />
+                      </div>
                     </div>
                   </div>
 
