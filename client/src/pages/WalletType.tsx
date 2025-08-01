@@ -5,6 +5,7 @@ import { useLocation } from "wouter";
 import Layout from "@/components/Layout";
 import { useLanguage } from "@/components/LanguageProvider";
 import LanguageToggle from "@/components/LanguageToggle";
+import childrenWalletIcon from "@assets/WhatsApp_Image_2025-08-01_at_1.27.25_PM-removebg-preview_1754044509685.png";
 
 export default function WalletType() {
   const [, setLocation] = useLocation();
@@ -77,7 +78,11 @@ export default function WalletType() {
               <CardContent className="p-8">
                 <div className="text-center space-y-6">
                   <div className="w-20 h-20 dark:bg-yellow-900/30 rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform bg-[#f3f4f6]">
-                    <Users className="w-10 h-10 text-yellow-600 dark:text-yellow-400" />
+                    <img 
+                      src={childrenWalletIcon} 
+                      alt="محفظة نمو للأطفال" 
+                      className="w-12 h-12 object-contain"
+                    />
                   </div>
                   
                   <div>
