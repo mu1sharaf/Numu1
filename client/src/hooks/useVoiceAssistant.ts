@@ -1,4 +1,6 @@
 import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useMuteState } from './useMuteState';
+import { useMuteState } from './useMuteState';
 
 interface VoiceAssistantOptions {
   lang?: string;
@@ -11,6 +13,7 @@ export const useVoiceAssistant = (options: VoiceAssistantOptions = {}) => {
   const [isSupported, setIsSupported] = useState(() => 'speechSynthesis' in window);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const { isMuted } = useMuteState();
 
   // Memoize options to prevent unnecessary re-renders
   const memoizedOptions = useMemo(() => options, [
