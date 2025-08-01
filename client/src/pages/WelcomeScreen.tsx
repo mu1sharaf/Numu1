@@ -85,7 +85,7 @@ export default function WelcomeScreen() {
             }}>
               نمو
             </h1>
-            <p className="text-lg font-medium" style={{ color: '#8B4513' }}>
+            <p className="text-lg font-medium text-[#16a34a]" style={{ color: '#8B4513' }}>
               من بنك الإنماء
             </p>
           </div>
