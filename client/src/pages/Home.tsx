@@ -157,10 +157,10 @@ export default function Home() {
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
-                  <div className="w-2 h-2 bg-[hsl(142,76%,46%)] rounded-full ml-2"></div>
-                  <span className="text-sm opacity-90">+{formatNumber(25)}٪ {t("home.monthlyGrowth")}</span>
+                  <div className="w-2 h-2 bg-white rounded-full ml-2"></div>
+                  <span className="text-sm text-white opacity-90">+{formatNumber(25)}٪ {t("home.monthlyGrowth")}</span>
                 </div>
-                <TrendingUp className="w-5 h-5 text-[hsl(142,76%,46%)]" />
+                <TrendingUp className="w-5 h-5 text-white" />
               </div>
             </CardContent>
           </Card>
