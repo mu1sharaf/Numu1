@@ -414,18 +414,18 @@ export default function ChildrenMode() {
                           <div>
                             <div className="font-bold text-xs">{goal.title}</div>
                             <div className="text-xs text-gray-600 dark:text-gray-400">
-                              <span className="flex items-center gap-1">{goal.currentAmount.toFixed(2)} / {goal.targetAmount.toFixed(2)} <RiyalSymbol size="sm" /></span>
+                              <span className="flex items-center gap-1">{parseFloat(goal.currentAmount || 0).toFixed(2)} / {parseFloat(goal.targetAmount || 0).toFixed(2)} <RiyalSymbol size="sm" /></span>
                             </div>
                           </div>
                         </div>
                         <div className="text-right">
                           <div className="text-xs font-bold text-purple-600">
-                            {Math.round((goal.currentAmount / goal.targetAmount) * 100)}%
+                            {Math.round((parseFloat(goal.currentAmount || 0) / parseFloat(goal.targetAmount || 1)) * 100)}%
                           </div>
                         </div>
                       </div>
                       <Progress 
-                        value={(goal.currentAmount / goal.targetAmount) * 100} 
+                        value={(parseFloat(goal.currentAmount || 0) / parseFloat(goal.targetAmount || 1)) * 100} 
                         className="mt-1 h-1"
                       />
                     </div>
