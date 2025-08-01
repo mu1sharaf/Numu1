@@ -28,25 +28,25 @@ export default function WelcomeScreen() {
     {
       icon: TrendingUp,
       title: "أهداف الادخار",
-      bgColor: "bg-gradient-to-br from-amber-400 to-yellow-500",
+      bgColor: "bg-[#009488]",
       iconColor: "text-white"
     },
     {
       icon: BarChart3,
       title: "النمو المالي", 
-      bgColor: "bg-gradient-to-br from-orange-400 to-red-500",
+      bgColor: "bg-[#009488]",
       iconColor: "text-white"
     },
     {
       icon: Trophy,
       title: "الإنجازات",
-      bgColor: "bg-gradient-to-br from-purple-400 to-pink-500", 
+      bgColor: "bg-[#009488]", 
       iconColor: "text-white"
     },
     {
       icon: BookOpen,
       title: "التعليم المالي",
-      bgColor: "bg-gradient-to-br from-blue-400 to-indigo-500",
+      bgColor: "bg-[#009488]",
       iconColor: "text-white"
     }
   ];
