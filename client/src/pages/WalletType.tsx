@@ -9,7 +9,7 @@ import VoiceAssistantButton from "@/components/VoiceAssistantButton";
 import VoiceMuteButton from "@/components/VoiceMuteButton";
 import { voiceExplanations } from "@/data/voiceExplanations";
 import { useAutoVoice } from "@/hooks/useAutoVoice";
-import childrenWalletIcon from "@assets/ChatGPT Image 1 أغسطس 2025، 03_54_16 م_1754052938119.png";
+import childrenWalletIcon from "@assets/family-icon-simple-outline-style-260nw-2385663101_1754065990403.webp";
 
 export default function WalletType() {
   const [, setLocation] = useLocation();
