@@ -386,7 +386,7 @@ export default function ChildrenLearn() {
       description: 'تعلم فن الادخار ووضع الخطط المالية لتحقيق أهدافك',
       icon: PiggyBank,
       color: 'from-blue-400 to-cyan-500',
-      totalLessons: 10,
+      totalLessons: 3,
       completedLessons: learningData.categoryProgress?.['savings-lessons']?.completed || 0,
       lessons: [
         {
@@ -1437,7 +1437,6 @@ export default function ChildrenLearn() {
       position: 'relative'
     }}>
       <ChildrenTopBar />
-      
       <div className="p-3 space-y-4 max-w-md mx-auto">
         {!selectedCategory ? (
           <>
@@ -1705,7 +1704,7 @@ export default function ChildrenLearn() {
                       </Button>
                       <category.icon className="h-8 w-8 mx-auto mb-2 drop-shadow-lg" />
                       <h1 className="text-lg font-bold mb-1">{category.title}</h1>
-                      <p className="text-sm opacity-90">{category.description}</p>
+                      <p className="text-sm opacity-90 text-[#20222b]">{category.description}</p>
                       
                       <div className="mt-3 space-y-2">
                         <Progress value={(category.completedLessons / category.totalLessons) * 100} className="h-2 bg-white/20" />
@@ -1713,7 +1712,6 @@ export default function ChildrenLearn() {
                       </div>
                     </CardContent>
                   </Card>
-
                   {/* Category Lessons */}
                   <div className="space-y-3">
                     {category.lessons.map((lesson) => {
