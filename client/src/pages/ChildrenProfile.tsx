@@ -152,20 +152,7 @@ export default function ChildrenProfile() {
           perspective: '1000px'
         }}>
           <div className="relative w-full h-full transition-transform duration-700 cursor-pointer group" style={{ transformStyle: 'preserve-3d' }}>
-            {/* Front of Card */}
-            <div className="absolute inset-0 w-full h-full" style={{
-              backfaceVisibility: 'hidden',
-              background: 'linear-gradient(135deg, #00B5A5 0%, #2DD4BF 50%, #14B8A6 100%)',
-              borderRadius: '8px', // 0.125 inch corner radius
-              boxShadow: '0 8px 25px rgba(0, 181, 165, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1)',
-              border: '2px solid rgba(255, 255, 255, 0.15)'
-            }}>
-              
-
-              {/* Decorative Elements */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-8 translate-x-8"></div>
-              <div className="absolute bottom-0 left-0 w-16 h-16 bg-white/5 rounded-full translate-y-4 -translate-x-4"></div>
-            </div>
+            
 
             {/* Back of Card */}
             <div className="absolute inset-0 w-full h-full" style={{
