@@ -85,7 +85,7 @@ const VoiceStopButton = ({
       title={actuallySppeaking ? 'إيقاف الصوت' : 'تشغيل الصوت'}
     >
       {actuallySppeaking ? (
-        <span className={cn(iconSizeClasses[size], 'flex items-center justify-center text-lg')}>⏹️</span>
+        <span className="w-4 h-4 flex items-center justify-center text-lg pl-[0px] pr-[0px] ml-[0px] mr-[0px] mt-[0px] mb-[0px] pt-[0px] pb-[0px] text-center">🛑</span>
       ) : (
         <span className={cn(iconSizeClasses[size], 'flex items-center justify-center text-lg')}>🔊</span>
       )}
