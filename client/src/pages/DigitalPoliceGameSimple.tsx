@@ -84,11 +84,25 @@ const lessons = [
 ];
 
 export default function DigitalPoliceGameSimple() {
+  console.log('DigitalPoliceGameSimple component loaded'); // Debug log
   const [currentLesson, setCurrentLesson] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [gameFinished, setGameFinished] = useState(false);
   const [showResult, setShowResult] = useState(false);
+
+  // Safety check for lessons data
+  if (!lessons || lessons.length === 0) {
+    console.error('No lessons data available');
+    return (
+      <div className="min-h-screen p-4 flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #a8e6cf 0%, #dcedc8 100%)' }}>
+        <div className="text-center">
+          <h2 className="text-xl font-bold mb-4">جاري تحميل اللعبة...</h2>
+          <BackButton to="/children/learn" />
+        </div>
+      </div>
+    );
+  }
 
   const handleAnswer = (answerIndex: number) => {
     if (selectedAnswer !== null) return;

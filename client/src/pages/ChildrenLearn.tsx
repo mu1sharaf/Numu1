@@ -1807,9 +1807,11 @@ export default function ChildrenLearn() {
                             opacity: isLocked ? 0.6 : 1
                           }}
                           onClick={() => {
+                            console.log('Lesson clicked:', lesson.id, lesson.title, 'Status:', status);
                             if (isAvailable) {
                               // Special handling for Digital Police Game
                               if (lesson.id === 29) {
+                                console.log('Navigating to Digital Police game');
                                 setLocation('/children/digital-police');
                                 return;
                               }
