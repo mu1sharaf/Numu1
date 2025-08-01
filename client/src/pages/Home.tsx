@@ -36,7 +36,8 @@ import {
   ChevronDown,
   ChevronUp,
   Calculator,
-  Users
+  Users,
+  ClipboardCheck
 } from "lucide-react";
 import { formatCurrency, formatCurrencyWithSymbol } from "@/lib/utils";
 import alinmaLogo from "@assets/Untitled design (1)_1754045968241.png";
@@ -357,6 +358,45 @@ export default function Home() {
                 </div>
               </div>
             )}
+          </CardContent>
+        </Card>
+
+        {/* Parental Tasks System */}
+        <Card className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 border border-purple-200 dark:border-purple-800 shadow-lg">
+          <CardContent className="p-6">
+            <Button
+              variant="ghost"
+              onClick={() => setLocation('/parental-tasks')}
+              className="w-full p-0 h-auto hover:bg-transparent"
+            >
+              <div className="flex items-center justify-between w-full">
+                <div className="flex items-center">
+                  <div className="w-10 h-10 bg-purple-100 dark:bg-purple-800 rounded-xl flex items-center justify-center ml-3">
+                    <ClipboardCheck className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                  </div>
+                  <div className="text-right">
+                    <h3 className="font-bold text-lg dark:text-purple-100 text-[#000000]">نظام المهام التحفيزية</h3>
+                    <p className="text-sm dark:text-purple-300 text-[#595959]">أنشئ مهام مالية لأطفالك مع مكافآت نقدية</p>
+                  </div>
+                </div>
+                <div className="text-purple-600 dark:text-purple-400">
+                  <ArrowUpRight className="w-5 h-5" />
+                </div>
+              </div>
+            </Button>
+            
+            <div className="mt-4 pt-4 border-t border-purple-200 dark:border-purple-700">
+              <div className="grid grid-cols-2 gap-4 text-center">
+                <div className="bg-purple-100 dark:bg-purple-800/50 rounded-xl p-3">
+                  <div className="text-lg font-bold text-purple-600 dark:text-purple-300">إنشاء مهام</div>
+                  <div className="text-xs text-purple-500 dark:text-purple-400">مع مكافآت مالية</div>
+                </div>
+                <div className="bg-pink-100 dark:bg-pink-800/50 rounded-xl p-3">
+                  <div className="text-lg font-bold text-pink-600 dark:text-pink-300">متابعة التقدم</div>
+                  <div className="text-xs text-pink-500 dark:text-pink-400">في الوقت الفعلي</div>
+                </div>
+              </div>
+            </div>
           </CardContent>
         </Card>
 
