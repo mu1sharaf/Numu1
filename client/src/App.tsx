@@ -40,6 +40,7 @@ import ChildrenTasks from "@/pages/ChildrenTasks";
 import DigitalPoliceGameSimple from "@/pages/DigitalPoliceGameSimple";
 import DigitalPoliceTest from "@/pages/DigitalPoliceTest";
 import DigitalPoliceWorking from "@/pages/DigitalPoliceWorking";
+import DigitalPoliceFinal from "@/pages/DigitalPoliceFinal";
 import FloatingLanguageToggle from "@/components/FloatingLanguageToggle";
 
 function Router() {
@@ -91,7 +92,7 @@ function Router() {
       )} />
       <Route path="/children/digital-police" component={() => (
         <ChildrenLayout>
-          <DigitalPoliceWorking />
+          <DigitalPoliceFinal />
         </ChildrenLayout>
       )} />
       <Route path="/children/digital-police-test" component={() => (
