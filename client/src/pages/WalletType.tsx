@@ -7,11 +7,19 @@ import { useLanguage } from "@/components/LanguageProvider";
 import LanguageToggle from "@/components/LanguageToggle";
 import VoiceAssistantButton from "@/components/VoiceAssistantButton";
 import { voiceExplanations } from "@/data/voiceExplanations";
+import { useAutoVoice } from "@/hooks/useAutoVoice";
 import childrenWalletIcon from "@assets/ChatGPT Image 1 أغسطس 2025، 03_54_16 م_1754052938119.png";
 
 export default function WalletType() {
   const [, setLocation] = useLocation();
   const { t, formatCurrency } = useLanguage();
+
+  // Auto-voice welcome message for children
+  useAutoVoice({
+    message: "مرحباً! أهلاً بك في تطبيق نمو من بنك الإنماء. هل تريد تعلم كيفية توفير النقود وإدارتها بطريقة ذكية؟ اضغط على محفظة الأطفال لتبدأ رحلتك المالية!",
+    delay: 3000,
+    enabled: true
+  });
 
   const handleAdultWallet = () => {
     setLocation("/registration?type=adult");

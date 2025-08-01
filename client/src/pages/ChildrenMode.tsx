@@ -9,6 +9,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { useBalance } from "@/hooks/useBalance";
 import VoiceAssistantButton from "@/components/VoiceAssistantButton";
 import { voiceExplanations, getTipOfTheDay } from "@/data/voiceExplanations";
+import { useAutoVoice } from "@/hooks/useAutoVoice";
 import { 
   Send, 
   Plus,
@@ -37,6 +38,13 @@ export default function ChildrenMode() {
   const [isTransactionsExpanded, setIsTransactionsExpanded] = useState(false);
   const [isEducationExpanded, setIsEducationExpanded] = useState(false);
   const [isSavingsExpanded, setIsSavingsExpanded] = useState(false);
+
+  // Auto-voice welcome message for children's dashboard
+  useAutoVoice({
+    message: "أهلاً وسهلاً! مرحباً بك في محفظتك الخاصة! اليوم لديك فرصة رائعة لتتعلم عن النقود والتوفير. هل تريد أن نبدأ بمراجعة رصيدك؟",
+    delay: 2000,
+    enabled: true
+  });
   const [expandedSections, setExpandedSections] = useState({
     weeklyProgress: false,
     savingsGoals: false,

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import VoiceAssistantButton from "@/components/VoiceAssistantButton";
 import { voiceExplanations } from "@/data/voiceExplanations";
+import { useAutoVoice } from "@/hooks/useAutoVoice";
 import { 
   Wallet, 
   Coins, 
@@ -32,6 +33,13 @@ export default function ChildrenPiggyBank() {
   const queryClient = useQueryClient();
   const [amount, setAmount] = useState("");
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
+
+  // Auto-voice message for piggy bank page
+  useAutoVoice({
+    message: "مرحباً بك في حصالتك الذكية! هنا يمكنك إضافة النقود لتوفيرها وتحقيق أهدافك. كل ريال توفره يقربك خطوة من أحلامك!",
+    delay: 1500,
+    enabled: true
+  });
 
 
 

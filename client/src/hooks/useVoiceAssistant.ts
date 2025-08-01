@@ -60,7 +60,7 @@ export const useVoiceAssistant = (options: VoiceAssistantOptions = {}) => {
       const utterance = new SpeechSynthesisUtterance(text);
       
       // Apply options
-      const finalOptions = { ...options, ...customOptions };
+      const finalOptions = { ...memoizedOptions, ...customOptions };
       utterance.lang = finalOptions.lang || 'ar-SA'; // Arabic (Saudi Arabia)
       utterance.rate = finalOptions.rate || 0.8; // Slightly slower for better comprehension
       utterance.pitch = finalOptions.pitch || 1.0;
@@ -105,7 +105,7 @@ export const useVoiceAssistant = (options: VoiceAssistantOptions = {}) => {
         reject(error);
       }
     });
-  }, [options, initializeSpeech, stop]);
+  }, [memoizedOptions, initializeSpeech, stop]);
 
   // Get available voices
   const getVoices = useCallback(() => {
