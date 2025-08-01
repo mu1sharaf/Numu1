@@ -388,6 +388,68 @@ export default function Wallet() {
           إضافة إلى Apple Wallet
         </Button>
 
+        {/* Children's Wallet Section */}
+        <Card className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border-green-200 dark:border-green-800">
+          <CardHeader>
+            <CardTitle className="flex items-center text-green-700 dark:text-green-300">
+              <div className="w-8 h-8 bg-green-600 rounded-xl flex items-center justify-center ml-3">
+                <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                </svg>
+              </div>
+              وضع الأطفال
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="p-4 bg-white/50 dark:bg-white/5 rounded-xl border border-green-200 dark:border-green-700">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center">
+                    <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-gray-900 dark:text-gray-100">محفظة أحمد المستقلة</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">رصيد مستقل للطفل</p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="flex items-center gap-1 text-2xl font-bold text-green-600 dark:text-green-400">
+                    <RiyalSymbol size="lg" color="dark" />
+                    <span>200.00</span>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">محفظة مستقلة</p>
+                </div>
+              </div>
+              
+              <div className="mt-4 pt-4 border-t border-green-200 dark:border-green-700">
+                <div className="grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <p className="text-lg font-bold text-green-600 dark:text-green-400">25</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">مدخر هذا الأسبوع</p>
+                  </div>
+                  <div>
+                    <p className="text-lg font-bold text-blue-600 dark:text-blue-400">15</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">مصروف هذا الأسبوع</p>
+                  </div>
+                  <div>
+                    <p className="text-lg font-bold text-orange-600 dark:text-orange-400">3</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">دروس مكتملة</p>
+                  </div>
+                </div>
+              </div>
+              
+              <Button 
+                className="w-full mt-4 bg-green-600 hover:bg-green-700 text-white border-0"
+                onClick={() => window.location.href = '/children'}
+              >
+                الذهاب إلى وضع الأطفال
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Spending Trends */}
         <Card>
           <CardHeader>
