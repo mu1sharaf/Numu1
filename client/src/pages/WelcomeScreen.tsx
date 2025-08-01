@@ -10,7 +10,7 @@ import {
   ArrowLeft,
   Sparkles
 } from "lucide-react";
-import alinmaLogo from "@assets/Alinma-Bank-Symbol_1753647507673.png";
+import alinmaLogo from "@assets/Untitled design_1754045161029.png";
 
 export default function WelcomeScreen() {
   const [, setLocation] = useLocation();
