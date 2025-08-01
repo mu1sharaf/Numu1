@@ -127,7 +127,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center space-x-2 space-x-reverse">
-              <LanguageToggle />
+              <LanguageToggle variant="header" size="md" />
               <Button
                 variant="ghost"
                 size="icon"
