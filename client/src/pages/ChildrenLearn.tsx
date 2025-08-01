@@ -454,7 +454,7 @@ export default function ChildrenLearn() {
       title: 'دروس الادخار',
       titleEn: 'Savings Lessons',
       description: 'تعلم فن الادخار ووضع الخطط المالية لتحقيق أهدافك',
-      icon: PiggyBank,
+      icon: Wallet,
       color: 'from-blue-400 to-cyan-500',
       totalLessons: 3,
       completedLessons: learningData.categoryProgress?.['savings-lessons']?.completed || 0,
