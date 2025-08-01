@@ -145,71 +145,174 @@ export default function ChildrenProfile() {
       <ChildrenTopBar />
       
       <div className="p-3 space-y-4 max-w-md mx-auto">
-        {/* Profile Header */}
-        <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02] rounded-3xl" style={{
-          background: 'linear-gradient(135deg, #00B5A5 0%, #4FC3F7 100%)',
-          boxShadow: '0 8px 32px rgba(0, 181, 165, 0.3)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
-          backdropFilter: 'blur(16px)'
+        {/* Digital Wallet Card */}
+        <div className="relative mx-auto" style={{
+          width: '320px', // 3.37 inch converted to pixels (approx. 320px)
+          height: '200px', // 2.125 inch converted to pixels (approx. 200px)
+          perspective: '1000px'
         }}>
-          <CardContent className="p-4 text-center text-white">
-            <div className="relative mb-4">
-              <div className="w-20 h-20 rounded-full mx-auto bg-white/20 flex items-center justify-center text-4xl mb-2">
-                👦
+          <div className="relative w-full h-full transition-transform duration-700 transform-style-preserve-3d hover:rotateY-180 cursor-pointer group">
+            {/* Front of Card */}
+            <div className="absolute inset-0 w-full h-full backface-hidden" style={{
+              background: 'linear-gradient(135deg, #00B5A5 0%, #2DD4BF 50%, #14B8A6 100%)',
+              borderRadius: '8px', // 0.125 inch corner radius
+              boxShadow: '0 8px 25px rgba(0, 181, 165, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1)',
+              border: '2px solid rgba(255, 255, 255, 0.15)'
+            }}>
+              <div className="absolute inset-0 p-5 text-white flex flex-col justify-between">
+                {/* Top Row - Bank Name and Logo */}
+                <div className="flex justify-between items-start">
+                  <div className="text-right">
+                    <div className="text-lg font-bold mb-1">بنك نمو</div>
+                    <div className="text-xs opacity-80">NUMU BANK</div>
+                  </div>
+                  <div className="bg-white/20 rounded-lg p-2 backdrop-blur-sm">
+                    <div className="w-8 h-6 bg-white rounded-sm flex items-center justify-center">
+                      <span className="text-teal-600 text-xs font-bold">مدى</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Middle - Chip and Card Number */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="w-12 h-9 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-md flex items-center justify-center">
+                      <div className="w-8 h-6 bg-black/20 rounded-sm grid grid-cols-2 gap-px p-1">
+                        <div className="bg-yellow-300 rounded-sm"></div>
+                        <div className="bg-yellow-300 rounded-sm"></div>
+                        <div className="bg-yellow-300 rounded-sm"></div>
+                        <div className="bg-yellow-300 rounded-sm"></div>
+                      </div>
+                    </div>
+                    <div className="text-xs opacity-70">تجريبي</div>
+                  </div>
+                  
+                  <div className="font-mono text-lg tracking-widest">
+                    5234 **** **** 8791
+                  </div>
+                </div>
+
+                {/* Bottom Row - Name and Expiry */}
+                <div className="flex justify-between items-end">
+                  <div>
+                    <div className="text-xs opacity-70 mb-1">اسم حامل البطاقة</div>
+                    <div className="text-sm font-semibold">{CHILD_NAME}</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-xs opacity-70 mb-1">تاريخ الانتهاء</div>
+                    <div className="text-sm font-mono">12/29</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Decorative Elements */}
+              <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-8 translate-x-8"></div>
+              <div className="absolute bottom-0 left-0 w-16 h-16 bg-white/5 rounded-full translate-y-4 -translate-x-4"></div>
+            </div>
+
+            {/* Back of Card */}
+            <div className="absolute inset-0 w-full h-full backface-hidden" style={{
+              background: 'linear-gradient(135deg, #14B8A6 0%, #0F766E 50%, #134E4A 100%)',
+              borderRadius: '8px',
+              boxShadow: '0 8px 25px rgba(0, 181, 165, 0.4)',
+              transform: 'rotateY(180deg)'
+            }}>
+              <div className="absolute inset-0 p-5 text-white flex flex-col justify-between">
+                {/* Magnetic Strip */}
+                <div className="bg-black h-10 w-full rounded-md mt-4"></div>
+
+                {/* Card Info */}
+                <div className="space-y-4">
+                  <div className="bg-white/10 p-3 rounded-lg backdrop-blur-sm">
+                    <div className="text-xs opacity-80 mb-2">رصيد البطاقة</div>
+                    <div className="text-2xl font-bold">{profileData.totalSavings} ر.س</div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 text-xs">
+                    <div className="bg-white/10 p-2 rounded text-center">
+                      <div className="opacity-80">النقاط</div>
+                      <div className="font-bold text-sm">{profileData.totalPoints}</div>
+                    </div>
+                    <div className="bg-white/10 p-2 rounded text-center">
+                      <div className="opacity-80">المستوى</div>
+                      <div className="font-bold text-sm">{profileData.currentLevel}</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Support Info */}
+                <div className="text-xs text-center opacity-70">
+                  <div>للدعم الفني: 8001234567</div>
+                  <div className="mt-1">العضوية رقم: 12345</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Edit Button */}
+        <div className="text-center mt-4">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-gray-600 hover:bg-gray-100"
+            onClick={() => setIsEditing(!isEditing)}
+          >
+            {isEditing ? <X className="w-4 h-4 ml-2" /> : <Edit className="w-4 h-4 ml-2" />}
+            {isEditing ? 'إلغاء التعديل' : 'تعديل البروفايل'}
+          </Button>
+        </div>
+
+        {/* Editing Form */}
+        {isEditing && (
+          <Card className="p-4 border border-gray-200 rounded-xl">
+            <div className="space-y-3">
+              <div>
+                <Label className="text-gray-700 text-sm">العمر</Label>
+                <Input 
+                  type="number" 
+                  value={editedAge}
+                  onChange={(e) => setEditedAge(parseInt(e.target.value))}
+                  className="mt-1"
+                  min="5"
+                  max="18"
+                />
               </div>
               <Button
-                variant="ghost"
-                size="sm"
-                className="absolute top-0 right-4 text-white hover:bg-white/20"
-                onClick={() => setIsEditing(!isEditing)}
+                onClick={handleSaveProfile}
+                className="w-full bg-teal-600 hover:bg-teal-700 text-white"
               >
-                {isEditing ? <X className="w-4 h-4" /> : <Edit className="w-4 h-4" />}
+                <Save className="w-4 h-4 ml-2" />
+                حفظ التغييرات
               </Button>
             </div>
-            
-            <h1 className="text-xl font-bold mb-1">{CHILD_NAME}</h1>
-            
-            {isEditing ? (
-              <div className="space-y-3 text-left">
-                <div>
-                  <Label className="text-white text-sm">العمر</Label>
-                  <Input 
-                    type="number" 
-                    value={editedAge}
-                    onChange={(e) => setEditedAge(parseInt(e.target.value))}
-                    className="bg-white/20 border-white/30 text-white placeholder-white/70"
-                    min="5"
-                    max="18"
-                  />
-                </div>
-                <Button
-                  onClick={handleSaveProfile}
-                  className="w-full bg-white/20 hover:bg-white/30 text-white"
-                >
-                  <Save className="w-4 h-4 ml-2" />
-                  حفظ التغييرات
-                </Button>
-              </div>
-            ) : (
-              <>
-                <p className="text-sm opacity-90 mb-3">{profileData.age} سنة • المستوى {profileData.currentLevel}</p>
-                <div className="flex justify-center gap-4 text-center">
-                  <div>
-                    <div className="text-lg font-bold">{profileData.totalPoints}</div>
-                    <div className="text-xs opacity-80">نقطة</div>
-                  </div>
-                  <div>
-                    <div className="text-lg font-bold">{profileData.completedLessons}</div>
-                    <div className="text-xs opacity-80">درس مكتمل</div>
-                  </div>
-                  <div>
-                    <div className="text-lg font-bold">{profileData.totalSavings}</div>
-                    <div className="text-xs opacity-80">ريال مدخر</div>
-                  </div>
-                </div>
-              </>
-            )}
-          </CardContent>
+          </Card>
+        )}
+
+        {/* Profile Stats */}
+        <Card className="p-4 border border-gray-200 rounded-xl">
+          <div className="text-center mb-4">
+            <div className="w-16 h-16 rounded-full mx-auto bg-teal-100 flex items-center justify-center text-2xl mb-2">
+              👦
+            </div>
+            <h2 className="text-xl font-bold text-gray-800">{CHILD_NAME}</h2>
+            <p className="text-sm text-gray-600">{profileData.age} سنة • المستوى {profileData.currentLevel}</p>
+          </div>
+          
+          <div className="grid grid-cols-3 gap-4 text-center">
+            <div>
+              <div className="text-lg font-bold text-teal-600">{profileData.totalPoints}</div>
+              <div className="text-xs text-gray-600">نقطة</div>
+            </div>
+            <div>
+              <div className="text-lg font-bold text-teal-600">{profileData.completedLessons}</div>
+              <div className="text-xs text-gray-600">درس مكتمل</div>
+            </div>
+            <div>
+              <div className="text-lg font-bold text-teal-600">{profileData.totalSavings}</div>
+              <div className="text-xs text-gray-600">ريال مدخر</div>
+            </div>
+          </div>
         </Card>
 
         {/* Level Progress */}
