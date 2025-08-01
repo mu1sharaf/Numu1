@@ -67,13 +67,11 @@ export default function WelcomeScreen() {
         <div className="relative z-10 p-8 flex flex-col items-center justify-center min-h-screen text-center text-[#323b48]">
           {/* Logo */}
           <div className="mb-8 transform hover:scale-105 transition-transform duration-300">
-            <div className="w-24 h-24 bg-white rounded-3xl shadow-xl flex items-center justify-center p-4 border-4 border-[#8B4513]/10">
-              <img 
-                src={alinmaLogo} 
-                alt="شعار الإنماء" 
-                className="w-full h-full object-contain"
-              />
-            </div>
+            <img 
+              src={alinmaLogo} 
+              alt="شعار الإنماء" 
+              className="w-24 h-24 object-contain"
+            />
           </div>
 
           {/* Main Title */}
