@@ -34,14 +34,14 @@ export default function WalletType() {
   return (
     <Layout showNavigation={false}>
       <div className="min-h-screen bg-white dark:bg-slate-900 flex items-center justify-center p-6 relative">
-        {/* Voice Stop Button - positioned in right corner */}
+        {/* Language Toggle - positioned prominently */}
         <div className="absolute top-6 right-6 z-50">
-          <VoiceStopButton size="sm" />
+          <LanguageToggle />
         </div>
         
-        {/* Language Toggle */}
+        {/* Voice Stop Button */}
         <div className="absolute top-6 right-16 z-50">
-          <LanguageToggle />
+          <VoiceStopButton size="sm" />
         </div>
         
         {/* Back Button */}
@@ -108,7 +108,7 @@ export default function WalletType() {
                 <div className="text-center space-y-6">
                   <div className="w-24 h-24 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-3xl flex items-center justify-center mx-auto shadow-xl border-2 border-emerald-100 dark:border-emerald-800 group-hover:scale-105 transition-all duration-300">
                     <img 
-                      src={childrenWalletIcon} 
+                      src={newChildrenWalletIcon} 
                       alt="محفظة نمو للأطفال" 
                       className="w-16 h-16 object-contain filter drop-shadow-sm"
                     />
