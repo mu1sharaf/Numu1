@@ -9,7 +9,7 @@ import VoiceAssistantButton from "@/components/VoiceAssistantButton";
 import VoiceStopButton from "@/components/VoiceStopButton";
 import { voiceExplanations } from "@/data/voiceExplanations";
 import { useAutoVoice } from "@/hooks/useAutoVoice";
-import newChildrenWalletIcon from "@assets/Copy of Untitled Design (2)_1754069315661.png";
+import newChildrenWalletIcon from "@assets/Copy of Untitled Design (2)_1754070025086.png";
 import BackButton from "@/components/BackButton";
 
 export default function WalletType() {
