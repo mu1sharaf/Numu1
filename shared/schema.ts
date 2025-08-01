@@ -148,6 +148,39 @@ export const aiInsights = pgTable("ai_insights", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Parental Tasks - System for parents to create motivational tasks for children
+export const parentalTasks = pgTable("parental_tasks", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  parentId: varchar("parent_id").notNull(), // The parent who created the task
+  childId: varchar("child_id").notNull(), // The child who should complete the task
+  title: text("title").notNull(),
+  titleAr: text("title_ar").notNull(),
+  description: text("description").notNull(),
+  descriptionAr: text("description_ar").notNull(),
+  rewardAmount: decimal("reward_amount", { precision: 10, scale: 2 }).notNull(),
+  requiredCount: integer("required_count").default(1), // How many times task needs to be completed
+  currentCount: integer("current_count").default(0), // How many times child has completed it
+  isCompleted: boolean("is_completed").default(false),
+  isRewardPaid: boolean("is_reward_paid").default(false),
+  emoji: text("emoji").default("🎯"),
+  dueDate: timestamp("due_date"),
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Task Progress - Track individual completions of a task
+export const taskProgress = pgTable("task_progress", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  taskId: uuid("task_id").notNull(),
+  childId: varchar("child_id").notNull(),
+  completedAt: timestamp("completed_at").defaultNow(),
+  notes: text("notes"), // Optional notes from child
+  notesAr: text("notes_ar"),
+  parentApproved: boolean("parent_approved").default(false), // Whether parent approved this completion
+  approvedAt: timestamp("approved_at"),
+});
+
 // Relations
 export const usersRelations = relations(users, ({ many, one }) => ({
   transactions: many(transactions),
@@ -156,6 +189,9 @@ export const usersRelations = relations(users, ({ many, one }) => ({
   userProgress: many(userProgress),
   aiInsights: many(aiInsights),
   categories: many(categories),
+  parentalTasksAsParent: many(parentalTasks, { relationName: "ParentTasks" }),
+  parentalTasksAsChild: many(parentalTasks, { relationName: "ChildTasks" }),
+  taskProgress: many(taskProgress),
   parent: one(users, {
     fields: [users.parentId],
     references: [users.id],
@@ -217,6 +253,31 @@ export const categoriesRelations = relations(categories, ({ one, many }) => ({
   transactions: many(transactions),
 }));
 
+export const parentalTasksRelations = relations(parentalTasks, ({ one, many }) => ({
+  parent: one(users, {
+    fields: [parentalTasks.parentId],
+    references: [users.id],
+    relationName: "ParentTasks",
+  }),
+  child: one(users, {
+    fields: [parentalTasks.childId],
+    references: [users.id],
+    relationName: "ChildTasks",
+  }),
+  progress: many(taskProgress),
+}));
+
+export const taskProgressRelations = relations(taskProgress, ({ one }) => ({
+  task: one(parentalTasks, {
+    fields: [taskProgress.taskId],
+    references: [parentalTasks.id],
+  }),
+  child: one(users, {
+    fields: [taskProgress.childId],
+    references: [users.id],
+  }),
+}));
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
@@ -253,6 +314,17 @@ export const insertUserProgressSchema = createInsertSchema(userProgress).omit({
 export const insertAiInsightSchema = createInsertSchema(aiInsights).omit({
   id: true,
   createdAt: true,
+});
+
+export const insertParentalTaskSchema = createInsertSchema(parentalTasks).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertTaskProgressSchema = createInsertSchema(taskProgress).omit({
+  id: true,
+  completedAt: true,
 });
 
 // Types
@@ -318,6 +390,10 @@ export type Achievement = typeof achievements.$inferSelect;
 export type UserAchievement = typeof userAchievements.$inferSelect;
 export type AiInsight = typeof aiInsights.$inferSelect;
 export type InsertAiInsight = z.infer<typeof insertAiInsightSchema>;
+export type ParentalTask = typeof parentalTasks.$inferSelect;
+export type InsertParentalTask = z.infer<typeof insertParentalTaskSchema>;
+export type TaskProgress = typeof taskProgress.$inferSelect;
+export type InsertTaskProgress = z.infer<typeof insertTaskProgressSchema>;
 
 export const insertParentalReportSchema = createInsertSchema(parentalReports).omit({
   id: true,

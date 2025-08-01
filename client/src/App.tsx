@@ -35,6 +35,8 @@ import ParentalDashboard from "@/pages/ParentalDashboard";
 import ParentalReports from "@/pages/ParentalReports";
 import DigitalAwareness from "@/pages/DigitalAwareness";
 import ParentalOversight from "@/pages/ParentalOversight";
+import ParentalTasks from "@/pages/ParentalTasks";
+import ChildrenTasks from "@/pages/ChildrenTasks";
 import FloatingLanguageToggle from "@/components/FloatingLanguageToggle";
 
 function Router() {
@@ -78,6 +80,7 @@ function Router() {
           <ChildrenProfile />
         </ChildrenLayout>
       )} />
+      <Route path="/children/tasks" component={ChildrenTasks} />
       <Route path="/children/security-game" component={() => (
         <ChildrenLayout>
           <ChildrenSecurityGame />
@@ -110,6 +113,7 @@ function Router() {
       <Route path="/parental" component={ParentalDashboard} />
       <Route path="/parental-reports" component={ParentalReports} />
       <Route path="/parental-oversight" component={ParentalOversight} />
+      <Route path="/parental-tasks" component={ParentalTasks} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -795,6 +795,86 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Parental Tasks endpoints
+  app.post('/api/parental-tasks', demoMiddleware, async (req: any, res) => {
+    try {
+      const parentId = req.user.claims.sub;
+      const { childId, title, titleAr, description, descriptionAr, rewardAmount, requiredCount, emoji, dueDate } = req.body;
+      
+      if (!childId || !title || !description || !rewardAmount || rewardAmount <= 0) {
+        return res.status(400).json({ message: "بيانات المهمة غير صحيحة" });
+      }
+
+      const taskData = {
+        parentId,
+        childId,
+        title,
+        titleAr: titleAr || title,
+        description,
+        descriptionAr: descriptionAr || description,
+        rewardAmount: rewardAmount.toString(),
+        requiredCount: requiredCount || 1,
+        emoji: emoji || "🎯",
+        dueDate: dueDate ? new Date(dueDate) : null
+      };
+
+      const task = await storage.createParentalTask(taskData);
+      res.json(task);
+    } catch (error) {
+      console.error("Error creating parental task:", error);
+      res.status(500).json({ message: "فشل في إنشاء المهمة" });
+    }
+  });
+
+  app.get('/api/parental-tasks/parent', demoMiddleware, async (req: any, res) => {
+    try {
+      const parentId = req.user.claims.sub;
+      const tasks = await storage.getParentalTasksByParent(parentId);
+      res.json(tasks);
+    } catch (error) {
+      console.error("Error fetching parent tasks:", error);
+      res.status(500).json({ message: "فشل في جلب المهام" });
+    }
+  });
+
+  app.get('/api/parental-tasks/child', demoMiddleware, async (req: any, res) => {
+    try {
+      const childId = req.user.claims.sub;
+      const tasks = await storage.getParentalTasksByChild(childId);
+      res.json(tasks);
+    } catch (error) {
+      console.error("Error fetching child tasks:", error);
+      res.status(500).json({ message: "فشل في جلب المهام" });
+    }
+  });
+
+  app.post('/api/parental-tasks/:taskId/complete', demoMiddleware, async (req: any, res) => {
+    try {
+      const childId = req.user.claims.sub;
+      const { taskId } = req.params;
+      const { notes } = req.body;
+      
+      const progress = await storage.completeTask(taskId, childId, notes);
+      res.json(progress);
+    } catch (error) {
+      console.error("Error completing task:", error);
+      res.status(500).json({ message: "فشل في إكمال المهمة" });
+    }
+  });
+
+  app.patch('/api/parental-tasks/:taskId', demoMiddleware, async (req: any, res) => {
+    try {
+      const { taskId } = req.params;
+      const updates = req.body;
+      
+      const updatedTask = await storage.updateParentalTask(taskId, updates);
+      res.json(updatedTask);
+    } catch (error) {
+      console.error("Error updating task:", error);
+      res.status(500).json({ message: "فشل في تحديث المهمة" });
+    }
+  });
+
   // AI Assistant endpoints - Zapier Integration
   app.post('/api/ai-chat', demoMiddleware, async (req: any, res) => {
     try {

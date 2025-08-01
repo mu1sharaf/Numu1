@@ -13,6 +13,8 @@ import {
   parentalControls,
   investmentSimulator,
   stockPrices,
+  parentalTasks,
+  taskProgress,
   type User,
   type UpsertUser,
   type Transaction,
@@ -37,6 +39,10 @@ import {
   type InsertInvestmentSimulator,
   type StockPrice,
   type InsertStockPrice,
+  type ParentalTask,
+  type InsertParentalTask,
+  type TaskProgress,
+  type InsertTaskProgress,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, sum, count, gte, lte } from "drizzle-orm";
@@ -105,6 +111,14 @@ export interface IStorage {
   getUserInvestments(userId: string): Promise<InvestmentSimulator[]>;
   createInvestment(investment: InsertInvestmentSimulator): Promise<InvestmentSimulator>;
   updateInvestment(userId: string, symbol: string, updates: Partial<InvestmentSimulator>): Promise<InvestmentSimulator>;
+  
+  // Parental Tasks operations
+  createParentalTask(task: InsertParentalTask): Promise<ParentalTask>;
+  getParentalTasksByParent(parentId: string): Promise<ParentalTask[]>;
+  getParentalTasksByChild(childId: string): Promise<ParentalTask[]>;
+  updateParentalTask(taskId: string, updates: Partial<ParentalTask>): Promise<ParentalTask>;
+  completeTask(taskId: string, childId: string, notes?: string): Promise<TaskProgress>;
+  approveTaskCompletion(progressId: string): Promise<TaskProgress>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -727,6 +741,98 @@ export class DatabaseStorage implements IStorage {
         eq(investmentSimulator.userId, userId),
         eq(investmentSimulator.symbol, symbol)
       ))
+      .returning();
+    return updated;
+  }
+
+  // Parental Tasks operations
+  async createParentalTask(task: InsertParentalTask): Promise<ParentalTask> {
+    const [newTask] = await db
+      .insert(parentalTasks)
+      .values(task)
+      .returning();
+    return newTask;
+  }
+
+  async getParentalTasksByParent(parentId: string): Promise<ParentalTask[]> {
+    return await db
+      .select()
+      .from(parentalTasks)
+      .where(eq(parentalTasks.parentId, parentId))
+      .orderBy(desc(parentalTasks.createdAt));
+  }
+
+  async getParentalTasksByChild(childId: string): Promise<ParentalTask[]> {
+    return await db
+      .select()
+      .from(parentalTasks)
+      .where(eq(parentalTasks.childId, childId))
+      .orderBy(desc(parentalTasks.createdAt));
+  }
+
+  async updateParentalTask(taskId: string, updates: Partial<ParentalTask>): Promise<ParentalTask> {
+    const [updated] = await db
+      .update(parentalTasks)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(parentalTasks.id, taskId))
+      .returning();
+    return updated;
+  }
+
+  async completeTask(taskId: string, childId: string, notes?: string): Promise<TaskProgress> {
+    // Record the task completion
+    const [progress] = await db
+      .insert(taskProgress)
+      .values({
+        taskId,
+        childId,
+        notes,
+        notesAr: notes,
+        parentApproved: false
+      })
+      .returning();
+
+    // Update task current count
+    const [task] = await db
+      .select()
+      .from(parentalTasks)
+      .where(eq(parentalTasks.id, taskId));
+
+    if (task) {
+      const newCurrentCount = task.currentCount + 1;
+      const isCompleted = newCurrentCount >= task.requiredCount;
+      
+      await db
+        .update(parentalTasks)
+        .set({
+          currentCount: newCurrentCount,
+          isCompleted,
+          completedAt: isCompleted ? new Date() : null,
+          updatedAt: new Date()
+        })
+        .where(eq(parentalTasks.id, taskId));
+
+      // If task is completed, add reward to child's balance
+      if (isCompleted && !task.isRewardPaid) {
+        await this.updateUserChildBalance(childId, task.rewardAmount);
+        await db
+          .update(parentalTasks)
+          .set({ isRewardPaid: true })
+          .where(eq(parentalTasks.id, taskId));
+      }
+    }
+
+    return progress;
+  }
+
+  async approveTaskCompletion(progressId: string): Promise<TaskProgress> {
+    const [updated] = await db
+      .update(taskProgress)
+      .set({ 
+        parentApproved: true,
+        approvedAt: new Date()
+      })
+      .where(eq(taskProgress.id, progressId))
       .returning();
     return updated;
   }
