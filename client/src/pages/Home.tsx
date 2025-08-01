@@ -376,7 +376,7 @@ export default function Home() {
                   </div>
                   <div className="text-right">
                     <h3 className="font-bold text-lg dark:text-purple-100 text-[#000000]">نظام المهام التحفيزية</h3>
-                    <p className="text-sm dark:text-purple-300 text-[#595959]">أنشئ مهام مالية لأطفالك مع مكافآت نقدية</p>
+                    <p className="dark:text-purple-300 text-[#595959] text-[12px]">أنشئ مهام مالية لأطفالك مع مكافآت نقدية</p>
                   </div>
                 </div>
                 <div className="text-purple-600 dark:text-purple-400">
