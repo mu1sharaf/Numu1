@@ -6,7 +6,7 @@ import Layout from "@/components/Layout";
 import { useLanguage } from "@/components/LanguageProvider";
 import LanguageToggle from "@/components/LanguageToggle";
 import VoiceAssistantButton from "@/components/VoiceAssistantButton";
-import VoiceMuteButton from "@/components/VoiceMuteButton";
+import VoiceStopButton from "@/components/VoiceStopButton";
 import { voiceExplanations } from "@/data/voiceExplanations";
 import { useAutoVoice } from "@/hooks/useAutoVoice";
 import childrenWalletIcon from "@assets/family-icon-simple-outline-style-260nw-2385663101_1754065990403.webp";
@@ -39,8 +39,8 @@ export default function WalletType() {
           <LanguageToggle />
         </div>
         
-        {/* Voice Mute Button */}
-        <VoiceMuteButton position="top-left" size="sm" />
+        {/* Voice Stop Button */}
+        <VoiceStopButton position="top-left" size="sm" />
         
         {/* Back Button */}
         <div className="absolute top-6 left-6 z-50">

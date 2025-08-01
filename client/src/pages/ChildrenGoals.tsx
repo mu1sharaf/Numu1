@@ -14,7 +14,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { formatCurrency } from "@/lib/utils";
 import { Target, Plus, TrendingUp, Calendar, CheckCircle, Gift, Star, Heart } from "lucide-react";
 import ChildrenTopBar from "@/components/ChildrenTopBar";
-import VoiceMuteButton from "@/components/VoiceMuteButton";
+import VoiceStopButton from "@/components/VoiceStopButton";
 import BackButton from "@/components/BackButton";
 
 export default function ChildrenGoals() {
@@ -130,7 +130,7 @@ export default function ChildrenGoals() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-purple-900 dark:via-indigo-900 dark:to-blue-900 transition-all duration-1000 ease-in-out">
       <ChildrenTopBar />
-      <VoiceMuteButton position="top-right" size="md" />
+      <VoiceStopButton position="top-right" size="md" />
       
       <div className="container mx-auto p-4 space-y-6 pb-24">
         {/* Back Button */}
