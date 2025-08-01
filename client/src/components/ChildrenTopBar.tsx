@@ -1,5 +1,3 @@
-import { Button } from "@/components/ui/button";
-import { Sun, Moon } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 
 interface ChildrenTopBarProps {
@@ -16,18 +14,6 @@ export default function ChildrenTopBar({ onModeSwitch }: ChildrenTopBarProps) {
         <div className="flex items-center justify-between p-4">
           {/* Left Side Controls */}
           <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleTheme}
-              className="bg-white/90 backdrop-blur-sm text-gray-600 hover:bg-white rounded-xl shadow-md transition-all duration-200"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
-            </Button>
             
           </div>
 
