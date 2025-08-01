@@ -103,14 +103,15 @@ export default function WalletType() {
             </Card>
 
             {/* محفظة الأطفال */}
-            <Card className="bg-white dark:bg-slate-800 backdrop-blur-lg shadow-2xl border border-gray-100 dark:border-slate-700 hover:shadow-3xl transition-all duration-300 cursor-pointer group">
+            <Card className="bg-gradient-to-br from-green-50/80 via-emerald-50/60 to-teal-50/40 dark:bg-gradient-to-br dark:from-green-900/20 dark:via-emerald-900/15 dark:to-teal-900/10 backdrop-blur-lg shadow-2xl border border-green-200/50 dark:border-green-700/30 hover:shadow-3xl transition-all duration-300 cursor-pointer group">
               <CardContent className="p-8">
                 <div className="text-center space-y-6">
-                  <div className="w-24 h-24 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-3xl flex items-center justify-center mx-auto shadow-xl border-2 border-emerald-100 dark:border-emerald-800 group-hover:scale-105 transition-all duration-300">
+                  <div className="w-24 h-24 bg-gradient-to-br from-green-100/90 via-emerald-100/80 to-green-50/70 dark:from-green-800/40 dark:via-emerald-800/30 dark:to-green-700/20 rounded-3xl flex items-center justify-center mx-auto shadow-lg border-2 border-green-200/60 dark:border-green-600/40 group-hover:scale-105 transition-all duration-300 relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent rounded-3xl"></div>
                     <img 
                       src={newChildrenWalletIcon} 
                       alt="محفظة نمو للأطفال" 
-                      className="w-16 h-16 object-contain filter drop-shadow-sm"
+                      className="w-16 h-16 object-contain filter drop-shadow-sm relative z-10"
                     />
                   </div>
                   
@@ -121,11 +122,11 @@ export default function WalletType() {
                     </p>
                   </div>
 
-                  <div className="space-y-4 text-sm bg-gradient-to-r from-emerald-50/50 to-teal-50/50 dark:from-emerald-900/10 dark:to-teal-900/10 rounded-2xl p-4 border border-emerald-100 dark:border-emerald-800">
+                  <div className="space-y-4 text-sm bg-gradient-to-r from-green-50/60 via-emerald-50/50 to-green-50/40 dark:from-green-900/15 dark:via-emerald-900/10 dark:to-green-900/10 rounded-2xl p-4 border border-green-200/50 dark:border-green-700/30 backdrop-blur-sm">
                     <div className="flex items-center justify-between text-gray-700 dark:text-gray-300 py-2">
                       <div className="flex items-center gap-3 flex-1">
-                        <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-800 rounded-lg flex items-center justify-center">
-                          <Shield className="w-4 h-4 text-emerald-600 dark:text-emerald-300" />
+                        <div className="w-8 h-8 bg-gradient-to-br from-green-100 to-emerald-100 dark:from-green-800/60 dark:to-emerald-800/50 rounded-lg flex items-center justify-center shadow-sm border border-green-200/40 dark:border-green-600/30">
+                          <Shield className="w-4 h-4 text-green-600 dark:text-green-300" />
                         </div>
                         <span className="flex-1">{t("walletType.childFeature1")}</span>
                       </div>
@@ -138,8 +139,8 @@ export default function WalletType() {
                     </div>
                     <div className="flex items-center justify-between text-gray-700 dark:text-gray-300 py-2">
                       <div className="flex items-center gap-3 flex-1">
-                        <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-800 rounded-lg flex items-center justify-center">
-                          <Settings className="w-4 h-4 text-emerald-600 dark:text-emerald-300" />
+                        <div className="w-8 h-8 bg-gradient-to-br from-green-100 to-emerald-100 dark:from-green-800/60 dark:to-emerald-800/50 rounded-lg flex items-center justify-center shadow-sm border border-green-200/40 dark:border-green-600/30">
+                          <Settings className="w-4 h-4 text-green-600 dark:text-green-300" />
                         </div>
                         <span className="flex-1">{t("walletType.childFeature2")}</span>
                       </div>
@@ -152,8 +153,8 @@ export default function WalletType() {
                     </div>
                     <div className="flex items-center justify-between text-gray-700 dark:text-gray-300 py-2">
                       <div className="flex items-center gap-3 flex-1">
-                        <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-800 rounded-lg flex items-center justify-center">
-                          <Users className="w-4 h-4 text-emerald-600 dark:text-emerald-300" />
+                        <div className="w-8 h-8 bg-gradient-to-br from-green-100 to-emerald-100 dark:from-green-800/60 dark:to-emerald-800/50 rounded-lg flex items-center justify-center shadow-sm border border-green-200/40 dark:border-green-600/30">
+                          <Users className="w-4 h-4 text-green-600 dark:text-green-300" />
                         </div>
                         <span className="flex-1">{t("walletType.childFeature3")}</span>
                       </div>
@@ -168,7 +169,7 @@ export default function WalletType() {
 
                   <Button 
                     onClick={handleChildWallet}
-                    className="w-full bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-semibold py-4 rounded-2xl text-lg shadow-lg transition-all duration-200 hover:shadow-xl"
+                    className="w-full bg-gradient-to-r from-green-500 via-emerald-500 to-green-600 hover:from-green-600 hover:via-emerald-600 hover:to-green-700 text-white font-semibold py-4 rounded-2xl text-lg shadow-lg hover:shadow-xl transition-all duration-200 border border-green-400/20"
                   >
                     {t("walletType.selectChild")}
                   </Button>
