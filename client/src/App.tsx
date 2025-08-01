@@ -9,6 +9,7 @@ import { LanguageProvider } from "@/components/LanguageProvider";
 import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/Landing";
+import WelcomeScreen from "@/pages/WelcomeScreen";
 import Home from "@/pages/Home";
 import Wallet from "@/pages/Wallet";
 import Education from "@/pages/Education";
@@ -90,7 +91,8 @@ function Router() {
       <Route path="/child-linking" component={ChildLinking} />
       
       {/* Regular App Routes - Direct access without authentication */}
-      <Route path="/" component={WalletType} />
+      <Route path="/" component={WelcomeScreen} />
+      <Route path="/wallet-type" component={WalletType} />
       <Route path="/landing" component={Landing} />
       <Route path="/home" component={Home} />
       <Route path="/wallet" component={Wallet} />
