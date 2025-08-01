@@ -256,7 +256,7 @@ export default function ChildrenGoals() {
                     ? "border-green-300 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/30 dark:to-emerald-900/30"
                     : "border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30"
                 }`}>
-                  <CardHeader className="pb-3">
+                  <CardHeader className="pb-3 bg-[#eefdf4]">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-3">
                         <div className="p-3 rounded-2xl bg-[#009185]">
@@ -281,7 +281,7 @@ export default function ChildrenGoals() {
                       )}
                     </div>
                   </CardHeader>
-                  <CardContent className="space-y-4">
+                  <CardContent className="space-y-4 bg-[#effdf4]">
                     <div>
                       <div className="flex justify-between items-center mb-2">
                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
