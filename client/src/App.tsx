@@ -38,6 +38,7 @@ import ParentalOversight from "@/pages/ParentalOversight";
 import ParentalTasks from "@/pages/ParentalTasks";
 import ChildrenTasks from "@/pages/ChildrenTasks";
 import DigitalPoliceGameSimple from "@/pages/DigitalPoliceGameSimple";
+import DigitalPoliceTest from "@/pages/DigitalPoliceTest";
 import FloatingLanguageToggle from "@/components/FloatingLanguageToggle";
 
 function Router() {
@@ -90,6 +91,11 @@ function Router() {
       <Route path="/children/digital-police" component={() => (
         <ChildrenLayout>
           <DigitalPoliceGameSimple />
+        </ChildrenLayout>
+      )} />
+      <Route path="/children/digital-police-test" component={() => (
+        <ChildrenLayout>
+          <DigitalPoliceTest />
         </ChildrenLayout>
       )} />
       
