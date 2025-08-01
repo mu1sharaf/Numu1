@@ -371,7 +371,7 @@ export default function Home() {
             >
               <div className="flex items-center justify-between w-full">
                 <div className="flex items-center">
-                  <div className="w-10 h-10 bg-purple-100 dark:bg-purple-800 rounded-xl flex items-center justify-center ml-3">
+                  <div className="w-10 h-10 dark:bg-purple-800 rounded-xl flex items-center justify-center ml-3 bg-[#14b8a6cc]">
                     <ClipboardCheck className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                   </div>
                   <div className="text-right">
