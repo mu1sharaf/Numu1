@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -165,6 +165,34 @@ export default function DigitalPoliceGame() {
   const [showExplanation, setShowExplanation] = useState(false);
   const [score, setScore] = useState(0);
   const [gameCompleted, setGameCompleted] = useState(false);
+
+  // Reset game state when component mounts
+  useEffect(() => {
+    setCurrentQuestion(0);
+    setSelectedAnswer(null);
+    setShowExplanation(false);
+    setScore(0);
+    setGameCompleted(false);
+  }, []);
+
+  // Ensure we have valid questions and current question index
+  if (!questions || questions.length === 0) {
+    return (
+      <div className="min-h-screen p-4 space-y-4" style={{ background: 'linear-gradient(135deg, #a8e6cf 0%, #dcedc8 100%)' }}>
+        <BackButton to="/children/learn" />
+        <Card className="text-center p-6">
+          <CardContent>
+            <Shield className="w-16 h-16 mx-auto text-red-600 mb-4" />
+            <h2 className="text-xl font-bold text-gray-800 mb-2">خطأ في تحميل اللعبة</h2>
+            <p className="text-gray-600 mb-4">حدث خطأ في تحميل أسئلة اللعبة. يرجى المحاولة مرة أخرى.</p>
+            <Button onClick={() => window.history.back()} className="bg-blue-600 hover:bg-blue-700">
+              العودة
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   const currentQ = questions[currentQuestion];
   const progress = ((currentQuestion + 1) / questions.length) * 100;
