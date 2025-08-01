@@ -94,7 +94,6 @@ export default function Home() {
 
   return (
     <Layout>
-      <LanguageToggle />
       <div style={{ background: '#FFFFFF', minHeight: '100vh' }}>
       {/* Header - Clean Professional Dark Cyan */}
       <header className="text-white p-6 rounded-b-3xl relative overflow-hidden" style={{
