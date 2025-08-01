@@ -34,6 +34,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import ChildrenTopBar from "@/components/ChildrenTopBar";
+import VoiceMuteButton from "@/components/VoiceMuteButton";
 
 interface Lesson {
   id: number;

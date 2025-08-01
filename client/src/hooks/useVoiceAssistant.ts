@@ -1,6 +1,5 @@
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import { useMuteState } from './useMuteState';
-import { useMuteState } from './useMuteState';
 
 interface VoiceAssistantOptions {
   lang?: string;
@@ -50,6 +49,13 @@ export const useVoiceAssistant = (options: VoiceAssistantOptions = {}) => {
   // Speak text function
   const speak = useCallback((text: string, customOptions?: VoiceAssistantOptions) => {
     return new Promise<void>((resolve, reject) => {
+      // Check if muted first
+      if (isMuted) {
+        console.debug('[VoiceAssistant] Speech blocked: muted');
+        resolve(); // Resolve immediately when muted
+        return;
+      }
+
       if (!initializeSpeech()) {
         reject(new Error('Speech synthesis not supported'));
         return;
@@ -108,7 +114,7 @@ export const useVoiceAssistant = (options: VoiceAssistantOptions = {}) => {
         reject(error);
       }
     });
-  }, [memoizedOptions, initializeSpeech, stop]);
+  }, [memoizedOptions, initializeSpeech, stop, isMuted]);
 
   // Get available voices
   const getVoices = useCallback(() => {

@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import VoiceAssistantButton from "@/components/VoiceAssistantButton";
+import VoiceMuteButton from "@/components/VoiceMuteButton";
 import { voiceExplanations } from "@/data/voiceExplanations";
 import { useAutoVoice } from "@/hooks/useAutoVoice";
 import { 
@@ -168,6 +169,7 @@ export default function ChildrenPiggyBank() {
       fontFamily: 'Tajawal, sans-serif'
     }}>
       <ChildrenTopBar />
+      <VoiceMuteButton position="top-right" size="md" />
       <div className="container mx-auto p-4 space-y-6">
       {/* Header */}
       <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
