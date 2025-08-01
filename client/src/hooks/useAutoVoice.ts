@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useVoiceAssistant } from './useVoiceAssistant';
+import { useMuteState } from './useMuteState';
 
 interface AutoVoiceOptions {
   message: string;
@@ -14,11 +15,11 @@ export const useAutoVoice = ({ message, delay = 2000, enabled = true }: AutoVoic
     pitch: 1.0,
     volume: 1.0
   });
-  
+  const { isMuted } = useMuteState();
   const hasSpoken = useRef(false);
 
   useEffect(() => {
-    if (!enabled || !isSupported || hasSpoken.current || !message) {
+    if (!enabled || !isSupported || hasSpoken.current || !message || isMuted) {
       return;
     }
 
@@ -61,7 +62,7 @@ export const useAutoVoice = ({ message, delay = 2000, enabled = true }: AutoVoic
     return () => {
       clearTimeout(timer);
     };
-  }, [message, delay, enabled, isSupported, speak]);
+  }, [message, delay, enabled, isSupported, speak, isMuted]);
 
   return {
     hasSpoken: hasSpoken.current,

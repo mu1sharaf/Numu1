@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Volume2, VolumeX, Loader2 } from 'lucide-react';
 import { useVoiceAssistant } from '@/hooks/useVoiceAssistant';
+import { useMuteState } from '@/hooks/useMuteState';
 import { cn } from '@/lib/utils';
 
 interface VoiceAssistantButtonProps {
@@ -27,6 +28,7 @@ const VoiceAssistantButton = ({
     pitch: 1.0,
     volume: 1.0
   });
+  const { isMuted } = useMuteState();
   const [hasInteracted, setHasInteracted] = useState(false);
 
   const handleClick = async () => {
@@ -37,7 +39,7 @@ const VoiceAssistantButton = ({
 
       if (isSpeaking) {
         stop();
-      } else {
+      } else if (!isMuted) {
         await speak(text);
       }
     } catch (error) {
@@ -46,8 +48,8 @@ const VoiceAssistantButton = ({
     }
   };
 
-  if (!isSupported) {
-    return null; // Don't show button if speech synthesis isn't supported
+  if (!isSupported || isMuted) {
+    return null; // Don't show button if speech synthesis isn't supported or is muted
   }
 
   // Determine size classes

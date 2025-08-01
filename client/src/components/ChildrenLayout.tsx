@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import CentralChatAssistant from "@/components/CentralChatAssistant";
 import LanguageToggle from "@/components/LanguageToggle";
+import VoiceMuteButton from "@/components/VoiceMuteButton";
 
 interface ChildrenLayoutProps {
   children: React.ReactNode;
@@ -88,8 +89,12 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
         boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)'
       }}>
         <div className="flex items-center justify-between px-4 py-3">
-          {/* Left side - Theme toggle and Language toggle */}
+          {/* Left side - Theme toggle, Language toggle, and Voice Mute */}
           <div className="flex items-center gap-2">
+            <VoiceMuteButton 
+              className="relative"
+              size="sm"
+            />
             <Button
               variant="ghost"
               size="sm"

@@ -8,6 +8,7 @@ import ChildrenLayout from "@/components/ChildrenLayout";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useBalance } from "@/hooks/useBalance";
 import VoiceAssistantButton from "@/components/VoiceAssistantButton";
+import VoiceMuteButton from "@/components/VoiceMuteButton";
 import { voiceExplanations, getTipOfTheDay } from "@/data/voiceExplanations";
 import { useAutoVoice } from "@/hooks/useAutoVoice";
 import { 
