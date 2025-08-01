@@ -39,7 +39,11 @@ const VoiceAssistantButton = ({
 
       if (isSpeaking) {
         stop();
-      } else if (!isMuted) {
+      } else if (isMuted) {
+        // Show visual feedback that voice is muted
+        console.log('Voice is muted - button clicked but no sound will play');
+        // Could show a toast notification here
+      } else {
         await speak(text);
       }
     } catch (error) {
@@ -48,8 +52,8 @@ const VoiceAssistantButton = ({
     }
   };
 
-  if (!isSupported || isMuted) {
-    return null; // Don't show button if speech synthesis isn't supported or is muted
+  if (!isSupported) {
+    return null; // Don't show button if speech synthesis isn't supported
   }
 
   // Determine size classes
@@ -65,6 +69,8 @@ const VoiceAssistantButton = ({
     iconClasses = iconSizeClasses + ' animate-spin';
   } else if (isSpeaking) {
     IconComponent = VolumeX;
+  } else if (isMuted) {
+    IconComponent = VolumeX;
   }
 
   return (
@@ -77,17 +83,24 @@ const VoiceAssistantButton = ({
         sizeClasses,
         'rounded-full',
         'hover:bg-blue-50 dark:hover:bg-blue-900/20',
-        'text-blue-600 dark:text-blue-400',
+        isMuted ? 'text-gray-400 dark:text-gray-600' : 'text-blue-600 dark:text-blue-400',
         'transition-all duration-200',
         isSpeaking && 'bg-blue-100 dark:bg-blue-900/30',
+        isMuted && 'opacity-50',
         className
       )}
-      title={isSpeaking ? 'إيقاف التشغيل' : 'استمع للشرح'}
+      title={
+        isMuted 
+          ? 'الصوت مكتوم - استخدم زر إلغاء الكتم أولاً' 
+          : isSpeaking 
+            ? 'إيقاف التشغيل' 
+            : 'استمع للشرح'
+      }
     >
       <IconComponent className={iconClasses} />
       {showText && (
         <span className="mr-2 text-sm">
-          {isSpeaking ? 'إيقاف' : 'استمع'}
+          {isSpeaking ? 'إيقاف' : isMuted ? 'مكتوم' : 'استمع'}
         </span>
       )}
     </Button>

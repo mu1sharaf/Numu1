@@ -15,6 +15,8 @@ const VoiceMuteButton = ({
   size = 'sm'
 }: VoiceMuteButtonProps) => {
   const { isMuted, toggleMute } = useMuteState();
+  
+  console.debug('[VoiceMuteButton] Current mute state:', isMuted);
 
   const positionClasses = {
     'top-left': 'absolute top-4 left-4',
@@ -35,11 +37,17 @@ const VoiceMuteButton = ({
     'lg': 'w-6 h-6'
   };
 
+  const handleClick = () => {
+    console.log('Mute button clicked. Current state:', isMuted);
+    toggleMute();
+    console.log('Mute state after toggle should be:', !isMuted);
+  };
+
   return (
     <Button
       variant="ghost"
       size="sm"
-      onClick={toggleMute}
+      onClick={handleClick}
       className={cn(
         positionClasses[position],
         sizeClasses[size],
