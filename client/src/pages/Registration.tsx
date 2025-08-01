@@ -89,7 +89,7 @@ export default function Registration() {
           variant="ghost"
           size="sm"
           onClick={() => setLocation('/')}
-          className="absolute top-6 right-6 p-2 bg-white/80 backdrop-blur-sm rounded-xl hover:bg-white shadow-md z-10"
+          className="absolute top-6 right-6 p-2 bg-white/80 backdrop-blur-sm rounded-xl hover:bg-white shadow-md z-10 ml-[325px] mr-[325px]"
         >
           <ArrowLeft className="h-5 w-5" />
         </Button>

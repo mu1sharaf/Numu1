@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 
 interface VoiceAssistantOptions {
   lang?: string;
@@ -12,6 +12,14 @@ export const useVoiceAssistant = (options: VoiceAssistantOptions = {}) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
+  // Memoize options to prevent unnecessary re-renders
+  const memoizedOptions = useMemo(() => options, [
+    options.lang,
+    options.rate,
+    options.pitch,
+    options.volume
+  ]);
+
   // Initialize support check on mount
   useEffect(() => {
     setIsSupported('speechSynthesis' in window);
@@ -20,7 +28,6 @@ export const useVoiceAssistant = (options: VoiceAssistantOptions = {}) => {
   // Check if speech synthesis is supported
   const checkSupport = useCallback(() => {
     const supported = 'speechSynthesis' in window;
-    setIsSupported(supported);
     return supported;
   }, []);
 
