@@ -37,6 +37,7 @@ import DigitalAwareness from "@/pages/DigitalAwareness";
 import ParentalOversight from "@/pages/ParentalOversight";
 import ParentalTasks from "@/pages/ParentalTasks";
 import ChildrenTasks from "@/pages/ChildrenTasks";
+import DigitalPoliceGame from "@/pages/DigitalPoliceGame";
 import FloatingLanguageToggle from "@/components/FloatingLanguageToggle";
 
 function Router() {
@@ -86,6 +87,7 @@ function Router() {
           <ChildrenSecurityGame />
         </ChildrenLayout>
       )} />
+      <Route path="/children/digital-police" component={DigitalPoliceGame} />
       
       {/* Authentication Routes */}
       <Route path="/login" component={Login} />

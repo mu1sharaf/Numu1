@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -76,6 +77,7 @@ export default function ChildrenLearn() {
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [location, setLocation] = useLocation();
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [currentQuizIndex, setCurrentQuizIndex] = useState(0);
@@ -1806,6 +1808,11 @@ export default function ChildrenLearn() {
                           }}
                           onClick={() => {
                             if (isAvailable) {
+                              // Special handling for Digital Police Game
+                              if (lesson.id === 29) {
+                                setLocation('/children/digital-police');
+                                return;
+                              }
                               setSelectedLesson(lesson);
                               setCurrentQuizIndex(0);
                               setUserAnswers([]);

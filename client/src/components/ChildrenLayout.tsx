@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import PasswordProtection from "@/components/PasswordProtection";
 
 
 import { 
@@ -24,6 +25,7 @@ interface ChildrenLayoutProps {
 export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
   const [location, setLocation] = useLocation();
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [showPasswordDialog, setShowPasswordDialog] = useState(false);
 
   useEffect(() => {
     // Apply theme
@@ -121,7 +123,7 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => setLocation('/home')}
+              onClick={() => setShowPasswordDialog(true)}
               className="p-2 rounded-full transition-colors hover:bg-olive-100 dark:hover:bg-olive-800"
             >
               <User className="h-5 w-5" style={{ color: isDarkMode ? '#7D9A6E' : '#6E8A5F' }} />
@@ -161,6 +163,15 @@ export default function ChildrenLayout({ children }: ChildrenLayoutProps) {
           })}
         </div>
       </nav>
+      
+      {/* Password Protection Dialog */}
+      <PasswordProtection
+        isOpen={showPasswordDialog}
+        onClose={() => setShowPasswordDialog(false)}
+        onSuccess={() => setLocation('/home')}
+        title="دخول محفظة الوالدين"
+        description="يرجى إدخال كلمة المرور للانتقال إلى محفظة الوالدين"
+      />
     </div>
   );
 }
