@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -15,7 +16,9 @@ import {
   ArrowDownIcon,
   Building,
   Briefcase,
-  Factory
+  Factory,
+  ChevronDown,
+  ChevronUp
 } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
 
@@ -50,6 +53,7 @@ export default function InvestmentSimulator() {
   const [selectedStock, setSelectedStock] = useState<string | null>(null);
   const [shareAmount, setShareAmount] = useState("");
   const [isInvestDialogOpen, setIsInvestDialogOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -152,26 +156,38 @@ export default function InvestmentSimulator() {
   };
 
   return (
-    <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
-      background: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%)',
-      boxShadow: '0 8px 32px rgba(30, 58, 138, 0.3)',
-      border: '1px solid rgba(255, 255, 255, 0.1)',
-      fontFamily: 'Tajawal, sans-serif',
-      color: 'white'
-    }}>
-      <CardHeader className="pb-2 bg-[#1ab4a6]">
-        <CardTitle className="flex items-center justify-between text-base text-white">
-          <div className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5" />
-            محاكي الاستثمار
-          </div>
-          <Badge className="bg-white/20 text-white border-white/30">
-            تعليمي
-          </Badge>
-        </CardTitle>
-      </CardHeader>
-      
-      <CardContent className="space-y-3 bg-[#00ab9c]">
+    <Collapsible open={!isCollapsed} onOpenChange={(open) => setIsCollapsed(!open)}>
+      <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+        background: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%)',
+        boxShadow: '0 8px 32px rgba(30, 58, 138, 0.3)',
+        border: '1px solid rgba(255, 255, 255, 0.1)',
+        fontFamily: 'Tajawal, sans-serif',
+        color: 'white'
+      }}>
+        <CollapsibleTrigger asChild>
+          <CardHeader className="pb-2 bg-[#1ab4a6] cursor-pointer hover:bg-[#16a085] transition-colors">
+            <CardTitle className="flex items-center justify-between text-base text-white">
+              <div className="flex items-center gap-2">
+                <TrendingUp className="h-5 w-5" />
+                محاكي الاستثمار
+                {!isCollapsed && getTotalPortfolioValue() > 0 && (
+                  <span className="text-sm opacity-75">
+                    ({getTotalPortfolioValue().toFixed(0)} ر.س)
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                <Badge className="bg-white/20 text-white border-white/30">
+                  تعليمي
+                </Badge>
+                {isCollapsed ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
+              </div>
+            </CardTitle>
+          </CardHeader>
+        </CollapsibleTrigger>
+        
+        <CollapsibleContent>
+          <CardContent className="space-y-3 bg-[#00ab9c]">
         {/* Portfolio Summary */}
         <div className="bg-white/10 backdrop-blur-sm rounded-lg p-3">
           <div className="flex justify-between items-center mb-2">
@@ -329,7 +345,9 @@ export default function InvestmentSimulator() {
             </div>
           </DialogContent>
         </Dialog>
-      </CardContent>
-    </Card>
+          </CardContent>
+        </CollapsibleContent>
+      </Card>
+    </Collapsible>
   );
 }

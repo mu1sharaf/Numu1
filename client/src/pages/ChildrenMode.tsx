@@ -25,6 +25,7 @@ import {
 import RiyalSymbol from "@/components/RiyalSymbol";
 import FinancialIQMeter from "@/components/FinancialIQMeter";
 import InvestmentSimulator from "@/components/InvestmentSimulator";
+import MyInvestments from "@/components/MyInvestments";
 import { useLocation } from "wouter";
 
 export default function ChildrenMode() {
@@ -170,6 +171,9 @@ export default function ChildrenMode() {
 
         {/* Investment Simulator */}
         <InvestmentSimulator />
+
+        {/* My Investments Portfolio */}
+        <MyInvestments />
 
         {/* Weekly Progress - Compact Collapsible */}
         <Card>

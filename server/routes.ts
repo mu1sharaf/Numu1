@@ -986,6 +986,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Parental Monitoring API Routes for Investments
+  app.get('/api/parental/investments/:childId', demoMiddleware, async (req: any, res) => {
+    try {
+      const { childId } = req.params;
+      
+      // Get child's investments
+      const investments = await storage.getUserInvestments(childId);
+      
+      // Get current stock prices for value calculation
+      const stockPrices = await storage.getStockPrices();
+      
+      // Calculate current values and format for parental view
+      const investmentSummary = investments.map((investment: any) => {
+        const stockPrice = stockPrices.find((p: any) => p.symbol === investment.symbol);
+        const currentValue = investment.shares * parseFloat(stockPrice?.price || "0");
+        const totalInvested = parseFloat(investment.totalInvested || "0");
+        const gainLoss = currentValue - totalInvested;
+        const gainLossPercent = totalInvested > 0 ? (gainLoss / totalInvested) * 100 : 0;
+
+        return {
+          ...investment,
+          currentValue: currentValue.toString(),
+          gainLoss: gainLoss.toString(),
+          gainLossPercent: gainLossPercent.toString(),
+          currentPrice: stockPrice?.price || "0"
+        };
+      });
+
+      res.json(investmentSummary);
+    } catch (error) {
+      console.error("Error fetching child investments:", error);
+      res.status(500).json({ message: "Failed to fetch child investments" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

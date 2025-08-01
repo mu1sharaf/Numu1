@@ -21,6 +21,7 @@ import {
   Wallet
 } from "lucide-react";
 import RiyalSymbol from "@/components/RiyalSymbol";
+import ChildInvestmentOversight from "@/components/ChildInvestmentOversight";
 
 export default function ParentalOversight() {
   const [selectedChild, setSelectedChild] = useState<string>("demo-child");
@@ -172,7 +173,7 @@ export default function ParentalOversight() {
         </div>
 
         <Tabs defaultValue="goals" className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="goals" className="flex items-center gap-2">
               <Target className="w-4 h-4" />
               الأهداف
@@ -180,6 +181,10 @@ export default function ParentalOversight() {
             <TabsTrigger value="activity" className="flex items-center gap-2">
               <Activity className="w-4 h-4" />
               النشاطات
+            </TabsTrigger>
+            <TabsTrigger value="investments" className="flex items-center gap-2">
+              <TrendingUp className="w-4 h-4" />
+              الاستثمارات
             </TabsTrigger>
             <TabsTrigger value="learning" className="flex items-center gap-2">
               <CheckCircle className="w-4 h-4" />
@@ -286,6 +291,10 @@ export default function ParentalOversight() {
                 )}
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="investments" className="space-y-4">
+            <ChildInvestmentOversight childId={selectedChild} />
           </TabsContent>
 
           <TabsContent value="learning" className="space-y-4">
