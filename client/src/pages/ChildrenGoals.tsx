@@ -259,9 +259,7 @@ export default function ChildrenGoals() {
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-3">
-                        <div className={`p-3 rounded-2xl ${
-                          isCompleted ? "bg-green-500" : "bg-purple-500"
-                        }`}>
+                        <div className="p-3 rounded-2xl bg-[#009185]">
                           <span className="text-2xl">
                             {isCompleted ? "✅" : goal.emoji}
                           </span>
