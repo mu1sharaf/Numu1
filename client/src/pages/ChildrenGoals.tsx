@@ -287,9 +287,7 @@ export default function ChildrenGoals() {
                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                           {formatCurrency(parseFloat(goal.currentAmount))} / {formatCurrency(parseFloat(goal.targetAmount))}
                         </span>
-                        <span className={`text-sm font-bold ${
-                          isCompleted ? "text-green-600" : "text-purple-600"
-                        }`}>
+                        <span className="text-sm font-bold text-[#55b986]">
                           {Math.round(progress)}%
                         </span>
                       </div>
@@ -322,7 +320,7 @@ export default function ChildrenGoals() {
                             }
                           }}
                           disabled={addToGoalMutation.isPending}
-                          className="bg-purple-500 hover:bg-purple-600 text-white rounded-xl px-6"
+                          className="bg-[#009185] hover:bg-purple-600 text-white rounded-xl px-6"
                         >
                           <Plus className="w-4 h-4" />
                         </Button>
