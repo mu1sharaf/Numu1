@@ -291,17 +291,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const walletType = req.query.walletType || "adult";
       let goals = await storage.getSavingsGoalsByUser(userId, walletType);
       
-      // Update any goal with title "شش" to "دراجه" for display
-      goals = goals.map(goal => {
-        if (goal.titleAr === "شش" || goal.title === "شش") {
-          return {
-            ...goal,
-            title: "دراجه",
-            titleAr: "دراجه"
-          };
-        }
-        return goal;
-      });
+
       
       res.json(goals);
     } catch (error) {
