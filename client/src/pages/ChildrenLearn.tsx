@@ -131,17 +131,152 @@ export default function ChildrenLearn() {
     },
   });
 
+  // Main learning sections
+  const mainSections = [
+    {
+      id: 'digital-police',
+      title: 'الشرطي الرقمي',
+      titleEn: 'Digital Police',
+      description: 'احم نفسك من المحتالين والمخاطر الرقمية',
+      icon: Shield,
+      color: 'from-blue-400 to-indigo-600',
+      totalLessons: 3,
+      completedLessons: learningData.categoryProgress?.['digital-police-game']?.completed || 0,
+    },
+    {
+      id: 'educational-lessons',
+      title: 'الدروس التعليمية',
+      titleEn: 'Educational Lessons',
+      description: 'تعلم أساسيات المال والاستثمار والادخار',
+      icon: BookOpen,
+      color: 'from-green-400 to-emerald-500',
+      totalLessons: 18, // Combined from investment and savings lessons
+      completedLessons: (learningData.categoryProgress?.['investment-lessons']?.completed || 0) + 
+                       (learningData.categoryProgress?.['savings-lessons']?.completed || 0) +
+                       (learningData.categoryProgress?.['money-basics']?.completed || 0),
+    },
+    {
+      id: 'interactive-stories',
+      title: 'القصص التفاعلية',
+      titleEn: 'Interactive Stories',
+      description: 'قصص ممتعة تعلمك إدارة المال والحياة',
+      icon: FileText,
+      color: 'from-purple-400 to-pink-500',
+      totalLessons: 4,
+      completedLessons: learningData.categoryProgress?.['interactive-stories']?.completed || 0,
+    },
+    {
+      id: 'interactive-games',
+      title: 'الألعاب التفاعلية',
+      titleEn: 'Interactive Games',
+      description: 'ألعاب ممتعة تعلمك إدارة المال والحساب',
+      icon: Gamepad2,
+      color: 'from-orange-400 to-red-500',
+      totalLessons: 5,
+      completedLessons: learningData.categoryProgress?.['interactive-games']?.completed || 0,
+    }
+  ];
+
   // Learning categories with comprehensive lessons
   const categories: Category[] = [
+    // Digital Police Section
     {
-      id: 'investment-basics',
-      title: 'أساسيات الاستثمار للأطفال',
-      titleEn: 'Investment Basics for Kids',
+      id: 'digital-police-game',
+      title: 'لعبة الشرطي الرقمي',
+      titleEn: 'Digital Police Game',
+      description: 'احم نفسك من المحتالين والمخاطر الرقمية مع الشرطي الرقمي',
+      icon: Shield,
+      color: 'from-blue-400 to-indigo-600',
+      totalLessons: 3,
+      completedLessons: learningData.categoryProgress?.['digital-police-game']?.completed || 0,
+      lessons: [
+        {
+          id: 29,
+          title: "تدريب الشرطي الرقمي",
+          titleEn: "Digital Police Training",
+          description: "تعلم كيف تصبح شرطياً رقمياً وتحمي معلوماتك",
+          icon: Shield,
+          color: "bg-blue-500",
+          difficulty: "سهل",
+          points: 25,
+          duration: "15 دقيقة",
+          category: 'digital-police-game',
+          type: 'interactive',
+          content: {
+            sections: [
+              "ما هو الشرطي الرقمي؟",
+              "التعرف على المخاطر الرقمية",
+              "أدوات الحماية الأساسية",
+              "خطة الاستجابة للطوارئ"
+            ]
+          }
+        },
+        {
+          id: 30,
+          title: "مهمة القبض على المحتال",
+          titleEn: "Catch the Scammer Mission",
+          description: "مهمة تفاعلية للقبض على المحتالين وحماية الآخرين",
+          icon: Users,
+          color: "bg-indigo-500",
+          difficulty: "متوسط",
+          points: 35,
+          duration: "20 دقيقة",
+          category: 'digital-police-game',
+          type: 'challenge',
+          content: {
+            sections: [
+              "تحديد المحتال المشبوه",
+              "جمع الأدلة الرقمية",
+              "اتخاذ إجراء الحماية",
+              "إبلاغ السلطات المختصة"
+            ]
+          }
+        },
+        {
+          id: 31,
+          title: "اختبار الشرطي الرقمي المحترف",
+          titleEn: "Professional Digital Police Test",
+          description: "اختبار شامل لتصبح شرطياً رقمياً محترفاً",
+          icon: Award,
+          color: "bg-purple-500",
+          difficulty: "صعب",
+          points: 50,
+          duration: "25 دقيقة",
+          category: 'digital-police-game',
+          type: 'quiz',
+          content: {
+            quiz: [
+              {
+                question: "كيف تتعامل مع رسالة مشبوهة تطلب معلوماتك المالية؟",
+                options: ["إرسال المعلومات فوراً", "تجاهل الرسالة وحذفها", "الرد بسؤال المرسل", "إعطاء معلومات جزئية"],
+                correct: 1
+              },
+              {
+                question: "ما هي أول خطوة عند اكتشاف محتال رقمي؟",
+                options: ["مواجهته مباشرة", "توثيق الأدلة", "إخبار الأصدقاء", "تجاهل الأمر"],
+                correct: 1
+              },
+              {
+                question: "أي من هذه المعلومات يجب عدم مشاركتها أبداً؟",
+                options: ["اسمك الأول", "كلمة مرور الحساب", "مدرستك", "هوايتك المفضلة"],
+                correct: 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    
+    // Educational Lessons - Investment Subsection
+    {
+      id: 'investment-lessons',
+      title: 'دروس الاستثمار',
+      titleEn: 'Investment Lessons',
       description: 'تعلم مفاهيم الاستثمار البسيطة والآمنة للأطفال',
       icon: TrendingUp,
       color: 'from-green-400 to-blue-500',
-      totalLessons: 4,
-      completedLessons: learningData.categoryProgress?.['investment-basics']?.completed || 0,
+      totalLessons: 8,
+      completedLessons: learningData.categoryProgress?.['investment-lessons']?.completed || 0,
       lessons: [
         {
           id: 101,
@@ -153,7 +288,7 @@ export default function ChildrenLearn() {
           difficulty: "سهل",
           points: 25,
           duration: "15 دقيقة",
-          category: 'investment-basics',
+          category: 'investment-lessons',
           type: 'video',
           content: {
             videoUrl: "https://youtu.be/j0_P6q92NCg?si=g5RzkO6Zu-9XVOUn",
@@ -175,7 +310,7 @@ export default function ChildrenLearn() {
           difficulty: "متوسط",
           points: 30,
           duration: "12 دقيقة",
-          category: 'investment-basics',
+          category: 'investment-lessons',
           type: 'video',
           content: {
             videoUrl: "https://youtu.be/BrMPLJbd90Y?si=-xZKqeb6X5Sj0oDP",
@@ -197,7 +332,7 @@ export default function ChildrenLearn() {
           difficulty: "متوسط",
           points: 35,
           duration: "20 دقيقة",
-          category: 'investment-basics',
+          category: 'investment-lessons',
           type: 'interactive',
           content: {
             sections: [
@@ -218,7 +353,7 @@ export default function ChildrenLearn() {
           difficulty: "متقدم",
           points: 40,
           duration: "18 دقيقة",
-          category: 'investment-basics',
+          category: 'investment-lessons',
           type: 'quiz',
           content: {
             quiz: [
@@ -236,6 +371,89 @@ export default function ChildrenLearn() {
                 question: "ما هي أفضل طريقة لتعلم الاستثمار؟",
                 options: ["القراءة فقط", "النصائح من الأصدقاء", "التعلم التدريجي والممارسة الآمنة", "المخاطرة مباشرة"],
                 correct: 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    
+    // Educational Lessons - Savings Subsection
+    {
+      id: 'savings-lessons',
+      title: 'دروس الادخار',
+      titleEn: 'Savings Lessons',
+      description: 'تعلم فن الادخار ووضع الخطط المالية لتحقيق أهدافك',
+      icon: PiggyBank,
+      color: 'from-blue-400 to-cyan-500',
+      totalLessons: 10,
+      completedLessons: learningData.categoryProgress?.['savings-lessons']?.completed || 0,
+      lessons: [
+        {
+          id: 7,
+          title: "لماذا ندخر؟",
+          titleEn: "Why Save Money?",
+          description: "أهمية الادخار وفوائده في الحياة",
+          icon: PiggyBank,
+          color: "bg-green-500",
+          difficulty: "سهل",
+          points: 15,
+          duration: "8 دقائق",
+          category: 'savings-lessons',
+          type: 'video',
+          content: {
+            sections: [
+              "أهمية الادخار",
+              "الأهداف قصيرة وطويلة المدى",
+              "الأمان المالي",
+              "تحقيق الأحلام"
+            ]
+          }
+        },
+        {
+          id: 8,
+          title: "وضع أهداف الادخار",
+          titleEn: "Setting Savings Goals",
+          description: "كيف تضع أهدافاً ذكية وقابلة للتحقيق",
+          icon: Target,
+          color: "bg-blue-500",
+          difficulty: "متوسط",
+          points: 25,
+          duration: "12 دقيقة",
+          category: 'savings-lessons',
+          type: 'interactive',
+          content: {
+            sections: [
+              "الأهداف الذكية SMART",
+              "الأهداف قصيرة المدى",
+              "الأهداف طويلة المدى",
+              "تتبع التقدم"
+            ]
+          }
+        },
+        {
+          id: 9,
+          title: "طرق الادخار",
+          titleEn: "Saving Methods",
+          description: "تقنيات وطرق مختلفة لادخار المال بفعالية",
+          icon: Banknote,
+          color: "bg-purple-500",
+          difficulty: "متوسط",
+          points: 20,
+          duration: "10 دقائق",
+          category: 'savings-lessons',
+          type: 'quiz',
+          content: {
+            quiz: [
+              {
+                question: "ما هي أفضل طريقة لادخار جزء من مصروفك؟",
+                options: ["ادخار ما يتبقى", "ادخار مبلغ ثابت أولاً", "الادخار أحياناً", "عدم الادخار"],
+                correct: 1
+              },
+              {
+                question: "كم يُنصح بادخاره من المصروف الشهري؟",
+                options: ["5%", "10-20%", "50%", "كل المصروف"],
+                correct: 1
               }
             ]
           }
@@ -1334,16 +1552,16 @@ export default function ChildrenLearn() {
               </CardContent>
             </Card>
 
-            {/* Learning Categories */}
+            {/* Main Learning Sections */}
             <div className="space-y-3">
-              <h2 className="text-base font-bold text-gray-800">مجالات التعلم</h2>
+              <h2 className="text-base font-bold text-gray-800">أقسام التعلم الرئيسية</h2>
               
-              {categories.map((category) => {
-                const progress = category.totalLessons > 0 ? (category.completedLessons / category.totalLessons) * 100 : 0;
+              {mainSections.map((section) => {
+                const progress = section.totalLessons > 0 ? (section.completedLessons / section.totalLessons) * 100 : 0;
                 
                 return (
                   <Card 
-                    key={category.id}
+                    key={section.id}
                     className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02] cursor-pointer"
                     style={{
                       background: 'rgba(255, 255, 255, 0.95)',
@@ -1351,22 +1569,22 @@ export default function ChildrenLearn() {
                       border: '1px solid rgba(255, 255, 255, 0.2)',
                       backdropFilter: 'blur(16px)'
                     }}
-                    onClick={() => setSelectedCategory(category.id)}
+                    onClick={() => setSelectedCategory(section.id)}
                   >
                     <CardContent className="p-4">
                       <div className="flex items-center gap-3 mb-3">
-                        <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${category.color} flex items-center justify-center`}>
-                          <category.icon className="h-6 w-6 text-white" />
+                        <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${section.color} flex items-center justify-center`}>
+                          <section.icon className="h-6 w-6 text-white" />
                         </div>
                         <div className="flex-1">
-                          <h3 className="font-semibold text-base text-gray-800 mb-1">{category.title}</h3>
-                          <p className="text-xs text-gray-600 line-clamp-2">{category.description}</p>
+                          <h3 className="font-semibold text-base text-gray-800 mb-1">{section.title}</h3>
+                          <p className="text-xs text-gray-600 line-clamp-2">{section.description}</p>
                         </div>
                       </div>
                       
                       <div className="space-y-2">
                         <div className="flex justify-between items-center text-xs">
-                          <span className="text-gray-600">{category.completedLessons}/{category.totalLessons} دروس مكتملة</span>
+                          <span className="text-gray-600">{section.completedLessons}/{section.totalLessons} دروس مكتملة</span>
                           <Badge variant="outline" className="text-xs h-5">
                             {Math.round(progress)}%
                           </Badge>
@@ -1381,8 +1599,89 @@ export default function ChildrenLearn() {
           </>
         ) : (
           <>
-            {/* Category View */}
+            {/* Section View */}
             {(() => {
+              // Handle main sections
+              const mainSection = mainSections.find(section => section.id === selectedCategory);
+              
+              // Special handling for educational-lessons section
+              if (selectedCategory === 'educational-lessons') {
+                const educationalCategories = categories.filter(cat => 
+                  ['investment-lessons', 'savings-lessons', 'money-basics'].includes(cat.id)
+                );
+                
+                return (
+                  <div className="space-y-4">
+                    {/* Educational Lessons Header */}
+                    <Card className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02]" style={{
+                      background: 'linear-gradient(135deg, #10B981, #059669)',
+                      boxShadow: '0 8px 32px rgba(16, 185, 129, 0.3)',
+                      border: '1px solid rgba(255, 255, 255, 0.2)',
+                      backdropFilter: 'blur(16px)'
+                    }}>
+                      <CardContent className="p-4 text-center text-white">
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className="absolute top-2 right-2 text-white hover:bg-white/20"
+                          onClick={() => setSelectedCategory(null)}
+                        >
+                          ← العودة
+                        </Button>
+                        <BookOpen className="h-8 w-8 mx-auto mb-2 drop-shadow-lg" />
+                        <h1 className="text-lg font-bold mb-1">الدروس التعليمية</h1>
+                        <p className="text-sm opacity-90">تعلم أساسيات المال والاستثمار والادخار</p>
+                      </CardContent>
+                    </Card>
+
+                    {/* Educational Subsections */}
+                    <div className="space-y-3">
+                      <h3 className="text-sm font-bold text-gray-800">أقسام الدروس التعليمية</h3>
+                      {educationalCategories.map((category) => {
+                        const progress = category.totalLessons > 0 ? (category.completedLessons / category.totalLessons) * 100 : 0;
+                        
+                        return (
+                          <Card 
+                            key={category.id}
+                            className="border-0 transition-all duration-500 ease-in-out transform hover:scale-[1.02] cursor-pointer"
+                            style={{
+                              background: 'rgba(255, 255, 255, 0.95)',
+                              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+                              border: '1px solid rgba(255, 255, 255, 0.2)',
+                              backdropFilter: 'blur(16px)'
+                            }}
+                            onClick={() => setSelectedCategory(category.id)}
+                          >
+                            <CardContent className="p-4">
+                              <div className="flex items-center gap-3 mb-3">
+                                <div className={`w-10 h-10 rounded-lg bg-gradient-to-r ${category.color} flex items-center justify-center`}>
+                                  <category.icon className="h-5 w-5 text-white" />
+                                </div>
+                                <div className="flex-1">
+                                  <h4 className="font-semibold text-sm text-gray-800 mb-1">{category.title}</h4>
+                                  <p className="text-xs text-gray-600">{category.description}</p>
+                                </div>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                <div className="flex justify-between items-center text-xs">
+                                  <span className="text-gray-600">{category.completedLessons}/{category.totalLessons} دروس</span>
+                                  <Badge variant="outline" className="text-xs h-4">
+                                    {Math.round(progress)}%
+                                  </Badge>
+                                </div>
+                                <Progress value={progress} className="h-1.5" />
+                              </div>
+                            </CardContent>
+                          </Card>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              }
+              
+              // Handle individual categories
               const category = categories.find(cat => cat.id === selectedCategory);
               if (!category) return null;
 
