@@ -239,7 +239,7 @@ export default function ChildrenMode() {
                 مهامي التحفيزية
                 {parentalTasks.length > 0 && (
                   <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 text-xs">
-                    {parentalTasks.filter((task: any) => !task.is_completed).length}
+                    {parentalTasks.filter((task: any) => !task.isCompleted).length}
                   </Badge>
                 )}
               </div>
@@ -266,29 +266,29 @@ export default function ChildrenMode() {
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-1">
                             <span className="text-lg">{task.emoji}</span>
-                            <h4 className="font-bold text-sm">{task.title_ar}</h4>
-                            {task.is_completed && (
+                            <h4 className="font-bold text-sm">{task.titleAr}</h4>
+                            {task.isCompleted && (
                               <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 text-xs">
                                 مكتملة
                               </Badge>
                             )}
                           </div>
                           <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
-                            {task.description_ar}
+                            {task.descriptionAr}
                           </p>
                           <div className="flex items-center justify-between">
                             <div className="text-xs text-orange-600 dark:text-orange-400">
-                              المكافأة: {task.reward_amount} ريال
+                              المكافأة: {task.rewardAmount} ريال
                             </div>
-                            {task.required_count > 1 && (
+                            {task.requiredCount > 1 && (
                               <div className="text-xs text-gray-500">
-                                {task.current_count || 0}/{task.required_count}
+                                {task.currentCount || 0}/{task.requiredCount}
                               </div>
                             )}
                           </div>
-                          {task.required_count > 1 && (
+                          {task.requiredCount > 1 && (
                             <Progress 
-                              value={((task.current_count || 0) / task.required_count) * 100} 
+                              value={((task.currentCount || 0) / task.requiredCount) * 100} 
                               className="h-1 mt-1"
                             />
                           )}
